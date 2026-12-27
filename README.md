@@ -18,7 +18,7 @@
 <p align="center">
   <strong>Custom patches by Nich87 and AW3090 for use with <a href="https://morphe.software">Morphe</a>.</strong><br>
   This is an independent project based on the <a href="https://github.com/MorpheApp/morphe-patches-template">Morphe patches template</a>.<br>
-  Customize playback quality, lyrics, Spotify Canvas, Support Mornye local download, Now Playing and your library in Apple Music for Android, or share what you're listening to on Discord.
+  Customize playback quality, lyrics, Spotify Canvas, Support Mornye redirect for download, Now Playing and your library in Apple Music for Android, or share what you're listening to on Discord.
 </p>
 
 </div>
