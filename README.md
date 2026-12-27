@@ -57,6 +57,29 @@ This software is provided “as is” without warranty of any kind.
 The author and contributors assume no responsibility or liability for any damages, losses, account restrictions or other issues arising from its use.
 **Use it entirely at your own risk.**
 
+## Development
+
+Use JDK 21, Android SDK Platform 36, Build Tools 36.0.0 and the Android NDK.
+Authenticate GitHub CLI with the `read:packages` scope, then build on `dev`.
+
+```sh
+gh auth refresh --hostname github.com --scopes read:packages
+./scripts/gradle.sh buildAndroid
+```
+
+The Android bundle is written to `patches/build/libs/patches-*.mpp`.
+The local launcher reads credentials from GitHub CLI and uses a separate
+temporary Gradle cache. It does not store the token in this repository.
+
+For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). Coding agents should also read [AGENTS.md](AGENTS.md) and the repository's development skill.
+
+## Contributors
+
+[![Contributors to Nich87 Patches](https://contrib.rocks/image?repo=Nich87/nich87-patches)](https://github.com/Nich87/nich87-patches/graphs/contributors)
+
+For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+
 ## License
 
 Licensed under [GPLv3](LICENSE), with the name restrictions in [NOTICE](NOTICE).
