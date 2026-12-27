@@ -41,14 +41,25 @@ The Android bundle is written to `patches/build/libs/patches-*.mpp`.
 The local launcher reads credentials from GitHub CLI and uses a separate
 temporary Gradle cache. It does not store the token in this repository.
 
-For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). Coding agents should also read [AGENTS.md](AGENTS.md) and the repository's development skill.
 
-## Contributors
 
-[![Contributors to Nich87 Patches](https://contrib.rocks/image?repo=Nich87/nich87-patches)](https://github.com/Nich87/nich87-patches/graphs/contributors)
 
-For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
+- **Complete, detailed descriptions are required.** Include the target app and version, reproduction steps or use case, and verification results for code changes. Incomplete submissions may be closed without review.
+- We immediately close requests and contributions that bypass subscriptions, billing, paywalls or platform restrictions, or involve unauthorized or unofficial access to third-party services or APIs. In malicious, abusive or repeated cases, we lock the conversation and block the user.
+
+# Disclaimer
+
+Nich87 x AW3090 Patches is a completely independent project created **strictly for educational and learning purposes**.
+It is **not affiliated with, endorsed by, or associated with Apple Inc.**, Discord Inc., or any other third-party app or service owner.
+All trademarks, logos and brand names belong to their respective owners.
+
+This software is provided “as is” without warranty of any kind.
+The author and contributors assume no responsibility or liability for any damages, losses, account restrictions or other issues arising from its use.
+**Use it entirely at your own risk.**
 
 ## License
 
 Licensed under [GPLv3](LICENSE), with the name restrictions in [NOTICE](NOTICE).
+
+See [Third-party licenses and credits](THIRD_PARTY_LICENSES.md) for bundled components and optional downloads.
+In Apple Music, open **Settings → Nich87 X AW3090 Patches → Third-party licenses** to see the notices for the patches you applied.
