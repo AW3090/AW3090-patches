@@ -3,11 +3,7 @@
 # Nich87 x AW3090 Patches
 
 
-<details>
-  <summary><b>Read this in other languages</b></summary>
-  <br>
-  <a href="README.md">English</a>&nbsp;&nbsp;•&nbsp;&nbsp;<a href="README.ja.md">日本語</a>
-</details>
+
 
 <br>
 
