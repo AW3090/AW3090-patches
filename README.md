@@ -19,7 +19,7 @@
 <p align="center">
   <strong>Custom patches by Nich87 and AW3090 for use with <a href="https://morphe.software">Morphe</a>.</strong><br>
   This is an independent project based on the <a href="https://github.com/MorpheApp/morphe-patches-template">Morphe patches template</a>.<br>
-  Customize playback quality, lyrics, Now Playing and your library in Apple Music for Android, or share what you're listening to on Discord. For Twitter/X, mute individual speakers on your device during live Spaces and replays.
+  Customize playback quality, lyrics, Spotify Canvas, Support Mornye local download, Now Playing and your library in Apple Music for Android, or share what you're listening to on Discord. For Twitter/X, mute individual speakers on your device during live Spaces and replays.
 </p>
 
 </div>
