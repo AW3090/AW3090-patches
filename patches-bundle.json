@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-27T16:14:00",
-  "description": "## AW3090 Patches 1.14.0 (Release-6)\n\nBased on Nich87 Patches 1.14.0.\n\n### New features\n\n* Spotify Canvas\n* Download via Mornye (song Options menu; search currently works only in the Material interface)",
-  "download_url": "https://github.com/AW3090/Nich87-and-AW3090-patches/releases/latest/download/patches-1.14.0.mpp",
+  "created_at": "2026-12-28T14:15:33",
+  "description": "## 1.0.0 (2026-12-28)\n\n### 🐛 Bug Fixes\n\n* add missing README patches end marker ([ac0ee0a](https://github.com/AW3090/AW3090-patches/commit/ac0ee0af2c7a881567421e8fe57cfec1e1bbbf7b))\n* publish release ([b0bd5cb](https://github.com/AW3090/AW3090-patches/commit/b0bd5cba491f01254f565f835e0df068e877db87))\n* reset version to 1.0.0 ([031aca4](https://github.com/AW3090/AW3090-patches/commit/031aca464ecc00e93c67a7f40b689d2b5e01887f))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
   "signature_download_url": "",
-  "version": "1.14.0"
+  "version": "1.0.0"
 }
