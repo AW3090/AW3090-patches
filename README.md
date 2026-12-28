@@ -27,7 +27,11 @@ Based on [Nich87 Patches](https://github.com/Nich87/nich87-patches).
 
 ## Using the patches
 
-Add the source to Morphe Manager with the release page in this url `https://github.com/AW3090/AW3090-patches/releases` manually.
+Add the source to Morphe Manager with this button below or find on release page in this url `https://github.com/AW3090/AW3090-patches/releases` manually.
+
+<a href="https://morphe.software/add-source?github=AW3090/AW3090-patches">
+  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
+</a>
 
 
 **Package name:** `com.apple.android.music`
