@@ -11,7 +11,7 @@ final class ImmersivePrefs {
 
     ImmersivePrefs(Context context) {
         store = context.getSharedPreferences("voidhack_immersive_player", Context.MODE_PRIVATE);
-        enabled = store.getBoolean("enabled", true);
+        enabled = store.getBoolean("enabled", false);
         artwork = store.getBoolean("artwork", true);
         crop = store.getBoolean("crop", false);
         bars = store.getBoolean("bars", true);
