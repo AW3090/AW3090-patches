@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-28T17:47:11",
-  "description": "## [1.0.1](https://github.com/AW3090/AW3090-patches/compare/v1.0.0...v1.0.1) (2026-12-28)\n\n### 🐛 Bug Fixes\n\n* bump to 1.0.1 to refresh Morphe cache ([bb7b25f](https://github.com/AW3090/AW3090-patches/commit/bb7b25f041a2e5c507f5bb29f942262a5fefb1c6))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
+  "created_at": "2026-12-28T18:16:34",
+  "description": "## [1.0.2](https://github.com/AW3090/AW3090-patches/compare/v1.0.1...v1.0.2) (2026-12-28)\n\n### 🐛 Bug Fixes\n\n* disable Immersive Player by default on new installs ([b409082](https://github.com/AW3090/AW3090-patches/commit/b409082f26690494315c0c48353053dc6cefc072))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.0.2/patches-1.0.2.mpp",
   "signature_download_url": "",
-  "version": "1.0.1"
+  "version": "1.0.2"
 }

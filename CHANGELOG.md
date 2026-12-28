@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/AW3090/AW3090-patches/compare/v1.0.1...v1.0.2) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* disable Immersive Player by default on new installs ([b409082](https://github.com/AW3090/AW3090-patches/commit/b409082f26690494315c0c48353053dc6cefc072))
+
 ## [1.0.1](https://github.com/AW3090/AW3090-patches/compare/v1.0.0...v1.0.1) (2026-12-28)
 
 ### 🐛 Bug Fixes
