@@ -1,12 +1,12 @@
 # Third-party licenses and credits
 
-Nich87 X AW3090 Patches is based on the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template).
+AW3090 Patches is based on AW3090 Patches and the [Morphe patches template](https://github.com/MorpheApp/morphe-patches-template).
 The [patch list generator](patches/src/main/kotlin/util/PatchListGenerator.kt)
 is copyright 2025 Morphe. The project uses [GPLv3](LICENSE) with the naming
 restrictions in [NOTICE](NOTICE).
 The components below retain their own licenses and notices.
 
-In Apple Music, open **Settings → Nich87 X AW3090 Patches → Third-party licenses** to
+In Apple Music, open **Settings → AW3090 Patches → Third-party licenses** to
 read the original documents offline. The entry appears when you apply any of
 the patches below, including USB DAC bit-perfect output on its own.
 

@@ -1,6 +1,8 @@
 <div align="center">
 
-# Nich87 x AW3090 Patches
+# AW3090 Patches
+
+Based on [Nich87 Patches](https://github.com/Nich87/nich87-patches).
 
 
 
@@ -8,9 +10,9 @@
 <br>
 
 <p align="center">
-  <a href="https://github.com/AW3090/Nich87-and-AW3090-patches/releases/latest"><img src="https://img.shields.io/github/v/release/Nich87/nich87-patches?style=flat-square&color=blue" alt="GitHub Release"></a>
-  <a href="https://github.com/Nich87/nich87-patches/actions"><img src="https://img.shields.io/github/actions/workflow/status/Nich87/nich87-patches/release.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/Nich87/nich87-patches?style=flat-square" alt="License"></a>
+  <a href="https://github.com/AW3090/Nich87-and-AW3090-patches/releases/latest"><img src="https://img.shields.io/github/v/release/AW3090/Nich87-and-AW3090-patches?style=flat-square&color=blue" alt="GitHub Release"></a>
+  <a href="https://github.com/AW3090/Nich87-and-AW3090-patches/actions"><img src="https://img.shields.io/github/actions/workflow/status/AW3090/Nich87-and-AW3090-patches/release.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AW3090/Nich87-and-AW3090-patches?style=flat-square" alt="License"></a>
   <a href="https://morphe.software"><img src="https://img.shields.io/badge/Morphe-compatible-00D26A?style=flat-square" alt="Morphe Compatibility"></a>
   <a href="https://play.google.com/store/apps/details?id=com.apple.android.music"><img src="https://img.shields.io/badge/Apple%20Music-v7.0.0--7.1.0-FA243C?logo=apple-music&logoColor=white&style=flat-square" alt="Apple Music 7.0.0-7.1.0"></a>
  
@@ -104,7 +106,7 @@ temporary Gradle cache. It does not store the token in this repository.
 
 # Disclaimer
 
-Nich87 x AW3090 Patches is a completely independent project created **strictly for educational and learning purposes**.
+AW3090 Patches is a completely independent project created **strictly for educational and learning purposes**.
 It is **not affiliated with, endorsed by, or associated with Apple Inc.**, Discord Inc., or any other third-party app or service owner.
 All trademarks, logos and brand names belong to their respective owners.
 
@@ -130,7 +132,7 @@ For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). C
 
 ## Contributors
 
-[![Contributors to Nich87 Patches](https://contrib.rocks/image?repo=Nich87/nich87-patches)](https://github.com/Nich87/nich87-patches/graphs/contributors)(https://github.com/AW3090)
+[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/Nich87-and-AW3090-patches)](https://github.com/AW3090/Nich87-and-AW3090-patches/graphs/contributors)(https://github.com/AW3090)
 
 For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -140,4 +142,4 @@ For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 Licensed under [GPLv3](LICENSE), with the name restrictions in [NOTICE](NOTICE).
 
 See [Third-party licenses and credits](THIRD_PARTY_LICENSES.md) for bundled components and optional downloads.
-In Apple Music, open **Settings → Nich87 X AW3090 Patches → Third-party licenses** to see the notices for the patches you applied.
+In Apple Music, open **Settings → AW3090 Patches → Third-party licenses** to see the notices for the patches you applied.

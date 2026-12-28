@@ -129,7 +129,7 @@ tab bar and mini-player into one row as you scroll down. Scroll back up or tap
 the left button to expand the bar. With no active mini-player, Apple Music
 keeps its usual navigation.
 
-In **Settings → Nich87 Patches → Appearance and controls**, choose **Left button
+In **Settings → AW3090 Patches → Appearance and controls**, choose **Left button
 when minimized**. The default follows the current tab. Choose a specific tab
 to keep a shortcut to it on the left. Tapping that shortcut opens the tab
 unless it is already selected. If the chosen tab becomes unavailable, the
@@ -364,7 +364,7 @@ pass on the stereo downmix and apply per-bin Wiener masks to all audible
 non-LFE channels (skipping silent channels) to preserve spatial placement and
 subwoofer bass without extra neural inference passes.
 
-Under Nich87 Patches → Audio → Vocal separation CPU threads, Automatic
+Under AW3090 Patches → Audio → Vocal separation CPU threads, Automatic
 uses the calibration below by default. Adaptive starts from the cached CPU
 choice or two threads and adjusts between one and four workers. Fixed
 modes request one to four workers, capped by the available processors.
@@ -464,7 +464,7 @@ blending, outer refraction lip, luma-compressed YCC face treatment, ambient edge
 bleed, inline key/fill highlight, hue-preserving highlight clamping and a
 dual-lobe specular/diffuse SDF rim.
 
-On Android 13 and later, **Settings → Nich87 Patches → Liquid Glass** provides
+On Android 13 and later, **Settings → AW3090 Patches → Liquid Glass** provides
 separate blur and opacity sliders. Both default to 50%, preserving the original
 rendering. Opacity tints the glass face toward white in light mode and charcoal
 in dark mode. Small circular buttons use a midtone sampled from the artwork
@@ -837,49 +837,6 @@ toggle to apply the selected classic format to earlier years (2022–2025):
   Run `adb shell setprop log.tag.VoidhackReplay25 VERBOSE` before opening Replay
   to also enable Chrome DevTools WebView inspection
   (`setWebContentsDebuggingEnabled`).
-
-### Twitter/X Spaces local mute
-
-`Spaces local mute` targets `com.twitter.android` `12.19.1-release.0`
-(`versionCode = 312191000`, `ApkFileType.APKM`). It is a pure bytecode patch
-with no resource modifications, avoiding resource ID and hook collisions with
-`crimera/piko` (`app.voidhack.extension.twitter.spaces.mute.*` hooks only
-`com.twitter.rooms.*`, `tv.periscope.*`, ExoPlayer2 `DefaultAudioSink`, and
-Media3 `AudioTrackAudioOutput`).
-
-Per-user listener-side muting is exposed in two native surfaces using the app's
-`ConstraintSet` (`androidx.constraintlayout.widget.d`):
-
-- Directly inside Twitter's Space User Profile popup (`com.twitter.rooms.ui.utils.profile.r0.O`)
-  as a 1-tap toggle row (automatically hidden on the current user's own profile).
-- Via a compact Mute pill injected into live Space (`a2.O`) and Space replay
-  (`l0.O`) headers that opens a speaker-list control sheet with live talking
-  indicators, one-tap mute/unmute, unmute-all, and Smart vs Strict overlap mode.
-- Uses per-speaker `org.webrtc.AudioTrack.setVolume(0.0d)` isolation in WebRTC
-  mode (`tv.periscope.android.hydra.janus.b.{d,g}`, `tv.periscope.android.hydra.media.d.b`)
-  and a real-time active-speaker `AudioTrack` volume gate (400ms word-gap
-  hangover and smooth volume ramp) in HLS listener and Replay modes.
-
-### Discord message translation
-
-`Message translation` is an optional patch for Discord `356.11 - Stable`
-(`versionCode = 356011`, arm64-v8a). Merge the extracted base and configuration
-splits into one APK before applying the patch.
-
-Tap the language icon beside a message and open **Settings** in the translation
-sheet. Choose a provider, source language, and default target
-language. The source defaults to automatic detection and the target defaults
-to the device language when available. **Change target language** applies to
-the current message. **Test connection** uses a built-in sample sentence.
-
-- **DeepL** requires an API key and the matching Free or Pro plan.
-- **Google Cloud Translation** requires an API key for Cloud Translation Basic (v2).
-- **LibreTranslate** requires an HTTPS instance URL. Enter an API key if the
-  instance requires one. Language availability depends on the instance.
-
-Message text is sent to the selected provider when a translation is requested.
-Spoiler text is omitted. API keys are encrypted with Android Keystore and stored
-in the app's private preferences.
 
 Build the bundle and run the tests with:
 
