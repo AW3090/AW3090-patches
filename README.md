@@ -130,7 +130,7 @@ For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). C
 
 ## Contributors
 
-[![Contributors to Nich87 Patches](https://contrib.rocks/image?repo=Nich87/nich87-patches)](https://github.com/Nich87/nich87-patches/graphs/contributors)
+[![Contributors to Nich87 Patches](https://contrib.rocks/image?repo=Nich87/nich87-patches)](https://github.com/Nich87/nich87-patches/graphs/contributors)(https://github.com/AW3090)
 
 For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
