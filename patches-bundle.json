@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-28T15:36:01",
-  "description": "## 🎉 AW3090 Patches v1.0.0\nThe first release under the AW3090 name: 45 patches for Apple Music on Android, for use with Morphe.\nBased on [Nich87 Patches v1.14.0](https://github.com/Nich87/nich87-patches/releases/tag/v1.14.0).\n### ✨ What's new on top of Nich87's 1.14.0\n- Spotify Canvas\n- Predictive back gesture with opening and closing animations\n- Download support via [Mornye](https://github.com/mornyeapp/Mornye)\n- Song tempo and key\n- \"Allow Downsampling\" option for DACs with limited bit depth or sample rate\n### 📱 Supported versions\nApple Music 7.0.0 – 7.1.0 (including 7.1.0-beta)\n### 📥 Installation\nAdd this source to Morphe Manager:\nhttps://github.com/AW3090/AW3090-patches/releases",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-28T17:47:11",
+  "description": "## [1.0.1](https://github.com/AW3090/AW3090-patches/compare/v1.0.0...v1.0.1) (2026-12-28)\n\n### 🐛 Bug Fixes\n\n* bump to 1.0.1 to refresh Morphe cache ([bb7b25f](https://github.com/AW3090/AW3090-patches/commit/bb7b25f041a2e5c507f5bb29f942262a5fefb1c6))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }

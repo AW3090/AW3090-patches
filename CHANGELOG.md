@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/AW3090/AW3090-patches/compare/v1.0.0...v1.0.1) (2026-12-28)
+
+### 🐛 Bug Fixes
+
+* bump to 1.0.1 to refresh Morphe cache ([bb7b25f](https://github.com/AW3090/AW3090-patches/commit/bb7b25f041a2e5c507f5bb29f942262a5fefb1c6))
+
 ## 1.0.0 (2026-12-28)
 
 ### 🐛 Bug Fixes
