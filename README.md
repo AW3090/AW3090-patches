@@ -112,7 +112,8 @@ temporary Gradle cache. It does not store the token in this repository.
 
 
 - **Complete, detailed descriptions are required.** Include the target app and version, reproduction steps or use case, and verification results for code changes. Incomplete submissions may be closed without review.
-- We immediately close requests and contributions that bypass subscriptions, billing, paywalls or platform restrictions, or involve unauthorized or unofficial access to third-party services or APIs. In malicious, abusive or repeated cases, we lock the conversation and block the user.
+- We immediately close requests and contributions that bypass subscriptions, billing, paywalls or platform restrictions, or access accounts or data without the owner's permission. In malicious, abusive or repeated cases, we lock the conversation and block the user.
+- Features that use unofficial third-party APIs, such as Spotify Canvas, must only use the user's own account when sign-in is needed, and must list their data sources in [Third-party licenses](THIRD_PARTY_LICENSES.md).
 
 # Disclaimer
 

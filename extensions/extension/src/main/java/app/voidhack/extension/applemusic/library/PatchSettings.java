@@ -88,6 +88,7 @@ public final class PatchSettings {
             String lyricsTitle = lyrics() ? LrclibController.settingsTitle(activity) : null;
             List<LicenseDocument> licenses = LicenseDocument.forPatches(
                     LyricsFeatures.pronunciation(), AudioQualityFeatures.usbDacOutput(), sing());
+            if (canvas()) licenses.add(LicenseDocument.spotifyCanvas());
             if (!hasAppearance(activity) && lyricsTitle == null && !hasAudio()
                     && !hasLibrary() && !discord() && licenses.isEmpty()) return items;
 

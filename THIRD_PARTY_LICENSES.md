@@ -19,6 +19,7 @@ be opened as ZIP files.
 | --- | --- | --- |
 | On-device pronunciation guides | `applemusic/lyrics/kuromoji/META-INF/` | `assets/voidhack/lyrics/kuromoji/` |
 | USB DAC bit-perfect output | `applemusic/quality/notices/` | `assets/voidhack/quality/` |
+| Spotify Canvas | `applemusic/canvas/notices/` | `assets/voidhack/canvas/` |
 | On-device vocal separation | `applemusic/sing-runtime/notices/` | `assets/voidhack/sing/` |
 
 ## Spotify Canvas data sources
