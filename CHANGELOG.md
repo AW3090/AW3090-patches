@@ -1,3 +1,14 @@
+## [1.1.0](https://github.com/AW3090/AW3090-patches/compare/v1.0.2...v1.1.0) (2026-12-29)
+
+### ✨ New Features
+
+* group patches into categories ([e35e73f](https://github.com/AW3090/AW3090-patches/commit/e35e73f855c4346ec8233129c75965a9b6baf374))
+* patch categories, Now Playing swipe gestures patch, playlist add crash fix ([619a392](https://github.com/AW3090/AW3090-patches/commit/619a39257db1fbb741a951c974765bc5e2ccbbb8))
+
+### 🐛 Bug Fixes
+
+* crash when adding a song to multiple playlists ([d627a5e](https://github.com/AW3090/AW3090-patches/commit/d627a5e1ff53d721b5d0901eee3eac67b1f3ecb3))
+
 ## [1.1.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.1.0-dev.1...v1.1.0-dev.2) (2026-12-29)
 
 ### ✨ New Features
