@@ -1,3 +1,11 @@
+## [1.2.0-dev.9](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.8...v1.2.0-dev.9) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* apply pause and resume fade to USB DAC Direct ([f035ece](https://github.com/AW3090/AW3090-patches/commit/f035ece0207aa528a77813263010522ca1df13ed))
+* resume after raising the volume with the screen off ([4c3e4e6](https://github.com/AW3090/AW3090-patches/commit/4c3e4e6270c7c30558755a37db2e89cbaa300975))
+* stop seek stutter with fade on and lengthen the fade to 0.5s ([6427e77](https://github.com/AW3090/AW3090-patches/commit/6427e772e6ed6cc908a3d48f9e04ec5ef332548e))
+
 ## [1.2.0-dev.8](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.7...v1.2.0-dev.8) (2026-12-29)
 
 ### ✨ New Features
