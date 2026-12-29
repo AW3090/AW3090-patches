@@ -10,9 +10,11 @@ Based on [Nich87 Patches](https://github.com/Nich87/nich87-patches).
 <br>
 
 <p align="center">
-  <a href="https://github.com/AW3090/Nich87-and-AW3090-patches/releases/latest"><img src="https://img.shields.io/github/v/release/AW3090/Nich87-and-AW3090-patches?style=flat-square&color=blue" alt="GitHub Release"></a>
-  <a href="https://github.com/AW3090/Nich87-and-AW3090-patches/actions"><img src="https://img.shields.io/github/actions/workflow/status/AW3090/Nich87-and-AW3090-patches/release.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/AW3090/Nich87-and-AW3090-patches?style=flat-square" alt="License"></a>
+  <a href="https://github.com/AW3090/AW3090-patches/releases/latest"><img src="https://img.shields.io/github/v/release/AW3090/AW3090-patches?style=flat-square&color=blue" alt="GitHub Release"></a>
+  <a href="https://github.com/AW3090/AW3090-patches/releases"><img src="https://img.shields.io/github/v/release/AW3090/AW3090-patches?include_prereleases&style=flat-square&color=orange&label=dev" alt="Latest dev build"></a>
+  <a href="https://github.com/AW3090/AW3090-patches/compare/main...dev"><img src="https://img.shields.io/github/commits-difference/AW3090/AW3090-patches?base=main&head=dev&style=flat-square&label=dev%20ahead%20of%20main" alt="Commits on dev not yet in main"></a>
+  <a href="https://github.com/AW3090/AW3090-patches/actions"><img src="https://img.shields.io/github/actions/workflow/status/AW3090/AW3090-patches/release.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/AW3090/AW3090-patches?style=flat-square" alt="License"></a>
   <a href="https://morphe.software"><img src="https://img.shields.io/badge/Morphe-compatible-00D26A?style=flat-square" alt="Morphe Compatibility"></a>
   <a href="https://play.google.com/store/apps/details?id=com.apple.android.music"><img src="https://img.shields.io/badge/Apple%20Music-v7.0.0--7.1.0-FA243C?logo=apple-music&logoColor=white&style=flat-square" alt="Apple Music 7.0.0-7.1.0"></a>
  
@@ -144,7 +146,7 @@ For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). C
 
 ## Contributors
 
-[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/Nich87-and-AW3090-patches)](https://github.com/AW3090/Nich87-and-AW3090-patches/graphs/contributors)(https://github.com/AW3090)
+[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/AW3090-patches)](https://github.com/AW3090/AW3090-patches/graphs/contributors)(https://github.com/AW3090)
 
 For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
