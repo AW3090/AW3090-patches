@@ -240,9 +240,13 @@ val materialYouAccentPatch = bytecodePatch(
     )
     fun accent(): String? = customAccentColor?.trim()?.takeIf { it.isNotEmpty() }
         ?.let { "#" + it.removePrefix("#") }
-    dependsOn(materialYouAccentResources(::accent))
+    dependsOn(appleMusicSettingsPatch, materialYouAccentResources(::accent))
 
     execute {
+        // Lets the user override this at runtime from the app's own Settings > Appearance,
+        // without rebuilding the APK. See AccentPreferences / MaterialYouAccent in the extension.
+        enableSettingsEntry("materialYouAccent")
+
         val colors = AppleColors.classDef
         val customColor = accent()
         val version = packageMetadata.versionName

@@ -9,11 +9,16 @@ import android.content.SharedPreferences;
 import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Build;
+import android.text.InputType;
 import android.util.Log;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
+import app.voidhack.extension.applemusic.appearance.AccentPreferences;
 import app.voidhack.extension.applemusic.appearance.SettingsPage;
 import app.voidhack.extension.applemusic.analysis.TempoKeyController;
 import app.voidhack.extension.applemusic.canvas.CanvasSettings;
@@ -60,6 +65,7 @@ public final class PatchSettings {
     static boolean backgroundPlayback() { return false; }
     static boolean zeroVolume() { return false; }
     static boolean mornye() { return false; }
+    static boolean materialYouAccent() { return false; }
 
     public static boolean hasCanvas() { return canvas(); }
     public static boolean hasGestures() { return gestures() || canvas(); }
@@ -105,7 +111,7 @@ public final class PatchSettings {
 
     private static boolean hasAppearance(Context context) {
         return customFont() || navigation() || hasGlass() || hasBottomBarMinimizer(context) || immersive()
-                || canvas() || gestures() || tempoKey();
+                || canvas() || gestures() || tempoKey() || materialYouAccent();
     }
 
     private static boolean hasBottomBarMinimizer(Context context) {
@@ -269,6 +275,91 @@ public final class PatchSettings {
                         on -> CanvasSettings.setHoldSeek(activity, on));
                 ((View) hold.getParent()).setPadding(0, dp(10), 0, dp(10));
             }
+            if (materialYouAccent()) {
+                String customHex = AccentPreferences.customHex(activity);
+                String summary = customHex != null ? "#" + customHex.toUpperCase()
+                        : "Material You (hệ thống)";
+                entry(group, "Material You Accent", this::showMaterialYouAccent);
+                // Reuse the last row's summary slot without adding a brand-new row type.
+                View lastRow = group.getChildAt(group.getChildCount() - 1);
+                if (lastRow instanceof LinearLayout) {
+                    LinearLayout row = (LinearLayout) lastRow;
+                    if (row.getChildCount() > 0 && row.getChildAt(0) instanceof LinearLayout) {
+                        LinearLayout labels = (LinearLayout) row.getChildAt(0);
+                        TextView detail = text(summary, 15, false, secondary);
+                        detail.setPadding(0, dp(3), 0, 0);
+                        labels.addView(detail);
+                    }
+                }
+            }
+        }
+
+        private void showMaterialYouAccent() {
+            SettingsPage page = new SettingsPage(activity, "Material You Accent", backLabel(activity));
+            LinearLayout body = page.createScrollBody();
+
+            boolean systemAvailable = Build.VERSION.SDK_INT >= 31;
+            String currentHex = AccentPreferences.customHex(activity);
+
+            body.addView(page.sectionHeader("Màu hiện tại"));
+            LinearLayout statusGroup = page.addListGroup(body);
+            TextView status = page.text(currentHex != null ? "#" + currentHex.toUpperCase()
+                            : (systemAvailable ? "Theo hệ thống (Material You)" : "Mặc định (chưa chọn)"),
+                    17, true, page.primary);
+            status.setPadding(0, dp(10), 0, dp(10));
+            statusGroup.addView(status);
+
+            body.addView(page.sectionHeader("Chọn màu tùy chỉnh"));
+            LinearLayout inputGroup = page.addListGroup(body);
+            EditText hexInput = new EditText(activity);
+            hexInput.setHint("#RRGGBB, ví dụ #12AB67");
+            hexInput.setInputType(InputType.TYPE_CLASS_TEXT);
+            hexInput.setSingleLine(true);
+            hexInput.setTextColor(page.primary);
+            hexInput.setHintTextColor(page.secondary);
+            if (currentHex != null) hexInput.setText("#" + currentHex);
+            inputGroup.addView(hexInput);
+
+            LinearLayout buttons = new LinearLayout(activity);
+            buttons.setOrientation(LinearLayout.HORIZONTAL);
+            buttons.setGravity(Gravity.END);
+            buttons.setPadding(0, dp(10), 0, 0);
+
+            TextView save = page.text("Lưu", 15, true, page.accent);
+            save.setPadding(dp(14), dp(8), dp(14), dp(8));
+            save.setBackground(page.ripple(page.round(0, 8)));
+            save.setOnClickListener(v -> {
+                String value = hexInput.getText().toString().trim();
+                if (value.isEmpty()) {
+                    AccentPreferences.clear(activity);
+                } else if (AccentPreferences.isValidHex(value)) {
+                    AccentPreferences.setCustomHex(activity, value);
+                } else {
+                    Toast.makeText(activity, "Mã màu không hợp lệ, cần dạng #RRGGBB", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Toast.makeText(activity, "Đã lưu. Khởi động lại Apple Music để áp dụng toàn bộ.",
+                        Toast.LENGTH_LONG).show();
+                page.dialog.dismiss();
+            });
+            buttons.addView(save);
+
+            if (systemAvailable) {
+                TextView useSystem = page.text("Dùng màu hệ thống", 15, false, page.secondary);
+                useSystem.setPadding(dp(14), dp(8), dp(14), dp(8));
+                useSystem.setBackground(page.ripple(page.round(0, 8)));
+                useSystem.setOnClickListener(v -> {
+                    AccentPreferences.clear(activity);
+                    Toast.makeText(activity, "Đã về màu hệ thống. Khởi động lại Apple Music để áp dụng.",
+                            Toast.LENGTH_LONG).show();
+                    page.dialog.dismiss();
+                });
+                buttons.addView(useSystem);
+            }
+            inputGroup.addView(buttons);
+
+            body.addView(page.sectionFooter(
+                    "Một số màn hình cần mở lại Apple Music để đổi màu, vì giao diện đã được vẽ sẵn lúc mở app."));
         }
 
         private void showMornye() {
