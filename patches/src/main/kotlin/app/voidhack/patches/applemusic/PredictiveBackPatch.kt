@@ -91,6 +91,8 @@ val predictiveBackPatch = bytecodePatch(
     description = "Enables Android's predictive back and makes album and playlist pages follow your finger when swiping back (Android 14+).",
     default = runningOnAndroid14,
 ) {
+    category("Navigation")
+
     compatibleWith(appleMusicCompatibility)
     extendWith("extensions/extension.mpe")
     dependsOn(appleMusicSettingsPatch, appleMusicLibraryBindings, predictiveBackManifest)

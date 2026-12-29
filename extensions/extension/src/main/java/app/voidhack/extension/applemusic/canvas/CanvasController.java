@@ -1,5 +1,6 @@
 package app.voidhack.extension.applemusic.canvas;
 
+import app.voidhack.extension.applemusic.library.PatchSettings;
 import android.app.Activity;
 import android.app.Application;
 import android.media.MediaDescription;
@@ -61,6 +62,8 @@ public final class CanvasController implements Application.ActivityLifecycleCall
         key = k;
         url = null;
         remove();
+        // Only the gestures patch is applied: keep the media session, load nothing from Canvas.
+        if (!PatchSettings.hasCanvas()) return;
         Activity a = activity.get();
         if (a == null) { key = ""; return; }
         Lyrics.load(a, mediaId, title, artist, durationMs);
@@ -83,7 +86,7 @@ public final class CanvasController implements Application.ActivityLifecycleCall
      * Trong lúc chưa biết thì giữ nguyên quyết định của bài trước để khỏi chớp.
      */
     static boolean blocksForeignMotion(android.content.Context c) {
-        if (SELF.title == null) return false;
+        if (!PatchSettings.hasCanvas() || SELF.title == null) return false;
         int known = AppleArt.known(c, SELF.title, SELF.artist);
         if (known != 0) SELF.foreignMotion = known < 0;
         return SELF.foreignMotion;

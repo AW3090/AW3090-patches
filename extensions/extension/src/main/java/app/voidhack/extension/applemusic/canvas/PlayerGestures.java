@@ -1,5 +1,6 @@
 package app.voidhack.extension.applemusic.canvas;
 
+import app.voidhack.extension.applemusic.library.PatchSettings;
 import android.app.Activity;
 import android.view.ViewOutlineProvider;
 import android.view.PixelCopy;
@@ -327,8 +328,9 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
                 mini = inside ? null : miniPlayerAt(a, startX, startY);
                 miniCandidate = mini != null;
                 // Vuốt ngay trên tên bài hoặc nghệ sĩ cũng chuyển bài.
-                candidate = inside || miniCandidate || onTitle(a, startX, startY);
-                upCandidate = onNowPlaying(a);
+                boolean gestures = PatchSettings.hasGestures();
+                candidate = gestures && (inside || miniCandidate || onTitle(a, startX, startY));
+                upCandidate = gestures && onNowPlaying(a);
                 side = startX < decor.getWidth() * 0.25f ? -1 : startX > decor.getWidth() * 0.75f ? 1 : 0;
                 MediaSession atDown = session.get();
                 PlaybackState stateAtDown = atDown == null ? null : atDown.getController().getPlaybackState();
@@ -339,7 +341,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
                         || enabled(a, "next_fast_forward");
                 prevAllowed = actions == 0L || (actions & PlaybackState.ACTION_SKIP_TO_PREVIOUS) != 0
                         || enabled(a, "previous_rewind");
-                if (inside && side != 0 && CanvasSettings.preferences(a).getBoolean("hold_seek", true)) {
+                if (gestures && inside && side != 0 && CanvasSettings.preferences(a).getBoolean("hold_seek", true)) {
                     decor.postDelayed(hold, HOLD_MS);
                 }
                 return false;

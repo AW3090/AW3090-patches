@@ -32,6 +32,8 @@ val samsungRoutinesPatch = bytecodePatch(
     description = "Adds Apple Music to Samsung Modes and Routines' Play music action so a routine can resume the current playback queue.",
     default = false,
 ) {
+    category("Integrations & System")
+
     compatibleWith(appleMusicCompatibility)
     dependsOn(mediaButtonManifestPatch)
     extendWith("extensions/extension.mpe")

@@ -65,6 +65,8 @@ val customFontPatch = bytecodePatch(
     name = "Custom font",
     description = "Replaces Apple Music's font across views, Compose screens, and lyrics using imported .ttf/.otf/.ttc files or system fonts, with optional SF Pro Latin preservation and per-scope settings.",
 ) {
+    category("Appearance")
+
     dependsOn(customFontResources, appleMusicSettingsPatch)
     compatibleWith(appleMusicCompatibility)
 

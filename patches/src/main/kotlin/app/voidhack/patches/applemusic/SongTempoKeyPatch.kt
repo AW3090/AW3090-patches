@@ -13,6 +13,8 @@ val songTempoKeyPatch = bytecodePatch(
     description = "Shows the tempo and key of the current song below the audio quality badge on Now Playing.",
     default = false,
 ) {
+    category("Now Playing")
+
     compatibleWith(appleMusicCompatibility)
     extendWith("extensions/extension.mpe")
     dependsOn(appleMusicSettingsPatch, appleMusicLibraryBindings)

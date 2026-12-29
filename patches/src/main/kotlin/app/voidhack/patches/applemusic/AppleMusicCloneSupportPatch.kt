@@ -18,6 +18,8 @@ val appleMusicCloneSupportPatch = resourcePatch(
     description = "Use with Morphe's Clone app to install a separately signed copy alongside Apple Music.",
     default = false,
 ) {
+    category("Integrations & System")
+
     compatibleWith(appleMusicCompatibility)
 
     var clonedProviders: Map<String, String>? = null

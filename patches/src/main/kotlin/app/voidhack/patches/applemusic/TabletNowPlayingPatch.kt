@@ -877,6 +877,8 @@ val tabletNowPlayingPatch = bytecodePatch(
     name = "Tablet split-view Now Playing",
     description = "Switches navigation and Now Playing with the window shape. Wide windows use tablet navigation and two columns for Now Playing, lyrics and Up Next. Square and tall windows use the phone layout.",
 ) {
+    category("Now Playing")
+
     dependsOn(tabletNowPlayingResources, lyricsSettingsPatch)
     compatibleWith(appleMusicCompatibility)
     execute {

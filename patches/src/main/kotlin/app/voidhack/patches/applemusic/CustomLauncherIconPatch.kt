@@ -15,6 +15,8 @@ val customLauncherIconPatch = resourcePatch(
     description = "Recreates the classic white music note on a pink-to-red gradient, or uses your own PNG launcher icon.",
     default = false,
 ) {
+    category("Appearance")
+
     compatibleWith(appleMusicCompatibility)
     val customIcon by imageOption(
         key = "customIcon",

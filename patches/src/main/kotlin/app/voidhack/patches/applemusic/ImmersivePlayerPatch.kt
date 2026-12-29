@@ -69,6 +69,8 @@ val immersivePlayerPatch = bytecodePatch(
     description = "Expand Now Playing artwork edge to edge, hide system bars and fade controls after inactivity.",
     default = false,
 ) {
+    category("Now Playing")
+
     compatibleWith(appleMusicCompatibility)
     dependsOn(appleMusicSettingsPatch, immersiveResources, playerTouchDispatch)
     execute {

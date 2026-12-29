@@ -26,6 +26,8 @@ val searchHistoryDownloadIconPatch = bytecodePatch(
     name = "Fix search history download icon flicker",
     description = "Keeps the downloaded icon stable for songs in Recently Searched.",
 ) {
+    category("Fixes")
+
     compatibleWith(appleMusic710Compatibility)
 
     execute {

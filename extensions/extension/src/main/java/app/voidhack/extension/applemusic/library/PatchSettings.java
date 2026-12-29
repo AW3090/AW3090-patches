@@ -55,11 +55,13 @@ public final class PatchSettings {
     static boolean unavailableRepair() { return false; }
     static boolean discord() { return false; }
     static boolean canvas() { return false; }
+    static boolean gestures() { return false; }
     static boolean tempoKey() { return false; }
     static boolean backgroundPlayback() { return false; }
     static boolean mornye() { return false; }
 
     public static boolean hasCanvas() { return canvas(); }
+    public static boolean hasGestures() { return gestures() || canvas(); }
 
     public static void attach(Object fragment) {
         try {
@@ -102,7 +104,7 @@ public final class PatchSettings {
 
     private static boolean hasAppearance(Context context) {
         return customFont() || navigation() || hasGlass() || hasBottomBarMinimizer(context) || immersive()
-                || canvas() || tempoKey();
+                || canvas() || gestures() || tempoKey();
     }
 
     private static boolean hasBottomBarMinimizer(Context context) {
@@ -253,7 +255,7 @@ public final class PatchSettings {
                         TempoKeyController.enabled(activity), on -> TempoKeyController.setEnabled(activity, on));
                 ((View) tempo.getParent()).setPadding(0, dp(10), 0, dp(10));
             }
-            if (canvas()) {
+            if (canvas() || gestures()) {
                 separateRows(group);
                 AppleToggle hold = addSwitchRow(group, CanvasSettings.text(activity, "seek"),
                         CanvasSettings.text(activity, "seek_d"), CanvasSettings.holdSeek(activity),

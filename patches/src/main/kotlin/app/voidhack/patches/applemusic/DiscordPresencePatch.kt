@@ -45,6 +45,8 @@ val discordPresencePatch = resourcePatch(
     description = "Shares playback on Discord using local IPC or OAuth, with optional song and project buttons.",
     default = false,
 ) {
+    category("Integrations & System")
+
     compatibleWith(appleMusicCompatibility)
     dependsOn(discordPresenceHooks)
     val applicationId by stringOption(
