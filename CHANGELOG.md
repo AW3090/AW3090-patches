@@ -1,3 +1,9 @@
+## [1.2.0-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.5...v1.2.0-dev.6) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* translate the accent color page and tint the system color button ([12545fb](https://github.com/AW3090/AW3090-patches/commit/12545fbff263a68f05fe1b5a912fd501dc49245b))
+
 ## [1.2.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.4...v1.2.0-dev.5) (2026-12-29)
 
 ### 🐛 Bug Fixes
