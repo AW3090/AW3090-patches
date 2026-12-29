@@ -65,6 +65,7 @@ public final class PatchSettings {
     static boolean tempoKey() { return false; }
     static boolean backgroundPlayback() { return false; }
     static boolean zeroVolume() { return false; }
+    static boolean playbackFade() { return false; }
     static boolean mornye() { return false; }
     static boolean materialYouAccent() { return false; }
 
@@ -135,7 +136,7 @@ public final class PatchSettings {
     }
 
     private static boolean hasAudio() {
-        return BinauralSettings.available() || sing() || backgroundPlayback() || zeroVolume();
+        return BinauralSettings.available() || sing() || backgroundPlayback() || zeroVolume() || playbackFade();
     }
 
     private static boolean hasLibrary() {
@@ -176,6 +177,12 @@ public final class PatchSettings {
                     AppleToggle mute = addSwitchRow(audio, ZeroVolumePause.title(), ZeroVolumePause.summary(),
                             ZeroVolumePause.enabled(activity), on -> ZeroVolumePause.set(activity, on));
                     ((View) mute.getParent()).setPadding(0, dp(10), 0, dp(10));
+                }
+                if (playbackFade()) {
+                    separateRows(audio);
+                    AppleToggle fade = addSwitchRow(audio, PlaybackFade.title(activity), PlaybackFade.summary(activity),
+                            PlaybackFade.enabled(activity), on -> PlaybackFade.set(activity, on));
+                    ((View) fade.getParent()).setPadding(0, dp(10), 0, dp(10));
                 }
             }
             if (hasLibrary()) {
