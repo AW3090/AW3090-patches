@@ -383,8 +383,8 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
                     lyricsButtonTap = false;
                     if (e.getActionMasked() == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < 500
                             && Math.hypot(dx, dy) <= ViewConfiguration.get(a).getScaledTouchSlop()) {
-                        // Mở tab lời ngay; Canvas tự biến hình về ảnh bìa nhỏ cùng lúc.
-                        decor.post(() -> openLyrics(a));
+                        // Canvas thu nhỏ vào ảnh bìa trước, rồi mới mở tab lời.
+                        decor.post(() -> stage.shrinkThen(() -> openLyrics(a)));
                         return true;
                     }
                 }
