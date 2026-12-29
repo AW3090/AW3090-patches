@@ -1,3 +1,9 @@
+## [1.2.0-dev.7](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.6...v1.2.0-dev.7) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* show Spotify Canvas data sources in Third-party licenses ([760a52a](https://github.com/AW3090/AW3090-patches/commit/760a52a718a9763c9b265c7ddcbe83898e3e703a))
+
 ## [1.2.0-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.5...v1.2.0-dev.6) (2026-12-29)
 
 ### 🐛 Bug Fixes
