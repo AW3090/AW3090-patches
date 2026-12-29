@@ -39,6 +39,12 @@ public final class MaterialYouAccent {
         return (context.getColor(id) & 0x00ffffff) | (original & 0xff000000);
     }
 
+    /** Màu nhấn cho giao diện do bản vá tự vẽ: màu chọn trong Cài đặt, nếu có, thay màu gốc. */
+    public static int custom(Context context, int original) {
+        // Không so với -1: màu trắng cũng có giá trị -1.
+        return AccentPreferences.hasCustomColor(context) ? AccentPreferences.customArgb(context) : original;
+    }
+
     public static int foregroundOnAccent(Context context, int background) {
         if (resourceId(context) == 0 && !AccentPreferences.hasCustomColor(context)) return Color.WHITE;
         // Black and white have equal contrast at a relative luminance of about 0.179.

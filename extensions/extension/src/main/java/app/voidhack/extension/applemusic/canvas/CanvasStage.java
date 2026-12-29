@@ -102,8 +102,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         // Mở lời bài hát hay danh sách phát thì ảnh bìa lớn biến mất.
         // Đang thu nhỏ hay kéo lên mà tab lời/danh sách phát vẫn đang bật thì Canvas không được hiện,
         // nếu không nó sẽ lóe lên rồi tắt ngay khi tab lộ ra.
-        boolean eligible = shrinking
-            || (!expanded ? !sideTabOpen() : artwork != null && artwork.isShown());
+        boolean eligible = (!expanded ? !sideTabOpen() : artwork != null && artwork.isShown() && !sideTabOpen());
         float position = Math.max(0f, Math.min(1f, 1f - down / 0.35f));
         if (boxed) fitArtwork(at);
 
@@ -119,19 +118,22 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
                 PlayerGestures.enterFrom = 0;
             }
         }
-        boolean artworkGone = artwork == null || !artwork.isShown();
-        if (closing && (artworkGone || now > closeDeadline)) closing = false;
-        float target = eligible && video.playing && !closing ? 1f : 0f;
-        if (fade != target) {
-            // Đang đóng lại sau khi thu nhỏ thì tắt nhanh gấp ba lần.
-            float change = closing ? step * 3f : step;
-            fade = target > fade ? Math.min(target, fade + change) : Math.max(target, fade - change);
+        trackTab(expanded);
+        // Kéo thu trình phát giữa chừng thì bỏ biến hình.
+        if (morph != null && !expanded) {
+            android.animation.ValueAnimator running = morph;
+            running.cancel();
+            endMorph(sideTabOpen() ? 1f : 0f);
+        }
+        float goal = eligible && video.playing ? 1f : 0f;
+        if (fade != goal) {
+            fade = goal > fade ? Math.min(goal, fade + step) : Math.max(goal, fade - step);
             root.postInvalidateOnAnimation();
         }
         float eased = fade * fade * (3f - 2f * fade);
         // Đang kéo thu nhỏ hoặc chuyển cảnh: đứng yên lớp mờ (đỡ đọc lại khung hình từ GPU)
         // và đưa lớp video lên bộ nhớ đệm GPU để chỉ đổi độ trong suốt, không vẽ lại.
-        boolean moving = position < 1f || shrinking || closing;
+        boolean moving = position < 1f || morph != null;
         blur.setFrozen(moving);
         if (moving != layerHardware) {
             layerHardware = moving;
@@ -142,6 +144,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         layer.setAlpha(Math.max(0.01f, eased * position));
         layer.setVisibility(drawing ? View.VISIBLE : View.INVISIBLE);
         video.setPlaying(drawing);
+        if (morph != null) applyMorph(at);
 
         full = expanded && eligible;
         if (!full) {
@@ -149,15 +152,10 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
             scheduled = false;
             if (hidden) show();
         }
-        if (closing && fade == 0f && pendingAfter != null) {
-            // Canvas đã biến mất: chờ thêm một nhịp rồi mới mở tab lời.
-            Runnable open = pendingAfter;
-            pendingAfter = null;
-            handler.postDelayed(open, 90);
-        }
-        if (restorePending && !shrinking && (fade == 0f || (eligible && now > restoreAfter))) restoreFull();
-        // Đang thu nhỏ thì Canvas là thứ duy nhất nhìn thấy; thu xong thì giữ ảnh bìa hiện cho tới khi app chuyển cảnh.
-        if (!shrinking && !restorePending) fadeCover(position > 0f ? eased : 0f);
+        // Ảnh bìa lớn giữ trong suốt khi Canvas đang che nó.
+        // Trong lúc biến hình Canvas là ảnh duy nhất được thấy, kể cả với chuyển cảnh ảnh bìa của app.
+        fadeCover(position > 0f ? (morph != null ? 1f : eased) : 0f);
+        if (morph == null && expanded && sideTabOpen()) rememberThumb(at);
         if (full && !boxed && video.playing && !scheduled && !hidden) restartTimer();
         return true;
     }
@@ -214,117 +212,151 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         return scale;
     }
 
-    // ---- Thu nhỏ Canvas vào ảnh bìa trước khi mở tab lời ----
-    private boolean shrinking, restorePending, closing;
-    private Runnable pendingAfter;
-    private long closeDeadline;
-    private long restoreAfter;
-    private float corner;
+    // ---- Biến hình giữa Canvas toàn màn hình và ảnh bìa nhỏ của tab lời / Queue ----
+    private static final long MORPH_MS = 300;
+    private final android.graphics.Rect frame = new android.graphics.Rect();
+    private final android.graphics.RectF target = new android.graphics.RectF();
+    private android.animation.ValueAnimator morph;
+    private float morphAt, corner;
+    private Boolean tabWasOpen;
+    private View thumb;
+    private float thumbAlpha;
 
     /** Canvas đang tràn màn hình và trình phát đã ẩn: cho vuốt chuyển bài toàn màn hình. */
     boolean isHiddenPlaying() {
         return !released && hidden && !boxed && full && video.playing;
     }
 
+    /** Canvas đang hiện đầy màn hình, mở tab lời lúc này sẽ có biến hình. */
     boolean canShrink() {
-        return !released && !shrinking && !closing && full && (boxed || !hidden) && video.playing
-            && layer.getVisibility() == View.VISIBLE && fade > 0.5f;
+        return !released && morph == null && full && (boxed || !hidden) && video.playing
+                && layer.getVisibility() == View.VISIBLE && fade > 0.5f;
     }
 
-    private final android.graphics.Rect frame = new android.graphics.Rect();
-
-    // Làm mờ ảnh bìa hiện dần đúng lúc Canvas tắt đi.
-    private void crossfadeCover() {
-        View c = cover;
-        if (c != null) c.animate().alpha(coverAlpha).setDuration(150);
+    private void trackTab(boolean expanded) {
+        boolean open = sideTabOpen();
+        if (tabWasOpen != null && open != tabWasOpen && expanded && !boxed && video.playing
+                && (!open || fade > 0.5f)) {
+            startMorph(open ? 1f : 0f);
+        }
+        tabWasOpen = open;
     }
 
-    /**
-     * Canvas thu nhỏ về đúng khung ảnh bìa rồi tắt, sau đó mới chạy `after` (mở tab lời).
-     * Lớp video được scale riêng hai chiều cho trùng khung đích, còn hình bên trong được cắt giữa lại
-     * ở từng khung hình nên không méo. Không đổi kích thước nên giao diện không phải đo lại.
-     */
-    void shrinkThen(Runnable after) {
-        View art = find("fullplayerSongImage");
-        if (art == null || !art.isShown() || art.getWidth() == 0) art = find("artwork_container");
-        if (art == null || !art.isShown() || art.getWidth() == 0 || !canShrink()) {
-            after.run();
-            return;
+    private void startMorph(float to) {
+        if (morph != null) morph.cancel();
+        else {
+            morphAt = 1f - to;
+            headerTarget();
         }
-        restorePending = true;
-        restoreAfter = SystemClock.uptimeMillis() + 1500;
-        if (boxed) {
-            // Ngang/tablet: Canvas đã nằm trong khung ảnh bìa, chỉ cần chuyển sang ảnh bìa rồi mới mở lời.
-            beginClosing(after);
-            return;
-        }
-        float d = activity.getResources().getDisplayMetrics().density;
-        int[] at = new int[2], rootAt = new int[2];
-        art.getLocationOnScreen(at);
-        root.getLocationOnScreen(rootAt);
-        float toW = art.getWidth() * scaleOf(art, true), toH = art.getHeight() * scaleOf(art, false);
-        float toL = at[0] - rootAt[0], toT = at[1] - rootAt[1];
-        float fromW = root.getWidth(), fromH = root.getHeight();
-        float toCorner = 12 * d;
-        float dx = toL + toW / 2f - fromW / 2f, dy = toT + toH / 2f - fromH / 2f;
-
-        shrinking = true;
-        corner = 0f;
-        frame.set(0, 0, Math.round(fromW), Math.round(fromH));
-        video.setPivotX(fromW / 2f);
-        video.setPivotY(fromH / 2f);
-        // Bo góc ở lớp ngoài (không bị scale) để góc luôn tròn đều.
         layer.setOutlineProvider(new android.view.ViewOutlineProvider() {
             @Override public void getOutline(View view, android.graphics.Outline outline) {
                 outline.setRoundRect(frame, corner);
             }
         });
         layer.setClipToOutline(true);
-        scrim.animate().cancel();
-
-        android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        animator.setDuration(360);
-        animator.setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f));
+        android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(morphAt, to);
+        animator.setDuration(MORPH_MS);
+        animator.setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0.06f, 0f, 1f));
         animator.addUpdateListener(a -> {
-            float t = (float) a.getAnimatedValue();
-            float sx = 1f + (toW / fromW - 1f) * t, sy = 1f + (toH / fromH - 1f) * t;
-            // Khung nhìn thấy đi thẳng từ toàn màn hình tới đúng bốn cạnh của ảnh bìa.
-            frame.set(Math.round(toL * t), Math.round(toT * t),
-                Math.round(fromW + (toL + toW - fromW) * t), Math.round(fromH + (toT + toH - fromH) * t));
-            corner = toCorner * t;
-            video.setScaleX(sx);
-            video.setScaleY(sy);
-            video.setTranslationX(dx * t);
-            video.setTranslationY(dy * t);
-            video.crop(sx, sy);
-            layer.invalidateOutline();
-            shade.setAlpha(1f - t);
-            scrim.setAlpha(0f);
+            morphAt = (float) a.getAnimatedValue();
+            root.postInvalidateOnAnimation();
         });
         animator.addListener(new android.animation.AnimatorListenerAdapter() {
+            private boolean cancelled;
+            @Override public void onAnimationCancel(android.animation.Animator animation) {
+                cancelled = true;
+            }
             @Override public void onAnimationEnd(android.animation.Animator animation) {
-                shrinking = false;
-                // Stage đã bị gỡ giữa chừng thì không còn onPreDraw để mở tab, nên mở ngay.
-                if (released) after.run(); else beginClosing(after);
+                if (!cancelled) endMorph(to);
             }
         });
+        morph = animator;
         animator.start();
     }
 
-    // Ảnh bìa hiện lại đúng chỗ Canvas vừa thu vào. Canvas tắt hẳn trước, rồi tab lời mới được mở
-    // (xem onPreDraw) để hai cảnh không chồng lên nhau.
-    private void beginClosing(Runnable after) {
-        crossfadeCover();
-        closing = true;
-        closeDeadline = restoreAfter;
-        pendingAfter = after;
-        root.postInvalidateOnAnimation();
+    /** Vị trí ảnh bìa nhỏ đo được lần trước, giữ qua các bài. */
+    private static final android.graphics.RectF resting = new android.graphics.RectF();
+    private static int restingWidth;
+
+    // Theo bố cục của Apple Music 7.1.0: ảnh 60dp, lề đầu 32dp, đỉnh trang lời/Queue trùng đỉnh player_container.
+    private void headerTarget() {
+        if (restingWidth == root.getWidth() && !resting.isEmpty()) {
+            target.set(resting);
+            return;
+        }
+        float d = activity.getResources().getDisplayMetrics().density;
+        View container = find("player_container");
+        float top = 32 * d;
+        if (container != null) {
+            int[] at = new int[2], rootAt = new int[2];
+            container.getLocationOnScreen(at);
+            root.getLocationOnScreen(rootAt);
+            top = at[1] - rootAt[1];
+        }
+        float left = root.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
+                ? root.getWidth() - 92 * d : 32 * d;
+        target.set(left, top, left + 60 * d, top + 60 * d);
     }
 
-    private void restoreFull() {
-        restorePending = false;
-        restoreCover();
-        if (boxed) return;
+    private View headerThumb() {
+        View lyrics = find("lyrics_thumbnail_container");
+        if (lyrics != null && lyrics.isShown()) return lyrics;
+        View queue = find("queue_thumbnail_container");
+        return queue != null && queue.isShown() ? queue : null;
+    }
+
+    // Chỉ đo khi đã đứng yên: lúc chuyển cảnh Apple Music tự di chuyển ảnh này từ ảnh bìa lớn tới.
+    private void rememberThumb(int[] rootAt) {
+        View view = headerThumb();
+        if (view == null || view.getWidth() == 0 || view.getAlpha() < 1f) return;
+        float d = activity.getResources().getDisplayMetrics().density;
+        if (view.getWidth() > 61 * d) return;
+        int[] at = new int[2];
+        view.getLocationOnScreen(at);
+        float left = at[0] - rootAt[0], top = at[1] - rootAt[1];
+        if (top < 0 || top > root.getHeight() / 5f) return;
+        resting.set(left, top, left + view.getWidth(), top + view.getHeight());
+        restingWidth = root.getWidth();
+    }
+
+    private void applyMorph(int[] rootAt) {
+        View current = headerThumb();
+        if (current != null && current != thumb) {
+            restoreThumb();
+            thumb = current;
+            thumbAlpha = current.getAlpha() > 0f ? current.getAlpha() : 1f;
+        }
+        if (thumb != null) thumb.setAlpha(morphAt < 0.92f ? 0f : thumbAlpha * (morphAt - 0.92f) / 0.08f);
+        float t = morphAt, w = root.getWidth(), h = root.getHeight();
+        float left = target.left * t, top = target.top * t;
+        float right = w + (target.right - w) * t, bottom = h + (target.bottom - h) * t;
+        float sx = (right - left) / w, sy = (bottom - top) / h;
+        frame.set(Math.round(left), Math.round(top), Math.round(right), Math.round(bottom));
+        corner = 5 * activity.getResources().getDisplayMetrics().density * t;
+        video.setPivotX(w / 2f);
+        video.setPivotY(h / 2f);
+        video.setScaleX(sx);
+        video.setScaleY(sy);
+        video.setTranslationX((left + right) / 2f - w / 2f);
+        video.setTranslationY((top + bottom) / 2f - h / 2f);
+        video.crop(sx, sy);
+        layer.invalidateOutline();
+        shade.setAlpha(1f - t);
+        layer.setAlpha(t < 0.75f ? 1f : Math.max(0.01f, (1f - t) * 4f));
+        layer.setVisibility(View.VISIBLE);
+        video.setPlaying(true);
+    }
+
+    private void restoreThumb() {
+        if (thumb != null) thumb.setAlpha(thumbAlpha);
+        thumb = null;
+    }
+
+    private void endMorph(float at) {
+        morph = null;
+        restoreThumb();
+        // Đã vào tab lời thì Canvas tắt hẳn ngay, không mờ dần thêm một lần nữa.
+        fade = 1f - at;
         video.setScaleX(1f);
         video.setScaleY(1f);
         video.setTranslationX(0f);
@@ -333,6 +365,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         layer.setClipToOutline(false);
         layer.setOutlineProvider(android.view.ViewOutlineProvider.BACKGROUND);
         shade.setAlpha(1f);
+        root.postInvalidateOnAnimation();
     }
 
     boolean isHidden() {
@@ -589,11 +622,12 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
     void release() {
         released = true;
         dropHeld();
-        if (pendingAfter != null) {
-            Runnable open = pendingAfter;
-            pendingAfter = null;
-            open.run();
+        if (morph != null) {
+            android.animation.ValueAnimator running = morph;
+            running.cancel();
+            morph = null;
         }
+        restoreThumb();
         handler.removeCallbacks(this);
         if (hidden) showAfterTitle(); else show();
         restoreCover();

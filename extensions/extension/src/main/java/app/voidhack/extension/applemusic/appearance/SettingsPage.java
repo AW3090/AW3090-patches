@@ -365,7 +365,8 @@ public class SettingsPage {
         int resId = activity.getResources().getIdentifier(name, "color", activity.getPackageName());
         if (resId == 0) return fallback;
         try {
-            return activity.getColor(resId);
+            int color = activity.getColor(resId);
+            return "key_color".equals(name) ? MaterialYouAccent.custom(activity, color) : color;
         } catch (RuntimeException ignored) {
             return fallback;
         }

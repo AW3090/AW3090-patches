@@ -318,7 +318,8 @@ public final class PatchSettings {
             hexInput.setTextColor(page.primary);
             hexInput.setHintTextColor(page.secondary);
             if (currentHex != null) hexInput.setText("#" + currentHex);
-            inputGroup.addView(hexInput);
+            app.voidhack.extension.applemusic.appearance.ColorPicker.attach(activity, inputGroup, hexInput,
+                    currentHex != null ? AccentPreferences.customArgb(activity) : page.accent);
 
             LinearLayout buttons = new LinearLayout(activity);
             buttons.setOrientation(LinearLayout.HORIZONTAL);
