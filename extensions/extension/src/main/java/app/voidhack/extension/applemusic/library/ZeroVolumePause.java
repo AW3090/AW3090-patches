@@ -1,10 +1,13 @@
 package app.voidhack.extension.applemusic.library;
 
+import app.voidhack.extension.applemusic.quality.UsbDirectPlaybackActivity;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.media.AudioAttributes;
 import android.media.AudioManager;
+import android.media.AudioPlaybackConfiguration;
 import android.media.session.MediaController;
 import android.media.session.MediaSession;
 import android.media.session.PlaybackState;
@@ -17,6 +20,10 @@ import java.util.Locale;
 public final class ZeroVolumePause {
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
     private static Context app;
+    // Android ignores volume keys with the screen off unless some media stream is active.
+    private static final UsbDirectPlaybackActivity SILENCE = new UsbDirectPlaybackActivity();
+    private static final long SILENCE_LIMIT_MS = 10 * 60 * 1000L;
+    private static final Runnable END_SILENCE = () -> silence(false);
     private static MediaController controller;
     /** This class paused playback and may resume it. */
     private static boolean pausedByMute;
@@ -49,7 +56,10 @@ public final class ZeroVolumePause {
         BroadcastReceiver receiver = new BroadcastReceiver() {
             @Override public void onReceive(Context c, Intent intent) {
                 // Headphones went away: never resume out loud on another output.
-                if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) pausedByMute = false;
+                if (AudioManager.ACTION_AUDIO_BECOMING_NOISY.equals(intent.getAction())) {
+                    pausedByMute = false;
+                    silence(false);
+                }
                 else apply();
             }
         };
@@ -70,6 +80,7 @@ public final class ZeroVolumePause {
         controller = source;
         if (pausedByMute && pauseConfirmed) {
             pausedByMute = false;
+            silence(false);
             if (muted()) allowSilent = true;
         }
         apply();
@@ -86,6 +97,7 @@ public final class ZeroVolumePause {
         if (!muted) allowSilent = false;
         if (!enabled(app)) {
             pausedByMute = false;
+            silence(false);
             return;
         }
         if (controller == null) return;
@@ -97,13 +109,31 @@ public final class ZeroVolumePause {
             pausedByMute = true;
             pauseConfirmed = false;
             controller.getTransportControls().pause();
+            silence(true);
         } else if (!muted && pausedByMute) {
             pausedByMute = false;
-            AudioManager audio = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
-            // Another app may have started playing in the meantime.
+            // Another app may have started playing in the meantime. Checked while our silence runs.
+            boolean otherMedia = otherMediaPlaying();
+            silence(false);
             // A pause still in flight also needs play() to cancel it.
-            if (playing || !audio.isMusicActive()) controller.getTransportControls().play();
+            if (playing || !otherMedia) controller.getTransportControls().play();
         }
+    }
+
+    private static boolean otherMediaPlaying() {
+        AudioManager audio = (AudioManager) app.getSystemService(Context.AUDIO_SERVICE);
+        int media = 0;
+        for (AudioPlaybackConfiguration config : audio.getActivePlaybackConfigurations()) {
+            if (config.getAudioAttributes().getUsage() == AudioAttributes.USAGE_MEDIA) media++;
+        }
+        return media > 1;
+    }
+
+    private static void silence(boolean on) {
+        MAIN.removeCallbacks(END_SILENCE);
+        SILENCE.setPlaying(on);
+        if (on) MAIN.postDelayed(END_SILENCE, SILENCE_LIMIT_MS);
+        else SILENCE.release();
     }
 
     public static boolean enabled(Context c) {
