@@ -1,3 +1,9 @@
+## [1.2.0-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-29)
+
+### ✨ New Features
+
+* add Pause at zero volume patch ([e3164eb](https://github.com/AW3090/AW3090-patches/commit/e3164ebd28040d167cf32960625695a787e85129))
+
 ## [1.1.0](https://github.com/AW3090/AW3090-patches/compare/v1.0.2...v1.1.0) (2026-12-29)
 
 ### ✨ New Features
