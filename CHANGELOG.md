@@ -1,3 +1,9 @@
+## [1.2.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-29)
+
+### ✨ New Features
+
+* pick Material You accent color from in-app settings ([4775fda](https://github.com/AW3090/AW3090-patches/commit/4775fda1c7730298608ec11cbe95f5b38e4a6d97))
+
 ## [1.2.0-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.1.0...v1.2.0-dev.1) (2026-12-29)
 
 ### ✨ New Features
