@@ -1,3 +1,16 @@
+## [1.2.0-dev.11](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.10...v1.2.0-dev.11) (2026-12-29)
+
+### ✨ New Features
+
+* add version info and debug logs, and move AW3090 Patches settings to the top ([d9270bb](https://github.com/AW3090/AW3090-patches/commit/d9270bb32e0ece1de92ac348e57f826fbe78760c))
+* remove Immersive Player and Discord Rich Presence ([b371a62](https://github.com/AW3090/AW3090-patches/commit/b371a622ac3311102d3cc29fbfd6b6f488b9d2d5))
+
+### 🐛 Bug Fixes
+
+* handle duplicate USB DAC setups and retry mixer formats ([52d0a9d](https://github.com/AW3090/AW3090-patches/commit/52d0a9d44f678b7180cab7b66724ea376a48afda))
+* keep fade on pause and resume always on ([651423d](https://github.com/AW3090/AW3090-patches/commit/651423d90e32aa6615059fece262ad54b5a1ef61))
+* restore shared hooks removed with Immersive Player and Discord ([c5ff903](https://github.com/AW3090/AW3090-patches/commit/c5ff903478c71bda831695528d78741061eca9ae))
+
 ## [1.2.0-dev.10](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.9...v1.2.0-dev.10) (2026-12-29)
 
 ### ✨ New Features
