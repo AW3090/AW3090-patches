@@ -1,3 +1,9 @@
+## [1.2.0-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-29)
+
+### ✨ New Features
+
+* add accent color picker and smoother Canvas to lyrics transition ([7c0eba2](https://github.com/AW3090/AW3090-patches/commit/7c0eba2b46b6d8b8c7de801c2706384cbbd953c6))
+
 ## [1.2.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.1...v1.2.0-dev.2) (2026-12-29)
 
 ### ✨ New Features
