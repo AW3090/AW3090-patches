@@ -1,3 +1,14 @@
+## [1.2.0-dev.10](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.9...v1.2.0-dev.10) (2026-12-29)
+
+### ✨ New Features
+
+* select more recommended patches by default ([6ca1b74](https://github.com/AW3090/AW3090-patches/commit/6ca1b742b039044be10cda644e9abab27b55b86a))
+
+### 🐛 Bug Fixes
+
+* preserve native blur on minimized buttons and mini-player transitions ([74e2538](https://github.com/AW3090/AW3090-patches/commit/74e2538f6f92121a57a7c5f7ff16014f0a5e4ba8))
+* smaller, wider Canvas lyric line that scrolls sideways when long ([f13bdfd](https://github.com/AW3090/AW3090-patches/commit/f13bdfd0d5cacc10374ffd60f62f7dfc4f8f83fe))
+
 ## [1.2.0-dev.9](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.8...v1.2.0-dev.9) (2026-12-29)
 
 ### 🐛 Bug Fixes

@@ -1,11 +1,11 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.2.0-dev.9",
+  "version": "1.2.0-dev.10",
   "patches": [
     {
       "name": "Add a song to multiple playlists",
       "description": "Select multiple playlists in Apple's Add to Playlist screen and add the song to all selected playlists in order.",
-      "default": false,
+      "default": true,
       "category": "Library & Playlists",
       "compatiblePackages": [
         {
@@ -189,7 +189,7 @@
     {
       "name": "Android Auto full library lists",
       "description": "Adds Songs to the Android Auto library and shows complete song, album, artist, and playlist lists.",
-      "default": false,
+      "default": true,
       "category": "Android Auto",
       "compatiblePackages": [
         {
@@ -281,7 +281,7 @@
     {
       "name": "Android Auto full playback queue",
       "description": "Show all upcoming tracks in a single scrollable Android Auto playback queue.",
-      "default": false,
+      "default": true,
       "category": "Android Auto",
       "compatiblePackages": [
         {
@@ -1322,7 +1322,7 @@
     {
       "name": "Fade on pause and resume",
       "description": "Fades the volume out when playback pauses and back in when it resumes.",
-      "default": false,
+      "default": true,
       "category": "Audio & Playback",
       "compatiblePackages": [
         {
@@ -1598,7 +1598,7 @@
     {
       "name": "Fix playlist header metadata",
       "description": "Keeps audio badges and the updated date when a playlist refresh omits them from the catalog response.",
-      "default": false,
+      "default": true,
       "category": "Fixes",
       "compatiblePackages": [
         {
@@ -1926,7 +1926,7 @@
     {
       "name": "Keep playing after closing",
       "description": "Keeps music playing after Apple Music is swiped away from recent apps.",
-      "default": false,
+      "default": true,
       "category": "Audio & Playback",
       "compatiblePackages": [
         {
@@ -3040,7 +3040,7 @@
     {
       "name": "Now Playing swipe gestures",
       "description": "Swipe sideways to change songs, swipe up for lyrics (left half) or the queue (right half), and hold an artwork edge to seek.",
-      "default": false,
+      "default": true,
       "category": "Now Playing",
       "compatiblePackages": [
         {
@@ -3390,7 +3390,7 @@
     {
       "name": "Playback history",
       "description": "Adds a Library section for browsing and playing recently played Apple Music tracks.",
-      "default": false,
+      "default": true,
       "category": "Library & Playlists",
       "compatiblePackages": [
         {
