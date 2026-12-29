@@ -1,3 +1,9 @@
+## [1.2.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* restore previous Canvas closing transition ([47e20fb](https://github.com/AW3090/AW3090-patches/commit/47e20fba3aac3de050af86ed7bcc4de38666934b))
+
 ## [1.2.0-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.2...v1.2.0-dev.3) (2026-12-29)
 
 ### ✨ New Features
