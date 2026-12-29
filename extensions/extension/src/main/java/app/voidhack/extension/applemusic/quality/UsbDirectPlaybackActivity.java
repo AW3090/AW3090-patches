@@ -1,9 +1,9 @@
 package app.voidhack.extension.applemusic.quality;
 
+import app.voidhack.extension.applemusic.diagnostics.PatchLog;
 import android.media.AudioAttributes;
 import android.media.AudioFormat;
 import android.media.AudioTrack;
-import android.util.Log;
 
 public final class UsbDirectPlaybackActivity {
     private static final int SAMPLE_RATE = 48_000;
@@ -23,7 +23,7 @@ public final class UsbDirectPlaybackActivity {
                 track.pause();
             }
         } catch (RuntimeException error) {
-            Log.w("VoidhackUsbDirect", "Could not update Android audio playback activity", error);
+            PatchLog.w("VoidhackUsbDirect", "Could not update Android audio playback activity", error);
             release();
         }
     }
