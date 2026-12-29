@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-29T07:39:59",
-  "description": "## [1.2.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-29)\n\n### 🐛 Bug Fixes\n\n* restore previous Canvas closing transition ([47e20fb](https://github.com/AW3090/AW3090-patches/commit/47e20fba3aac3de050af86ed7bcc4de38666934b))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.4/patches-1.2.0-dev.4.mpp",
+  "created_at": "2026-12-29T08:21:22",
+  "description": "## [1.2.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.4...v1.2.0-dev.5) (2026-12-29)\n\n### 🐛 Bug Fixes\n\n* apply picked accent color to Apple Music settings and Compose screens ([2e46a69](https://github.com/AW3090/AW3090-patches/commit/2e46a697f77778618c9349fe3becdaf1a185a8e0))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.5/patches-1.2.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.2.0-dev.4"
+  "version": "1.2.0-dev.5"
 }

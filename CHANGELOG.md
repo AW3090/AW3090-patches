@@ -1,3 +1,9 @@
+## [1.2.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.4...v1.2.0-dev.5) (2026-12-29)
+
+### 🐛 Bug Fixes
+
+* apply picked accent color to Apple Music settings and Compose screens ([2e46a69](https://github.com/AW3090/AW3090-patches/commit/2e46a697f77778618c9349fe3becdaf1a185a8e0))
+
 ## [1.2.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.3...v1.2.0-dev.4) (2026-12-29)
 
 ### 🐛 Bug Fixes
