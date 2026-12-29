@@ -28,6 +28,7 @@ import android.util.Log;
 
 import java.lang.ref.WeakReference;
 import java.nio.ByteBuffer;
+import app.voidhack.extension.applemusic.library.PlaybackFade;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashSet;
@@ -2083,6 +2084,9 @@ public final class UsbDirectAudioEngine {
         private final Object pauseLock = new Object();
         private volatile boolean running = true;
         private volatile boolean paused = false;
+        private volatile boolean fadingOut = false;
+        private volatile boolean resetGain = false;
+        private float gain = 1f;
         private volatile boolean failed = false;
         private volatile int lastWriteError = 0;
         private volatile int measuredRateHz;
@@ -2112,6 +2116,12 @@ public final class UsbDirectAudioEngine {
         void enqueueFlush(int seq) {
             synchronized (pauseLock) {
                 if (!running) return;
+                if (fadingOut) {
+                    // A seek, not a pause: stop at once and restart at full volume.
+                    fadingOut = false;
+                    paused = true;
+                    resetGain = true;
+                }
                 queue.clear();
                 pendingPcmCount.set(0);
                 queue.offer(new QueueItem(QueueItem.KIND_FLUSH, null, 0, seq));
@@ -2129,7 +2139,13 @@ public final class UsbDirectAudioEngine {
 
         void setPaused(boolean pause) {
             synchronized (pauseLock) {
-                this.paused = pause;
+                if (!pause) {
+                    fadingOut = false;
+                    paused = false;
+                } else if (!paused && !fadingOut) {
+                    if (PlaybackFade.fadeMillis() > 0 && pendingPcmCount.get() > 0) fadingOut = true;
+                    else paused = true;
+                }
                 pauseLock.notifyAll();
             }
         }
@@ -2222,6 +2238,28 @@ public final class UsbDirectAudioEngine {
             return false;
         }
 
+        private void fade(QueueItem item) {
+            if (resetGain) {
+                resetGain = false;
+                gain = 1f;
+            }
+            float target = fadingOut ? 0f : 1f;
+            if (gain == 1f && target == 1f) return;
+            int millis = PlaybackFade.fadeMillis();
+            float step = millis > 0 && activeSampleRateHz > 0 ? 1000f / (activeSampleRateHz * (float) millis) : 1f;
+            gain = PcmFade.apply(item.data, item.encoding, activeChannelCount, gain, target, step);
+        }
+
+        private void finishFade() {
+            synchronized (pauseLock) {
+                if (!fadingOut) return;
+                fadingOut = false;
+                paused = true;
+                // Fade in on resume even if the queue ran out before silence.
+                gain = 0f;
+            }
+        }
+
         private void stream(UsbDirectPlaybackActivity playbackActivity) {
             boolean drainedWhilePaused = false;
             while (running) {
@@ -2247,7 +2285,10 @@ public final class UsbDirectAudioEngine {
                     continue;
                 }
                 if (!running) return;
-                if (item == null) continue;
+                if (item == null) {
+                    if (fadingOut) finishFade();
+                    continue;
+                }
 
                 switch (item.kind) {
                     case QueueItem.KIND_STOP:
@@ -2266,6 +2307,7 @@ public final class UsbDirectAudioEngine {
                     case QueueItem.KIND_PCM:
                         pendingPcmCount.decrementAndGet();
                         playbackActivity.setPlaying(true);
+                        fade(item);
                         int written = UsbDirectNative.nativeWritePcm(
                                 handle, item.data, 0, item.data.length, item.encoding);
                         if (written < 0) {
@@ -2278,6 +2320,7 @@ public final class UsbDirectAudioEngine {
                             return;
                         }
                         measuredRateHz = UsbDirectNative.nativeGetMeasuredRateHz(handle);
+                        if (fadingOut && gain <= 0f) finishFade();
                         break;
                     default:
                         break;
