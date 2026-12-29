@@ -6,7 +6,6 @@ import android.media.VolumeShaper;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
-import java.util.Locale;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -39,7 +38,7 @@ public final class PlaybackFade {
             faded = false;
             return;
         }
-        if (Build.VERSION.SDK_INT >= 26 && app != null && enabled(app)
+        if (Build.VERSION.SDK_INT >= 26 && app != null
                 && track.getPlayState() == AudioTrack.PLAYSTATE_PLAYING
                 && ramp(track, 1f, 0f)) {
             faded = true;
@@ -71,17 +70,17 @@ public final class PlaybackFade {
             if (faded || current != null) {
                 faded = false;
                 float from = resumedMidFade && current != null ? current.getVolume() : 0f;
-                // Always replace a faded-out shaper, even if the option was just switched off.
-                if (!enabled(app) || !ramp(track, from, 1f)) release(track);
+                // Replace the faded-out shaper.
+                if (!ramp(track, from, 1f)) release(track);
             }
         }
         track.play();
     }
 
-    /** Fade length for outputs that shape their own samples, or 0 when fading is off. */
+    /** Fade length for outputs that shape their own samples, or 0 when the patch is not applied. */
     public static int fadeMillis() {
         Context context = app;
-        return context != null && enabled(context) ? FADE_MS : 0;
+        return context != null ? FADE_MS : 0;
     }
 
     private static boolean cancel(AudioTrack track) {
@@ -121,26 +120,5 @@ public final class PlaybackFade {
             old = SHAPERS.remove(track);
         }
         if (old != null) old.close();
-    }
-
-    public static boolean enabled(Context c) {
-        return c.getSharedPreferences("voidhack_fade", Context.MODE_PRIVATE).getBoolean("enabled", true);
-    }
-
-    static void set(Context c, boolean on) {
-        c.getSharedPreferences("voidhack_fade", Context.MODE_PRIVATE).edit().putBoolean("enabled", on).apply();
-    }
-
-    private static boolean vietnamese(Context c) {
-        Locale locale = c.getResources().getConfiguration().getLocales().get(0);
-        return "vi".equals(locale.getLanguage());
-    }
-
-    static String title(Context c) {
-        return vietnamese(c) ? "Nhỏ dần khi dừng, to dần khi phát" : "Fade on pause and resume";
-    }
-
-    static String summary(Context c) {
-        return vietnamese(c) ? "Âm lượng thay đổi mượt thay vì ngắt đột ngột" : "Smooth volume instead of a sudden stop";
     }
 }

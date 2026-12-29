@@ -52,6 +52,5 @@ val playbackFadePatch = bytecodePatch(
             }
         }
         check(replaced.size == 2) { "Expected AudioTrack pause and play in DefaultAudioSink, found $replaced" }
-        enableSettingsEntry("playbackFade")
     }
 }
