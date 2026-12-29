@@ -1,5 +1,6 @@
 package app.voidhack.extension.applemusic.appearance;
 
+import app.voidhack.extension.applemusic.diagnostics.PatchLog;
 import android.app.Activity;
 import android.app.Application;
 import android.content.Context;
@@ -11,7 +12,6 @@ import android.os.Bundle;
 import android.os.ParcelFileDescriptor;
 import android.system.Os;
 import android.system.OsConstants;
-import android.util.Log;
 import java.io.FileDescriptor;
 import java.io.FileOutputStream;
 import java.util.Collections;
@@ -101,7 +101,7 @@ public final class AccentOverride {
             }
             context.getResources().addLoaders(loader);
         } catch (Exception error) {
-            Log.w("AccentOverride", "Could not apply the accent color", error);
+            PatchLog.w("AccentOverride", "Could not apply the accent color", error);
         }
     }
 }
