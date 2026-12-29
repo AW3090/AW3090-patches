@@ -67,7 +67,7 @@ private fun MutableClass.addQueueMethod(
 val androidAutoQueuePatch = bytecodePatch(
     name = "Android Auto full playback queue",
     description = "Show all upcoming tracks in a single scrollable Android Auto playback queue.",
-    default = false,
+    default = true,
 ) {
     category("Android Auto")
 

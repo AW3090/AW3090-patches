@@ -14,7 +14,7 @@ private const val FADE_HOOK = "Lapp/voidhack/extension/applemusic/library/Playba
 val playbackFadePatch = bytecodePatch(
     name = "Fade on pause and resume",
     description = "Fades the volume out when playback pauses and back in when it resumes.",
-    default = false,
+    default = true,
 ) {
     category("Audio & Playback")
 

@@ -195,7 +195,7 @@ val musicRecommendationsPatch = bytecodePatch(
 val playbackHistoryPatch = bytecodePatch(
     name = "Playback history",
     description = "Adds a Library section for browsing and playing recently played Apple Music tracks.",
-    default = false,
+    default = true,
 ) {
     category("Library & Playlists")
 

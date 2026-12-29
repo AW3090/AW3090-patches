@@ -155,7 +155,7 @@ private val multiplePlaylistAddResources = resourcePatch {
 val multiplePlaylistAddPatch = bytecodePatch(
     name = "Add a song to multiple playlists",
     description = "Select multiple playlists in Apple's Add to Playlist screen and add the song to all selected playlists in order.",
-    default = false,
+    default = true,
 ) {
     category("Library & Playlists")
 
