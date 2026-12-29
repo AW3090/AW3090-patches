@@ -37,9 +37,9 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0-dev.7](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;47 patches total
+> **[v1.2.0-dev.8](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.0-dev.8)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total
 <details open>
-<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;47 patches</summary>
+<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;48 patches</summary>
 <br>
 
 **Package name:** `com.apple.android.music`
@@ -65,6 +65,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Custom launcher icon](#custom-launcher-icon) | Recreates the classic white music note on a pink-to-red gradient, or uses your own PNG launcher icon. | • Custom icon<br>• Themed icon |
 | [Discord Rich Presence](#discord-rich-presence) | Shares playback on Discord using local IPC or OAuth, with optional song and project buttons. | • Discord Application ID |
 | [Download via Mornye](#download-via-mornye) | Adds Download via Mornye to song menus and the album download button. It opens the Mornye app on its search screen with the song or album and artist. |  |
+| [Fade on pause and resume](#fade-on-pause-and-resume) | Fades the volume out when playback pauses and back in when it resumes. |  |
 | [Fix Wear OS media controls](#fix-wear-os-media-controls) | Lets watch companion apps with notification access control playback and select upcoming songs. |  |
 | [Fix album artist navigation](#fix-album-artist-navigation) | Recovers the artist ID for album headers when Apple Music returns incomplete artist relationships, so tapping the artist name consistently opens the artist profile. |  |
 | [Fix playlist header metadata](#fix-playlist-header-metadata) | Keeps audio badges and the updated date when a playlist refresh omits them from the catalog response. |  |

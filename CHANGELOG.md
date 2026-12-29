@@ -1,3 +1,9 @@
+## [1.2.0-dev.8](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.7...v1.2.0-dev.8) (2026-12-29)
+
+### ✨ New Features
+
+* add fade on pause and resume patch ([1811742](https://github.com/AW3090/AW3090-patches/commit/181174264af18f080daf99f281c6e47fc0a10bca))
+
 ## [1.2.0-dev.7](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.6...v1.2.0-dev.7) (2026-12-29)
 
 ### 🐛 Bug Fixes
