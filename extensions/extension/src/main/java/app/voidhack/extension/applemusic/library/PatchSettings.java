@@ -1,5 +1,6 @@
 package app.voidhack.extension.applemusic.library;
 
+import app.voidhack.extension.applemusic.appearance.AccentText;
 import app.voidhack.extension.applemusic.appearance.AppleToggle;
 import android.app.Activity;
 import android.content.ActivityNotFoundException;
@@ -278,8 +279,8 @@ public final class PatchSettings {
             if (materialYouAccent()) {
                 String customHex = AccentPreferences.customHex(activity);
                 String summary = customHex != null ? "#" + customHex.toUpperCase()
-                        : "Material You (hệ thống)";
-                entry(group, "Material You Accent", this::showMaterialYouAccent);
+                        : AccentText.get(activity, "system_summary");
+                entry(group, AccentText.get(activity, "title"), this::showMaterialYouAccent);
                 // Reuse the last row's summary slot without adding a brand-new row type.
                 View lastRow = group.getChildAt(group.getChildCount() - 1);
                 if (lastRow instanceof LinearLayout) {
@@ -295,24 +296,24 @@ public final class PatchSettings {
         }
 
         private void showMaterialYouAccent() {
-            SettingsPage page = new SettingsPage(activity, "Material You Accent", backLabel(activity));
+            SettingsPage page = new SettingsPage(activity, AccentText.get(activity, "title"), backLabel(activity));
             LinearLayout body = page.createScrollBody();
 
             boolean systemAvailable = Build.VERSION.SDK_INT >= 31;
             String currentHex = AccentPreferences.customHex(activity);
 
-            body.addView(page.sectionHeader("Màu hiện tại"));
+            body.addView(page.sectionHeader(AccentText.get(activity, "current")));
             LinearLayout statusGroup = page.addListGroup(body);
             TextView status = page.text(currentHex != null ? "#" + currentHex.toUpperCase()
-                            : (systemAvailable ? "Theo hệ thống (Material You)" : "Mặc định (chưa chọn)"),
+                            : (systemAvailable ? AccentText.get(activity, "follow_system") : AccentText.get(activity, "unset")),
                     17, true, page.primary);
             status.setPadding(0, dp(10), 0, dp(10));
             statusGroup.addView(status);
 
-            body.addView(page.sectionHeader("Chọn màu tùy chỉnh"));
+            body.addView(page.sectionHeader(AccentText.get(activity, "custom")));
             LinearLayout inputGroup = page.addListGroup(body);
             EditText hexInput = new EditText(activity);
-            hexInput.setHint("#RRGGBB, ví dụ #12AB67");
+            hexInput.setHint(AccentText.get(activity, "hint"));
             hexInput.setInputType(InputType.TYPE_CLASS_TEXT);
             hexInput.setSingleLine(true);
             hexInput.setTextColor(page.primary);
@@ -326,7 +327,7 @@ public final class PatchSettings {
             buttons.setGravity(Gravity.END);
             buttons.setPadding(0, dp(10), 0, 0);
 
-            TextView save = page.text("Lưu", 15, true, page.accent);
+            TextView save = page.text(AccentText.get(activity, "save"), 15, true, page.accent);
             save.setPadding(dp(14), dp(8), dp(14), dp(8));
             save.setBackground(page.ripple(page.round(0, 8)));
             save.setOnClickListener(v -> {
@@ -336,22 +337,22 @@ public final class PatchSettings {
                 } else if (AccentPreferences.isValidHex(value)) {
                     AccentPreferences.setCustomHex(activity, value);
                 } else {
-                    Toast.makeText(activity, "Mã màu không hợp lệ, cần dạng #RRGGBB", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, AccentText.get(activity, "invalid"), Toast.LENGTH_SHORT).show();
                     return;
                 }
-                Toast.makeText(activity, "Đã lưu. Khởi động lại Apple Music để áp dụng toàn bộ.",
+                Toast.makeText(activity, AccentText.get(activity, "saved"),
                         Toast.LENGTH_LONG).show();
                 page.dialog.dismiss();
             });
             buttons.addView(save);
 
             if (systemAvailable) {
-                TextView useSystem = page.text("Dùng màu hệ thống", 15, false, page.secondary);
+                TextView useSystem = page.text(AccentText.get(activity, "use_system"), 15, false, page.accent);
                 useSystem.setPadding(dp(14), dp(8), dp(14), dp(8));
                 useSystem.setBackground(page.ripple(page.round(0, 8)));
                 useSystem.setOnClickListener(v -> {
                     AccentPreferences.clear(activity);
-                    Toast.makeText(activity, "Đã về màu hệ thống. Khởi động lại Apple Music để áp dụng.",
+                    Toast.makeText(activity, AccentText.get(activity, "reset"),
                             Toast.LENGTH_LONG).show();
                     page.dialog.dismiss();
                 });
@@ -360,7 +361,7 @@ public final class PatchSettings {
             inputGroup.addView(buttons);
 
             body.addView(page.sectionFooter(
-                    "Một số màn hình cần mở lại Apple Music để đổi màu, vì giao diện đã được vẽ sẵn lúc mở app."));
+                    AccentText.get(activity, "footer")));
         }
 
         private void showMornye() {
