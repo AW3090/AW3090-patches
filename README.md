@@ -37,9 +37,9 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.0.2](https://github.com/AW3090/AW3090-patches/releases/tag/v1.0.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;45 patches total
+> **[v1.1.0-dev.1](https://github.com/AW3090/AW3090-patches/releases/tag/v1.1.0-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
 <details open>
-<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;45 patches</summary>
+<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;46 patches</summary>
 <br>
 
 **Package name:** `com.apple.android.music`
@@ -84,7 +84,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Mini-player previous button](#mini-player-previous-button) | Adds Apple Music's previous track button to the left of play/pause in the phone mini-player. |  |
 | [Minimize bottom bar on scroll](#minimize-bottom-bar-on-scroll) | Combines the mini-player and bottom tabs into one row when scrolling down on phones. The left button can follow the current tab or open a tab you choose. |  |
 | [Music recommendations](#music-recommendations) | Adds a Library section with Apple Music songs picked from listening history, favorite genres and related artists. |  |
-| [Now Playing swipe gesture](#Now-Playing-swipe-gesture)| Swipe sideways to change songs, swipe up for lyrics (left half) or the queue (right half), and hold an artwork edge to seek.  |  |
+| [Now Playing swipe gestures](#now-playing-swipe-gestures) | Swipe sideways to change songs, swipe up for lyrics (left half) or the queue (right half), and hold an artwork edge to seek. |  |
 | [On-device pronunciation guides](#on-device-pronunciation-guides) | Generates on-device pronunciation guides for Apple Music, custom, and external lyrics (offline Japanese Kuromoji dictionary and Android ICU) with word-synced karaoke and unsynced lyrics support. |  |
 | [On-device vocal separation](#on-device-vocal-separation) | Adds a vocal and accompaniment mix slider to the lyrics screen. Supports stereo and Dolby Atmos PCM after a one-time model download. |  |
 | [Playback history](#playback-history) | Adds a Library section for browsing and playing recently played Apple Music tracks. |  |

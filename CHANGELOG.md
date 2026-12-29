@@ -1,3 +1,9 @@
+## [1.1.0-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.0.2...v1.1.0-dev.1) (2026-12-29)
+
+### ✨ New Features
+
+* patch categories, Now Playing swipe gestures patch, playlist add crash fix ([619a392](https://github.com/AW3090/AW3090-patches/commit/619a39257db1fbb741a951c974765bc5e2ccbbb8))
+
 ## [1.0.2](https://github.com/AW3090/AW3090-patches/compare/v1.0.1...v1.0.2) (2026-12-28)
 
 ### 🐛 Bug Fixes
