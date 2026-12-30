@@ -39,7 +39,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0-dev.13](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.0-dev.13)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
+> **[v1.2.0-dev.14](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.0-dev.14)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
 <details open>
 <summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;46 patches</summary>
 <br>

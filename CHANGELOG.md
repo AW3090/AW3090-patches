@@ -1,3 +1,9 @@
+## [1.2.0-dev.14](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.13...v1.2.0-dev.14) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* match patch settings text spacing to Apple Music settings ([f40032b](https://github.com/AW3090/AW3090-patches/commit/f40032bebb3820cc467e50b2206957df4518dba6))
+
 ## [1.2.0-dev.13](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.12...v1.2.0-dev.13) (2026-12-30)
 
 ### 🐛 Bug Fixes
