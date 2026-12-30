@@ -1,3 +1,9 @@
+## [1.2.0-dev.23](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.22...v1.2.0-dev.23) (2026-12-30)
+
+### ✨ New Features
+
+* add sp_dc login for Spotify Canvas and align tablet title row with seek bar ([a85ffa5](https://github.com/AW3090/AW3090-patches/commit/a85ffa596387f6f6f910cdcdf8602fad1269fdaa))
+
 ## [1.2.0-dev.22](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.21...v1.2.0-dev.22) (2026-12-30)
 
 ### 🐛 Bug Fixes
