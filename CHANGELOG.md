@@ -1,3 +1,9 @@
+## [1.2.3-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.2.2...v1.2.3-dev.1) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* applied patches, Vietnamese settings and search ([96a2f6a](https://github.com/AW3090/AW3090-patches/commit/96a2f6a695610109e66dc883294f7a7eefbc3c01))
+
 ## [1.2.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.1...v1.2.2) (2026-12-30)
 
 ### 🐛 Bug Fixes
