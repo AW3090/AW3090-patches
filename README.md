@@ -108,6 +108,10 @@ Add the source to Morphe Manager with this button below or find on release page 
 
 <!-- PATCHES_END -->
 
+## Credits
+
+- **Discord Rich Presence** was added to [Nich87 Patches](https://github.com/Nich87/nich87-patches) by **ysr9029** ([196937c](https://github.com/Nich87/nich87-patches/commit/196937c9e40c93630fa753bed4b9c2fbf4b8ccb0)).
+
 
 The Android bundle is written to `patches/build/libs/patches-*.mpp`.
 The local launcher reads credentials from GitHub CLI and uses a separate
