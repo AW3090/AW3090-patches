@@ -112,10 +112,6 @@ Add the source to Morphe Manager with this button below or find on release page 
 
 - **Discord Rich Presence** was added to [Nich87 Patches](https://github.com/Nich87/nich87-patches) by **ysr9029** ([196937c](https://github.com/Nich87/nich87-patches/commit/196937c9e40c93630fa753bed4b9c2fbf4b8ccb0)).
 
-## Credits
-
-- **Discord Rich Presence** was added to [Nich87 Patches](https://github.com/Nich87/nich87-patches) by **ysr9029** ([196937c](https://github.com/Nich87/nich87-patches/commit/196937c9e40c93630fa753bed4b9c2fbf4b8ccb0)).
-
 
 The Android bundle is written to `patches/build/libs/patches-*.mpp`.
 The local launcher reads credentials from GitHub CLI and uses a separate
@@ -158,7 +154,9 @@ For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). C
 
 Original project and most patches by [Nich87](https://github.com/Nich87) ([nich87-patches](https://github.com/Nich87/nich87-patches)).
 
-[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/AW3090-patches)](https://github.com/AW3090/AW3090-patches/graphs/contributors)(https://github.com/AW3090)
+[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/AW3090-patches)](https://github.com/AW3090/AW3090-patches/graphs/contributors)
+<a href="https://github.com/Nich87"><img src="https://wsrv.nl/?url=github.com/Nich87.png&w=64&h=64&mask=circle" width="64" height="64" alt="Nich87"></a>
+<a href="https://github.com/hiraginoyuki"><img src="https://wsrv.nl/?url=github.com/hiraginoyuki.png&w=64&h=64&mask=circle" width="64" height="64" alt="hiraginoyuki"></a>
 
 For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
