@@ -1,3 +1,9 @@
+## [1.2.0-dev.16](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.15...v1.2.0-dev.16) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* match patch settings row height to Apple Music settings ([6ae992b](https://github.com/AW3090/AW3090-patches/commit/6ae992b2b9d48b58adb08bf15e89671574b63d0d))
+
 ## [1.2.0-dev.15](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.14...v1.2.0-dev.15) (2026-12-30)
 
 ### 🐛 Bug Fixes
