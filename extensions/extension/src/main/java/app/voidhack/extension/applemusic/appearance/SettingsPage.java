@@ -217,7 +217,7 @@ public class SettingsPage {
         }
         LinearLayout labels = new LinearLayout(activity);
         labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(text(title, 17, false, primary));
+        labels.addView(text(title, 18, false, primary));
         if (!TextUtils.isEmpty(summary)) {
             TextView detail = text(summary, 15, false, secondary);
             detail.setPadding(0, dp(3), 0, 0);
@@ -244,7 +244,7 @@ public class SettingsPage {
 
         LinearLayout labels = new LinearLayout(activity);
         labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(text(title, 17, false, primary));
+        labels.addView(text(title, 18, false, primary));
         if (summary != null && !summary.isEmpty()) {
             TextView sum = text(summary, 15, false, secondary);
             sum.setPadding(0, dp(3), dp(12), 0);
@@ -272,7 +272,7 @@ public class SettingsPage {
 
         LinearLayout labels = new LinearLayout(activity);
         labels.setOrientation(LinearLayout.VERTICAL);
-        labels.addView(text(title, 17, selected, selected ? accent : primary));
+        labels.addView(text(title, 18, selected, selected ? accent : primary));
         if (summary != null && !summary.isEmpty()) {
             TextView sum = text(summary, 15, false, secondary);
             sum.setPadding(0, dp(3), dp(12), 0);
@@ -324,7 +324,7 @@ public class SettingsPage {
         tv.setTextColor(color);
         tv.setTypeface(bold ? semibold : regular);
         tv.setIncludeFontPadding(false);
-        tv.setLetterSpacing(-0.01f);
+        tv.setLetterSpacing(0.01f);
         return tv;
     }
 
