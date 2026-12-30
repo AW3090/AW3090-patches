@@ -1,3 +1,9 @@
+## [1.2.0-dev.17](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.16...v1.2.0-dev.17) (2026-12-30)
+
+### ✨ New Features
+
+* full-height Canvas on landscape tablets ([e2f39c8](https://github.com/AW3090/AW3090-patches/commit/e2f39c81e1b81983f56e1d89e86ace69674c8b87))
+
 ## [1.2.0-dev.16](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.15...v1.2.0-dev.16) (2026-12-30)
 
 ### 🐛 Bug Fixes
