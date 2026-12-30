@@ -148,7 +148,7 @@ For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). C
 
 Original project and most patches by [Nich87](https://github.com/Nich87) ([nich87-patches](https://github.com/Nich87/nich87-patches)).
 
-[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/AW3090-patches)](https://github.com/AW3090/AW3090-patches/graphs/contributors)(https://github.com/AW3090)
+[![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/AW3090-patches)](https://github.com/AW3090/AW3090-patches/graphs/contributors)
 
 For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
