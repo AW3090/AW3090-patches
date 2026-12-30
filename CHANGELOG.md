@@ -1,3 +1,9 @@
+## [1.2.0-dev.20](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.19...v1.2.0-dev.20) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* keep Canvas out of the cutout and narrow the fade ([ff876d4](https://github.com/AW3090/AW3090-patches/commit/ff876d4591d58ffc9b1bd371e399fa8ceb59b6e0))
+
 ## [1.2.0-dev.19](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.18...v1.2.0-dev.19) (2026-12-30)
 
 ### 🐛 Bug Fixes
