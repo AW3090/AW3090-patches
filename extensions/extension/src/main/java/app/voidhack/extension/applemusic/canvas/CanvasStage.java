@@ -44,6 +44,15 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
     // Giao diện tablet hoặc ngang: Canvas chỉ nằm trong khung ảnh bìa.
     private final boolean boxed;
 
+    // Tablet nằm ngang: Canvas phủ hết chiều cao nửa bên trái, bên phải giữ nền của Apple Music.
+    private final boolean split;
+
+    private static boolean isSplit(Activity a) {
+        android.content.res.Configuration screen = a.getResources().getConfiguration();
+        return screen.smallestScreenWidthDp >= 600
+            && screen.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
+    }
+
     static boolean isWide(Activity a) {
         android.content.res.Configuration screen = a.getResources().getConfiguration();
         return screen.smallestScreenWidthDp >= 600
@@ -55,12 +64,36 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         this.root = root;
         this.url = url;
         boxed = isWide(activity);
+        split = isSplit(activity);
         video = new CanvasView(activity, url);
         blur = new BlurShade(activity, video);
         shade = blur;
         // Cùng lớp mà Immersive Player đặt ảnh nền: ngay dưới motion_switcher.
         int index = Math.max(root.indexOfChild(find("motion_switcher")), 0);
-        layer = new FrameLayout(activity);
+        layer = !split ? new FrameLayout(activity) : new FrameLayout(activity) {
+            private final android.graphics.Paint mask = new android.graphics.Paint();
+            private int maskWidth;
+
+            @Override protected void dispatchDraw(android.graphics.Canvas canvas) {
+                // Làm mờ dần mép phải để video hòa vào nền lấy từ ảnh bìa.
+                int edge = getWidth() / 2;
+                if (edge <= 0) {
+                    super.dispatchDraw(canvas);
+                    return;
+                }
+                if (edge != maskWidth) {
+                    maskWidth = edge;
+                    mask.setShader(new android.graphics.LinearGradient(edge * 0.82f, 0, edge, 0,
+                        0xFF000000, 0, android.graphics.Shader.TileMode.CLAMP));
+                    mask.setXfermode(new android.graphics.PorterDuffXfermode(
+                        android.graphics.PorterDuff.Mode.DST_IN));
+                }
+                int saved = canvas.saveLayer(0, 0, getWidth(), getHeight(), null);
+                super.dispatchDraw(canvas);
+                canvas.drawRect(0, 0, getWidth(), getHeight(), mask);
+                canvas.restoreToCount(saved);
+            }
+        };
         layer.addView(video, new FrameLayout.LayoutParams(-1, -1));
         layer.addView(shade, new FrameLayout.LayoutParams(-1, -1));
         scrim = new View(activity);
@@ -78,7 +111,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
                     outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), corner);
                 }
             });
-            video.setClipToOutline(true);
+            video.setClipToOutline(!split);
         }
         root.addView(layer, index, new ViewGroup.LayoutParams(-1, -1));
         root.getViewTreeObserver().addOnPreDrawListener(this);
@@ -105,7 +138,8 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         boolean eligible = shrinking
             || (!expanded ? !sideTabOpen() : artwork != null && artwork.isShown());
         float position = Math.max(0f, Math.min(1f, 1f - down / 0.35f));
-        if (boxed) fitArtwork(at);
+        if (split) fillLeftHalf();
+        else if (boxed) fitArtwork(at);
 
         long now = SystemClock.uptimeMillis();
         float step = Math.min(now - lastFrame, 32) / FADE_MS;
@@ -160,6 +194,17 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         if (!shrinking && !restorePending) fadeCover(position > 0f ? eased : 0f);
         if (full && !boxed && video.playing && !scheduled && !hidden) restartTimer();
         return true;
+    }
+
+    private void fillLeftHalf() {
+        int width = root.getWidth() / 2, height = root.getHeight();
+        if (width <= 0 || height <= 0) return;
+        FrameLayout.LayoutParams box = (FrameLayout.LayoutParams) video.getLayoutParams();
+        if (box.width == width && box.height == height) return;
+        box.width = width;
+        box.height = height;
+        box.gravity = android.view.Gravity.TOP | android.view.Gravity.LEFT;
+        video.setLayoutParams(box);
     }
 
     // Đặt video trùng khít ảnh bìa, cập nhật khi bố cục đổi.
