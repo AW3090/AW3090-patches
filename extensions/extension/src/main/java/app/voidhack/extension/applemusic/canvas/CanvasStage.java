@@ -44,16 +44,6 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
     // Giao diện tablet hoặc ngang: Canvas chỉ nằm trong khung ảnh bìa.
     private final boolean boxed;
 
-    // Tablet nằm ngang: Canvas phủ hết chiều cao nửa bên trái, bên phải giữ nền của Apple Music.
-    private final boolean split;
-
-    private static boolean isSplit(Activity a) {
-        android.content.res.Configuration screen = a.getResources().getConfiguration();
-        // Tablets keep the Canvas inside the artwork frame.
-        return screen.smallestScreenWidthDp < 600
-            && screen.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
-    }
-
     static boolean isWide(Activity a) {
         android.content.res.Configuration screen = a.getResources().getConfiguration();
         return screen.smallestScreenWidthDp >= 600
@@ -65,42 +55,12 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         this.root = root;
         this.url = url;
         boxed = isWide(activity);
-        split = isSplit(activity);
         video = new CanvasView(activity, url);
         blur = new BlurShade(activity, video);
         shade = blur;
         // Cùng lớp mà Immersive Player đặt ảnh nền: ngay dưới motion_switcher.
         int index = Math.max(root.indexOfChild(find("motion_switcher")), 0);
-        layer = !split ? new FrameLayout(activity) : new FrameLayout(activity) {
-            private final android.graphics.Paint mask = new android.graphics.Paint();
-            private int maskWidth;
-
-            @Override protected void dispatchDraw(android.graphics.Canvas canvas) {
-                // Làm mờ dần mép phải để video hòa vào nền lấy từ ảnh bìa.
-                int edge = getWidth() / 2;
-                int left = getChildCount() > 0 ? getChildAt(0).getLeft() : 0;
-                if (edge <= left) {
-                    super.dispatchDraw(canvas);
-                    return;
-                }
-                if (edge * 10000 + left != maskWidth) {
-                    maskWidth = edge * 10000 + left;
-                    // Chỉ làm mờ 25% bên phải, thêm một viền mềm nhỏ ở mép trái.
-                    mask.setShader(new android.graphics.LinearGradient(left, 0, edge, 0,
-                        // A long eased ramp on the right, so the video has no visible edge.
-                        new int[] {0, 0xFF000000, 0xFF000000, 0xE0000000, 0x99000000,
-                            0x4D000000, 0x14000000, 0},
-                        new float[] {0f, 0.05f, 0.60f, 0.69f, 0.78f, 0.87f, 0.94f, 1f},
-                        android.graphics.Shader.TileMode.CLAMP));
-                    mask.setXfermode(new android.graphics.PorterDuffXfermode(
-                        android.graphics.PorterDuff.Mode.DST_IN));
-                }
-                int saved = canvas.saveLayer(0, 0, getWidth(), getHeight(), null);
-                super.dispatchDraw(canvas);
-                canvas.drawRect(0, 0, getWidth(), getHeight(), mask);
-                canvas.restoreToCount(saved);
-            }
-        };
+        layer = new FrameLayout(activity);
         layer.addView(video, new FrameLayout.LayoutParams(-1, -1));
         layer.addView(shade, new FrameLayout.LayoutParams(-1, -1));
         scrim = new View(activity);
@@ -118,7 +78,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
                     outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), corner);
                 }
             });
-            video.setClipToOutline(!split);
+            video.setClipToOutline(true);
         }
         root.addView(layer, index, new ViewGroup.LayoutParams(-1, -1));
         root.getViewTreeObserver().addOnPreDrawListener(this);
@@ -147,8 +107,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         boolean eligible = shrinking
             || (!expanded ? !sideTabOpen() : artwork != null && artwork.isShown());
         float position = Math.max(0f, Math.min(1f, 1f - down / 0.35f));
-        if (split) fillLeftHalf();
-        else if (boxed) fitArtwork(at);
+        if (boxed) fitArtwork(at);
 
         long now = SystemClock.uptimeMillis();
         float step = Math.min(now - lastFrame, 32) / FADE_MS;
@@ -217,21 +176,6 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         if (res.getConfiguration().smallestScreenWidthDp >= 600) return 0;
         int id = res.getIdentifier("status_bar_height", "dimen", "android");
         return id == 0 ? 0 : res.getDimensionPixelSize(id);
-    }
-
-    private void fillLeftHalf() {
-        int[] at = new int[2];
-        root.getLocationOnScreen(at);
-        int inset = Math.max(0, cutoutLeft() - at[0]);
-        int width = root.getWidth() / 2 - inset, height = root.getHeight();
-        if (width <= 0 || height <= 0) return;
-        FrameLayout.LayoutParams box = (FrameLayout.LayoutParams) video.getLayoutParams();
-        if (box.width == width && box.height == height && box.leftMargin == inset) return;
-        box.leftMargin = inset;
-        box.width = width;
-        box.height = height;
-        box.gravity = android.view.Gravity.TOP | android.view.Gravity.LEFT;
-        video.setLayoutParams(box);
     }
 
     // Đặt video trùng khít ảnh bìa, cập nhật khi bố cục đổi.
