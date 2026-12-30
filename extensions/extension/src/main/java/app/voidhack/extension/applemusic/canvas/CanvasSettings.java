@@ -145,6 +145,8 @@ public final class CanvasSettings {
         };
         Runnable refresh = () -> new Thread(() -> {
             try {
+                // A cache already over the limit is cut as soon as this page opens.
+                CanvasCache.trim(a);
                 long size = CanvasCache.onlineSize(a);
                 a.runOnUiThread(() -> {
                     used[0] = size;
