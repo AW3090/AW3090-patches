@@ -61,6 +61,12 @@ public final class LandscapePlayerHost extends FrameLayout {
         return super.onApplyWindowInsets(insets);
     }
 
+    @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+        super.onLayout(changed, left, top, right, bottom);
+        // Margins cannot change during a layout pass.
+        post(() -> LandscapeSpread.apply(this));
+    }
+
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         WindowInsets insets = getRootWindowInsets();
         if (insets != null) {
