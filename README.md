@@ -4,6 +4,9 @@
 
 Based on [Nich87 Patches](https://github.com/Nich87/nich87-patches).
 
+> **Modified by AW3090 starting December 2026.** This repository contains
+> modifications to the original work by [Nich87](https://github.com/Nich87).
+
 
 
 
@@ -142,6 +145,8 @@ temporary Gradle cache. It does not store the token in this repository.
 For setup, validation and release rules, see [DEVELOPMENT.md](DEVELOPMENT.md). Coding agents should also read [AGENTS.md](AGENTS.md) and the repository's development skill.
 
 ## Contributors
+
+Original project and most patches by [Nich87](https://github.com/Nich87) ([nich87-patches](https://github.com/Nich87/nich87-patches)).
 
 [![Contributors to AW3090 Patches](https://contrib.rocks/image?repo=AW3090/AW3090-patches)](https://github.com/AW3090/AW3090-patches/graphs/contributors)(https://github.com/AW3090)
 
