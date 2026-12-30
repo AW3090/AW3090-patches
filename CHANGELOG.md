@@ -1,3 +1,10 @@
+## [1.2.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.1...v1.2.2) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* bring back Immersive Player and Discord Rich Presence ([ff34896](https://github.com/AW3090/AW3090-patches/commit/ff348967f9b66b5443df28b0efd9218f04ab62a6))
+* restore Immersive Player and Discord settings so patching succeeds ([e1ef2b3](https://github.com/AW3090/AW3090-patches/commit/e1ef2b3626cbb7553d99200b80d6f0033be3b5bf))
+
 ## [1.2.2-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.2-dev.1...v1.2.2-dev.2) (2026-12-30)
 
 ### 🐛 Bug Fixes
