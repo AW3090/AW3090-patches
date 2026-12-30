@@ -49,7 +49,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
 
     private static boolean isSplit(Activity a) {
         android.content.res.Configuration screen = a.getResources().getConfiguration();
-        return screen.smallestScreenWidthDp >= 600
+        return true
             && screen.orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
     }
 
