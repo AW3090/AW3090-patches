@@ -133,6 +133,11 @@ private fun Element.trackHeader(compact: Boolean) {
     row.height("wrap_content")
     row.android("gravity", "center_vertical")
     row.android("paddingTop", if (compact) "2dp" else "16dp")
+    if (!compact) {
+        // SplitControls stretches this row to the ends of the seek bar at runtime.
+        row.android("tag", "voidhack_track_row")
+        android("clipToPadding", "false")
+    }
     appendChild(row)
     details.forEach { row.appendChild(it) }
 }

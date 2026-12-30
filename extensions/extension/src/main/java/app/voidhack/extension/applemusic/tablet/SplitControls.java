@@ -9,6 +9,7 @@ import android.util.AttributeSet;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewConfiguration;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.accessibility.AccessibilityManager;
 import android.widget.FrameLayout;
@@ -29,6 +30,9 @@ public final class SplitControls extends FrameLayout {
     private int touchSlop;
     private final View.OnLayoutChangeListener clearQueuePadding =
             (v, l, t, r, b, ol, ot, or, ob) -> clearQueueBottomPadding(queueList);
+    private static final String TRACK_ROW_TAG = "voidhack_track_row";
+    private final View.OnLayoutChangeListener alignTrackRow =
+            (v, l, t, r, b, ol, ot, or, ob) -> post(this::alignTrackRow);
     private final Runnable autoHideSplitPill = () -> {
         autoHideScheduled = false;
         if (keepPillVisible || isTouchExplorationEnabled()) return;
@@ -249,6 +253,47 @@ public final class SplitControls extends FrameLayout {
         return am != null && am.isTouchExplorationEnabled();
     }
 
+    private static View findProgress(View view) {
+        if (view instanceof android.widget.ProgressBar) return view;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = findProgress(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * Tablet split view: the song title and the star / more buttons follow the two ends of the
+     * seek bar instead of the artwork gutter. Only the title row moves; the artwork keeps its size.
+     */
+    private void alignTrackRow() {
+        if (!spansBothColumns || !(getParent() instanceof View page)) return;
+        View header = namedView(page, "current_player_item");
+        View seek = namedView(this, "seek_bar_controls");
+        if (!(header instanceof ViewGroup headerGroup) || seek == null || !seek.isShown()
+                || seek.getWidth() == 0 || header.getWidth() == 0) return;
+        View row = header.findViewWithTag(TRACK_ROW_TAG);
+        if (row == null || !(row.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params)) return;
+        View bar = findProgress(seek);
+        View edge = bar != null && bar.getWidth() > 0 ? bar : seek;
+        int[] barAt = new int[2];
+        int[] headerAt = new int[2];
+        edge.getLocationInWindow(barAt);
+        header.getLocationInWindow(headerAt);
+        int barLeft = barAt[0] + edge.getPaddingLeft();
+        int barRight = barAt[0] + edge.getWidth() - edge.getPaddingRight();
+        int left = barLeft - (headerAt[0] + header.getPaddingLeft());
+        int right = (headerAt[0] + header.getWidth() - header.getPaddingRight()) - barRight;
+        // The row now reaches into the header padding, so the padding must not clip it.
+        headerGroup.setClipToPadding(false);
+        if (params.leftMargin == left && params.rightMargin == right) return;
+        params.leftMargin = left;
+        params.rightMargin = right;
+        row.setLayoutParams(params);
+    }
+
     private static void clearQueueBottomPadding(View view) {
         if (view != null && view.getPaddingBottom() != 0) {
             view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), 0);
@@ -257,6 +302,8 @@ public final class SplitControls extends FrameLayout {
 
     @Override protected void onAttachedToWindow() {
         super.onAttachedToWindow();
+        addOnLayoutChangeListener(alignTrackRow);
+        post(this::alignTrackRow);
         if (getParent() instanceof View page) {
             View list = namedView(page, "lyrics_main_content");
             if (list != null) {
@@ -287,6 +334,7 @@ public final class SplitControls extends FrameLayout {
             setSystemNavHidden(false);
         }
         removeOnLayoutChangeListener(clearQueuePadding);
+        removeOnLayoutChangeListener(alignTrackRow);
         if (lyricsList != null) {
             lyricsList.setOnTouchListener(null);
             lyricsList = null;
