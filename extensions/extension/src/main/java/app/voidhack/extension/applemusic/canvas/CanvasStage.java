@@ -87,8 +87,10 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
                     maskWidth = edge * 10000 + left;
                     // Chỉ làm mờ 25% bên phải, thêm một viền mềm nhỏ ở mép trái.
                     mask.setShader(new android.graphics.LinearGradient(left, 0, edge, 0,
-                        new int[] {0, 0xFF000000, 0xFF000000, 0x80000000, 0},
-                        new float[] {0f, 0.05f, 0.88f, 0.94f, 1f},
+                        // A long eased ramp on the right, so the video has no visible edge.
+                        new int[] {0, 0xFF000000, 0xFF000000, 0xE0000000, 0x99000000,
+                            0x4D000000, 0x14000000, 0},
+                        new float[] {0f, 0.05f, 0.60f, 0.69f, 0.78f, 0.87f, 0.94f, 1f},
                         android.graphics.Shader.TileMode.CLAMP));
                     mask.setXfermode(new android.graphics.PorterDuffXfermode(
                         android.graphics.PorterDuff.Mode.DST_IN));
