@@ -47,6 +47,14 @@ public final class CanvasSettings {
         preferences(c).edit().putBoolean("hold_seek", on).apply();
     }
 
+    public static boolean swipeUp(Context c) {
+        return preferences(c).getBoolean("swipe_up", false);
+    }
+
+    public static void setSwipeUp(Context c, boolean on) {
+        preferences(c).edit().putBoolean("swipe_up", on).apply();
+    }
+
     public static String text(Context c, String key) {
         return CanvasText.get((Activity) c, key);
     }
