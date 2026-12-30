@@ -1,3 +1,9 @@
+## [1.2.0-dev.22](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.21...v1.2.0-dev.22) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* 12% right fade for landscape Canvas ([4f8b187](https://github.com/AW3090/AW3090-patches/commit/4f8b187b98e6b7b160df56a52027120b11a40fdc))
+
 ## [1.2.0-dev.21](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.20...v1.2.0-dev.21) (2026-12-30)
 
 ### 🐛 Bug Fixes
