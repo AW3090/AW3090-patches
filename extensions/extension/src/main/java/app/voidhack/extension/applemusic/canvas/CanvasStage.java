@@ -76,7 +76,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
 
             @Override protected void dispatchDraw(android.graphics.Canvas canvas) {
                 // Làm mờ dần mép phải để video hòa vào nền lấy từ ảnh bìa.
-                int edge = getWidth() / 2;
+                int edge = getWidth() * 535 / 1000;
                 int left = getChildCount() > 0 ? getChildAt(0).getLeft() : 0;
                 if (edge <= left) {
                     super.dispatchDraw(canvas);
@@ -86,8 +86,8 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
                     maskWidth = edge * 10000 + left;
                     // Chỉ làm mờ 25% bên phải, thêm một viền mềm nhỏ ở mép trái.
                     mask.setShader(new android.graphics.LinearGradient(left, 0, edge, 0,
-                        new int[] {0, 0xFF000000, 0xFF000000, 0xD6000000, 0x80000000, 0x29000000, 0},
-                        new float[] {0f, 0.05f, 0.75f, 0.81f, 0.875f, 0.94f, 1f},
+                        new int[] {0, 0xFF000000, 0xFF000000, 0xE5000000, 0xA5000000, 0x5A000000, 0x1B000000, 0},
+                        new float[] {0f, 0.05f, 0.70f, 0.76f, 0.82f, 0.88f, 0.94f, 1f},
                         android.graphics.Shader.TileMode.CLAMP));
                     mask.setXfermode(new android.graphics.PorterDuffXfermode(
                         android.graphics.PorterDuff.Mode.DST_IN));
@@ -218,7 +218,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         int[] at = new int[2];
         root.getLocationOnScreen(at);
         int inset = Math.max(0, cutoutLeft() - at[0]);
-        int width = root.getWidth() / 2 - inset, height = root.getHeight();
+        int width = root.getWidth() * 535 / 1000 - inset, height = root.getHeight();
         if (width <= 0 || height <= 0) return;
         FrameLayout.LayoutParams box = (FrameLayout.LayoutParams) video.getLayoutParams();
         if (box.width == width && box.height == height && box.leftMargin == inset) return;
