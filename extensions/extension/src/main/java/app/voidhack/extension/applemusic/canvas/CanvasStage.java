@@ -77,14 +77,17 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
             @Override protected void dispatchDraw(android.graphics.Canvas canvas) {
                 // Làm mờ dần mép phải để video hòa vào nền lấy từ ảnh bìa.
                 int edge = getWidth() / 2;
+                int left = getChildCount() > 0 ? getChildAt(0).getLeft() : 0;
                 if (edge <= 0) {
                     super.dispatchDraw(canvas);
                     return;
                 }
-                if (edge != maskWidth) {
-                    maskWidth = edge;
-                    mask.setShader(new android.graphics.LinearGradient(edge * 0.82f, 0, edge, 0,
-                        0xFF000000, 0, android.graphics.Shader.TileMode.CLAMP));
+                if (edge * 10000 + left != maskWidth) {
+                    maskWidth = edge * 10000 + left;
+                    mask.setShader(new android.graphics.LinearGradient(left, 0, edge, 0,
+                        new int[] {0, 0x80000000, 0xFF000000, 0xFF000000, 0xDB000000, 0x80000000, 0x24000000, 0},
+                        new float[] {0f, 0.05f, 0.12f, 0.62f, 0.73f, 0.83f, 0.93f, 1f},
+                        android.graphics.Shader.TileMode.CLAMP));
                     mask.setXfermode(new android.graphics.PorterDuffXfermode(
                         android.graphics.PorterDuff.Mode.DST_IN));
                 }
