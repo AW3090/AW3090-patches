@@ -1,3 +1,9 @@
+## [1.2.0-dev.13](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.12...v1.2.0-dev.13) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* keep saved Canvas within the size limit ([a64f46e](https://github.com/AW3090/AW3090-patches/commit/a64f46e0d88d90acaa082fb53d12de31989fa9d2))
+
 ## [1.2.0-dev.12](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.11...v1.2.0-dev.12) (2026-12-30)
 
 ### ✨ New Features
