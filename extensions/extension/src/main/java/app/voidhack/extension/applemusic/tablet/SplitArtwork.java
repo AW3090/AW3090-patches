@@ -164,6 +164,7 @@ public final class SplitArtwork extends FrameLayout implements TextureView.Surfa
     @SuppressWarnings("unused")
     public static void onSheetExpanded(View page) {
         setSheetExpanded(page, true);
+        SplitControls.showQueue(page);
     }
 
     public static void setSheetExpanded(View page, boolean expanded) {

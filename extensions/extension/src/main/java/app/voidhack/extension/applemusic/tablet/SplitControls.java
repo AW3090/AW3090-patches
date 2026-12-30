@@ -80,6 +80,22 @@ public final class SplitControls extends FrameLayout {
         return findControls(page) != null;
     }
 
+    private static long queueOpenedAt;
+
+    /** Tablet: the player opens with the queue tab already showing. */
+    static void showQueue(View page) {
+        if (page == null || page.getResources().getConfiguration().smallestScreenWidthDp < 600) return;
+        page.post(() -> {
+            if (!isInstalled(page)) return;
+            View queue = namedView(page, "player_queue");
+            long now = android.os.SystemClock.uptimeMillis();
+            // Several pages hear the same expansion; a second click would close the tab again.
+            if (queue == null || queue.isSelected() || !queue.isShown() || now - queueOpenedAt < 800) return;
+            queueOpenedAt = now;
+            queue.performClick();
+        });
+    }
+
     /** Returns the active-line top inset fraction for timed lyrics. */
     @SuppressWarnings("unused")
     public static float lyricsTopInsetFraction(View page) {
