@@ -1,3 +1,10 @@
+## [1.2.0-dev.26](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.25...v1.2.0-dev.26) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* keep Canvas inside the artwork frame in phone landscape ([b7864ee](https://github.com/AW3090/AW3090-patches/commit/b7864ee16b3e54bed75e036f6242c5cf94ebfc43))
+* stop landscape player buttons overlapping the transport controls ([89c7b2c](https://github.com/AW3090/AW3090-patches/commit/89c7b2c3d5a8dcf742f89c953a849252b04e9a96))
+
 ## [1.2.0-dev.25](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.24...v1.2.0-dev.25) (2026-12-30)
 
 ### ✨ New Features
