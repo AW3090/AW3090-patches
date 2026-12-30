@@ -1,3 +1,15 @@
+## [1.2.0-dev.25](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.24...v1.2.0-dev.25) (2026-12-30)
+
+### ✨ New Features
+
+* open the queue when the tablet player expands ([42fec91](https://github.com/AW3090/AW3090-patches/commit/42fec91f20ec92ac652504c105ab603ab180d3ef))
+
+### 🐛 Bug Fixes
+
+* align and enlarge the phone landscape player controls ([66b3d79](https://github.com/AW3090/AW3090-patches/commit/66b3d79de19271b4173d4d68b708ed52a25758cb))
+* fade the Canvas edge smoothly into the landscape player ([c136724](https://github.com/AW3090/AW3090-patches/commit/c136724f217a0f770b4fcc740b3d8aa6847fc2b7))
+* keep Canvas inside the artwork frame on tablets ([aa7d2b7](https://github.com/AW3090/AW3090-patches/commit/aa7d2b73f3c74f239486efbdacdd3ec3ee73e227))
+
 ## [1.2.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.23...v1.2.0-dev.24) (2026-12-30)
 
 ### 🐛 Bug Fixes
