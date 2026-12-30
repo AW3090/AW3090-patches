@@ -24,7 +24,7 @@ Based on [Nich87 Patches](https://github.com/Nich87/nich87-patches).
 <p align="center">
   <strong>Custom patches by Nich87 and AW3090 for use with <a href="https://morphe.software">Morphe</a>.</strong><br>
   This is an independent project based on the <a href="https://github.com/MorpheApp/morphe-patches-template">Morphe patches template</a>.<br>
-  Customize playback quality and fading, lyrics, Spotify Canvas, Now Playing gestures and your library in Apple Music for Android, download through Mornye, and check version info and logs in AW3090 Patches settings.
+  Customize playback quality, lyrics, Spotify Canvas, Support Mornye redirect for download, Now Playing and your library in Apple Music for Android, or share what you're listening to on Discord.
 </p>
 
 </div>
@@ -41,9 +41,9 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.1](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
+> **[v1.2.1](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;48 patches total
 <details open>
-<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;46 patches</summary>
+<summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;48 patches</summary>
 <br>
 
 **Package name:** `com.apple.android.music`
@@ -67,6 +67,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Classic playlist collage artwork](#classic-playlist-collage-artwork) | Creates new playlists with the classic 4-up track collage artwork instead of auto-generated title-gradient covers, while keeping custom photo uploads and manual cover style selection. |  |
 | [Custom font](#custom-font) | Replaces Apple Music's font across views, Compose screens, and lyrics using imported .ttf/.otf/.ttc files or system fonts, with optional SF Pro Latin preservation and per-scope settings. |  |
 | [Custom launcher icon](#custom-launcher-icon) | Recreates the classic white music note on a pink-to-red gradient, or uses your own PNG launcher icon. | • Custom icon<br>• Themed icon |
+| [Discord Rich Presence](#discord-rich-presence) | Shares playback on Discord using local IPC or OAuth, with optional song and project buttons. | • Discord Application ID |
 | [Download via Mornye](#download-via-mornye) | Adds Download via Mornye to song menus and the album download button. It opens the Mornye app on its search screen with the song or album and artist. |  |
 | [Fade on pause and resume](#fade-on-pause-and-resume) | Fades the volume out when playback pauses and back in when it resumes. |  |
 | [Fix Wear OS media controls](#fix-wear-os-media-controls) | Lets watch companion apps with notification access control playback and select upcoming songs. |  |
@@ -74,6 +75,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Fix playlist header metadata](#fix-playlist-header-metadata) | Keeps audio badges and the updated date when a playlist refresh omits them from the catalog response. |  |
 | [Fix search history download icon flicker](#fix-search-history-download-icon-flicker) | Keeps the downloaded icon stable for songs in Recently Searched. |  |
 | [Hide bottom bar tabs](#hide-bottom-bar-tabs) | Choose which tabs appear in the phone bottom bar and tablet navigation in Apple Music settings. |  |
+| [Immersive player](#immersive-player) | Expand Now Playing artwork edge to edge, hide system bars and fade controls after inactivity. |  |
 | [Keep playback controls visible in lyrics](#keep-playback-controls-visible-in-lyrics) | Adds a switch in Lyrics settings to keep playback controls visible during playback and scrolling. Off by default. |  |
 | [Keep playing after closing](#keep-playing-after-closing) | Keeps music playing after Apple Music is swiped away from recent apps. |  |
 | [LRCLIB lyrics](#lrclib-lyrics) | Loads synced and unsynced lyrics from LRCLIB (lrclib.net) with automatic matching, manual search, per-song overrides, timing offsets, LRC export, and a source indicator. Can be used standalone or alongside Local LRC lyrics. |  |
@@ -158,4 +160,4 @@ For bug reports and patch contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 Licensed under [GPLv3](LICENSE), with the name restrictions in [NOTICE](NOTICE).
 
 See [Third-party licenses and credits](THIRD_PARTY_LICENSES.md) for bundled components and optional downloads.
-In Apple Music, open **Settings → AW3090 Patches settings → Third-party licenses** to see the notices for the patches you applied.
+In Apple Music, open **Settings → AW3090 Patches → Third-party licenses** to see the notices for the patches you applied.
