@@ -167,13 +167,13 @@ public final class PatchSettings {
                     separateRows(audio);
                     AppleToggle keep = addSwitchRow(audio, BackgroundPlayback.title(), BackgroundPlayback.summary(),
                             BackgroundPlayback.keepPlaying(activity), on -> BackgroundPlayback.set(activity, on));
-                    ((View) keep.getParent()).setPadding(0, dp(10), 0, dp(10));
+                    ((View) keep.getParent()).setPadding(0, dp(15), 0, dp(15));
                 }
                 if (zeroVolume()) {
                     separateRows(audio);
                     AppleToggle mute = addSwitchRow(audio, ZeroVolumePause.title(), ZeroVolumePause.summary(),
                             ZeroVolumePause.enabled(activity), on -> ZeroVolumePause.set(activity, on));
-                    ((View) mute.getParent()).setPadding(0, dp(10), 0, dp(10));
+                    ((View) mute.getParent()).setPadding(0, dp(15), 0, dp(15));
                 }
             }
             if (hasLibrary()) {
@@ -279,7 +279,7 @@ public final class PatchSettings {
                             preferences.edit().putBoolean(MINIMIZE_BOTTOM_BAR, checked).apply();
                             refresh.run();
                         });
-                ((View) control.getParent()).setPadding(0, dp(10), 0, dp(10));
+                ((View) control.getParent()).setPadding(0, dp(15), 0, dp(15));
                 if (enabled) MenuSettings.addMinimizedLeftTabRow(this, group, refresh);
             }
         }
@@ -293,14 +293,14 @@ public final class PatchSettings {
                 separateRows(group);
                 AppleToggle tempo = addSwitchRow(group, TempoKeyController.title(), TempoKeyController.summary(),
                         TempoKeyController.enabled(activity), on -> TempoKeyController.setEnabled(activity, on));
-                ((View) tempo.getParent()).setPadding(0, dp(10), 0, dp(10));
+                ((View) tempo.getParent()).setPadding(0, dp(15), 0, dp(15));
             }
             if (canvas() || gestures()) {
                 separateRows(group);
                 AppleToggle hold = addSwitchRow(group, CanvasSettings.text(activity, "seek"),
                         CanvasSettings.text(activity, "seek_d"), CanvasSettings.holdSeek(activity),
                         on -> CanvasSettings.setHoldSeek(activity, on));
-                ((View) hold.getParent()).setPadding(0, dp(10), 0, dp(10));
+                ((View) hold.getParent()).setPadding(0, dp(15), 0, dp(15));
             }
         }
 
@@ -326,7 +326,7 @@ public final class PatchSettings {
             TextView status = page.text(currentHex != null ? "#" + currentHex.toUpperCase()
                             : (systemAvailable ? AccentText.get(activity, "follow_system") : AccentText.get(activity, "unset")),
                     17, true, page.primary);
-            status.setPadding(0, dp(10), 0, dp(10));
+            status.setPadding(0, dp(15), 0, dp(15));
             statusGroup.addView(status);
 
             body.addView(page.sectionHeader(AccentText.get(activity, "custom")));
@@ -389,7 +389,7 @@ public final class PatchSettings {
             LinearLayout group = page.addListGroup(body);
             AppleToggle enabled = page.addSwitchRow(group, MornyeDownload.text(activity, "enable"), null,
                     MornyeDownload.enabled(activity), on -> MornyeDownload.setEnabled(activity, on));
-            ((View) enabled.getParent()).setPadding(0, dp(10), 0, dp(10));
+            ((View) enabled.getParent()).setPadding(0, dp(15), 0, dp(15));
             page.addActionRow(group, MornyeDownload.text(activity, "check"), null,
                     () -> MornyeDownload.check(activity));
             body.addView(page.sectionFooter(MornyeDownload.text(activity, "tip")));

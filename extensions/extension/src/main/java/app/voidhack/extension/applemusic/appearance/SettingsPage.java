@@ -202,8 +202,8 @@ public class SettingsPage {
         separateRows(parent);
         LinearLayout row = new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setMinimumHeight(dp(52));
-        row.setPaddingRelative(0, dp(10), 0, dp(10));
+        row.setMinimumHeight(dp(66));
+        row.setPaddingRelative(0, dp(15), 0, dp(15));
         row.setBackground(ripple(null));
         row.setFocusable(true);
         row.setOnClickListener(v -> onClick.run());
