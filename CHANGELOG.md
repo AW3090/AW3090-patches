@@ -1,3 +1,9 @@
+## [1.2.1-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.1-dev.1...v1.2.1-dev.2) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* add a switch for swipe up on Now Playing, off by default ([50615c6](https://github.com/AW3090/AW3090-patches/commit/50615c69bc670200707416ed22a9a32943657eb9))
+
 ## [1.2.1-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.2.0...v1.2.1-dev.1) (2026-12-30)
 
 ### 🐛 Bug Fixes
