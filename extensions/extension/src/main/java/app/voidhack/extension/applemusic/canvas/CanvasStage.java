@@ -78,15 +78,16 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
                 // Làm mờ dần mép phải để video hòa vào nền lấy từ ảnh bìa.
                 int edge = getWidth() / 2;
                 int left = getChildCount() > 0 ? getChildAt(0).getLeft() : 0;
-                if (edge <= 0) {
+                if (edge <= left) {
                     super.dispatchDraw(canvas);
                     return;
                 }
                 if (edge * 10000 + left != maskWidth) {
                     maskWidth = edge * 10000 + left;
+                    // Chỉ làm mờ 25% bên phải, thêm một viền mềm nhỏ ở mép trái.
                     mask.setShader(new android.graphics.LinearGradient(left, 0, edge, 0,
-                        new int[] {0, 0x80000000, 0xFF000000, 0xFF000000, 0xDB000000, 0x80000000, 0x24000000, 0},
-                        new float[] {0f, 0.05f, 0.12f, 0.62f, 0.73f, 0.83f, 0.93f, 1f},
+                        new int[] {0, 0xFF000000, 0xFF000000, 0xD6000000, 0x80000000, 0x29000000, 0},
+                        new float[] {0f, 0.05f, 0.75f, 0.81f, 0.875f, 0.94f, 1f},
                         android.graphics.Shader.TileMode.CLAMP));
                     mask.setXfermode(new android.graphics.PorterDuffXfermode(
                         android.graphics.PorterDuff.Mode.DST_IN));
@@ -199,11 +200,29 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         return true;
     }
 
+    private int cutoutLeft() {
+        android.view.Display display = activity.getWindowManager().getDefaultDisplay();
+        if (android.os.Build.VERSION.SDK_INT >= 29 && display.getCutout() != null
+                && display.getCutout().getSafeInsetLeft() > 0) {
+            return display.getCutout().getSafeInsetLeft();
+        }
+        // Máy không báo vùng khuyết: khi đỉnh máy nằm bên trái thì chừa bằng chiều cao thanh trạng thái.
+        if (display.getRotation() != android.view.Surface.ROTATION_90) return 0;
+        android.content.res.Resources res = activity.getResources();
+        if (res.getConfiguration().smallestScreenWidthDp >= 600) return 0;
+        int id = res.getIdentifier("status_bar_height", "dimen", "android");
+        return id == 0 ? 0 : res.getDimensionPixelSize(id);
+    }
+
     private void fillLeftHalf() {
-        int width = root.getWidth() / 2, height = root.getHeight();
+        int[] at = new int[2];
+        root.getLocationOnScreen(at);
+        int inset = Math.max(0, cutoutLeft() - at[0]);
+        int width = root.getWidth() / 2 - inset, height = root.getHeight();
         if (width <= 0 || height <= 0) return;
         FrameLayout.LayoutParams box = (FrameLayout.LayoutParams) video.getLayoutParams();
-        if (box.width == width && box.height == height) return;
+        if (box.width == width && box.height == height && box.leftMargin == inset) return;
+        box.leftMargin = inset;
         box.width = width;
         box.height = height;
         box.gravity = android.view.Gravity.TOP | android.view.Gravity.LEFT;
