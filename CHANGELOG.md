@@ -1,3 +1,9 @@
+## [1.2.0-dev.12](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.11...v1.2.0-dev.12) (2026-12-30)
+
+### ✨ New Features
+
+* list the applied patches in the diagnostics report ([2199ffd](https://github.com/AW3090/AW3090-patches/commit/2199ffd7f89d4b734252aff4e9edbb83c77bc941))
+
 ## [1.2.0-dev.11](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.10...v1.2.0-dev.11) (2026-12-29)
 
 ### ✨ New Features
