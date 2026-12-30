@@ -1,3 +1,9 @@
+## [1.2.0-dev.15](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.14...v1.2.0-dev.15) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* match patch settings summary size, indent and card color ([5b797db](https://github.com/AW3090/AW3090-patches/commit/5b797db2f649052bf2731fa9dda460e005a2c47f))
+
 ## [1.2.0-dev.14](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.13...v1.2.0-dev.14) (2026-12-30)
 
 ### 🐛 Bug Fixes

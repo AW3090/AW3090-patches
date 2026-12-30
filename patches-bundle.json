@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T00:34:38",
-  "description": "## [1.2.0-dev.14](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.13...v1.2.0-dev.14) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* match patch settings text spacing to Apple Music settings ([f40032b](https://github.com/AW3090/AW3090-patches/commit/f40032bebb3820cc467e50b2206957df4518dba6))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.14/patches-1.2.0-dev.14.mpp",
+  "created_at": "2026-12-30T00:42:06",
+  "description": "## [1.2.0-dev.15](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.14...v1.2.0-dev.15) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* match patch settings summary size, indent and card color ([5b797db](https://github.com/AW3090/AW3090-patches/commit/5b797db2f649052bf2731fa9dda460e005a2c47f))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.15/patches-1.2.0-dev.15.mpp",
   "signature_download_url": "",
-  "version": "1.2.0-dev.14"
+  "version": "1.2.0-dev.15"
 }
