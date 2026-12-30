@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T02:29:28",
-  "description": "## [1.2.0-dev.17](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.16...v1.2.0-dev.17) (2026-12-30)\n\n### ✨ New Features\n\n* full-height Canvas on landscape tablets ([e2f39c8](https://github.com/AW3090/AW3090-patches/commit/e2f39c81e1b81983f56e1d89e86ace69674c8b87))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.17/patches-1.2.0-dev.17.mpp",
+  "created_at": "2026-12-30T02:41:43",
+  "description": "## [1.2.0-dev.18](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.17...v1.2.0-dev.18) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* full-height Canvas on landscape phones too ([ac925e3](https://github.com/AW3090/AW3090-patches/commit/ac925e3fa381edb44436416fd60f9f5996891cc2))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.18/patches-1.2.0-dev.18.mpp",
   "signature_download_url": "",
-  "version": "1.2.0-dev.17"
+  "version": "1.2.0-dev.18"
 }

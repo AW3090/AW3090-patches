@@ -1,3 +1,9 @@
+## [1.2.0-dev.18](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.17...v1.2.0-dev.18) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* full-height Canvas on landscape phones too ([ac925e3](https://github.com/AW3090/AW3090-patches/commit/ac925e3fa381edb44436416fd60f9f5996891cc2))
+
 ## [1.2.0-dev.17](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.16...v1.2.0-dev.17) (2026-12-30)
 
 ### ✨ New Features
