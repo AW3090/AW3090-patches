@@ -33,7 +33,8 @@ final class LandscapeSpread {
             if (child.getVisibility() != View.VISIBLE) continue;
             if (preview != 0 && child.getId() == preview) {
                 spread(group);
-                align(group);
+                // Positions are only meaningful once the new margins have been laid out.
+                if (!group.isLayoutRequested()) align(group);
             }
             else visit(child);
         }
@@ -96,12 +97,14 @@ final class LandscapeSpread {
         View[] row = {translations, named(page, "player_lyrics"), named(page, "media_route_button"),
                 named(page, "player_queue"), sing};
         View anchor = sing != null ? sing : translations;
-        if (anchor == null) return;
+        // The lyrics button is laid out below the transport buttons, so it sets the line.
+        View line = named(page, "player_lyrics");
+        if (anchor == null || line == null || line.getHeight() == 0) return;
         // Half of the box drawn by the outer buttons.
         float half = anchor.getWidth() / 2f - anchor.getPaddingLeft();
         float first = left + half;
         float step = (right - half - first) / (row.length - 1);
-        float middle = y(anchor) + anchor.getHeight() / 2f;
+        float middle = y(line) + line.getHeight() / 2f;
         for (int i = 0; i < row.length; i++) {
             View button = row[i];
             if (button == null || button.getWidth() == 0) continue;

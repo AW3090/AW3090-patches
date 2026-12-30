@@ -7,6 +7,7 @@ import android.view.DisplayCutout;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewParent;
+import android.view.ViewTreeObserver;
 import android.view.WindowInsets;
 import android.widget.FrameLayout;
 
@@ -61,10 +62,20 @@ public final class LandscapePlayerHost extends FrameLayout {
         return super.onApplyWindowInsets(insets);
     }
 
-    @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
-        super.onLayout(changed, left, top, right, bottom);
-        // Margins cannot change during a layout pass.
-        post(() -> LandscapeSpread.apply(this));
+    // Runs after every layout pass, so the buttons never keep a position from an earlier one.
+    private final ViewTreeObserver.OnPreDrawListener arrange = () -> {
+        LandscapeSpread.apply(this);
+        return true;
+    };
+
+    @Override protected void onAttachedToWindow() {
+        super.onAttachedToWindow();
+        getViewTreeObserver().addOnPreDrawListener(arrange);
+    }
+
+    @Override protected void onDetachedFromWindow() {
+        getViewTreeObserver().removeOnPreDrawListener(arrange);
+        super.onDetachedFromWindow();
     }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
