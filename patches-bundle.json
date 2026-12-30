@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-30T03:55:35",
-  "description": "## [1.2.0-dev.23](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.22...v1.2.0-dev.23) (2026-12-30)\n\n### ✨ New Features\n\n* add sp_dc login for Spotify Canvas and align tablet title row with seek bar ([a85ffa5](https://github.com/AW3090/AW3090-patches/commit/a85ffa596387f6f6f910cdcdf8602fad1269fdaa))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.23/patches-1.2.0-dev.23.mpp",
+  "created_at": "2026-12-30T04:37:28",
+  "description": "## [1.2.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.23...v1.2.0-dev.24) (2026-12-30)\n\n### 🐛 Bug Fixes\n\n* align tablet title and buttons with the ends of the seek bar ([48d0d9f](https://github.com/AW3090/AW3090-patches/commit/48d0d9fd37dcaf91a76f6f7029458b72e4a65673))\n* spread the phone landscape player up the screen ([87f06a0](https://github.com/AW3090/AW3090-patches/commit/87f06a0fb6c1ab3dbb4bdd823f3193190c54c8e8))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.2.0-dev.24/patches-1.2.0-dev.24.mpp",
   "signature_download_url": "",
-  "version": "1.2.0-dev.23"
+  "version": "1.2.0-dev.24"
 }

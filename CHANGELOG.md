@@ -1,3 +1,10 @@
+## [1.2.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.23...v1.2.0-dev.24) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* align tablet title and buttons with the ends of the seek bar ([48d0d9f](https://github.com/AW3090/AW3090-patches/commit/48d0d9fd37dcaf91a76f6f7029458b72e4a65673))
+* spread the phone landscape player up the screen ([87f06a0](https://github.com/AW3090/AW3090-patches/commit/87f06a0fb6c1ab3dbb4bdd823f3193190c54c8e8))
+
 ## [1.2.0-dev.23](https://github.com/AW3090/AW3090-patches/compare/v1.2.0-dev.22...v1.2.0-dev.23) (2026-12-30)
 
 ### ✨ New Features
