@@ -31,7 +31,10 @@ final class LandscapeSpread {
         for (int i = 0; i < group.getChildCount(); i++) {
             View child = group.getChildAt(i);
             if (child.getVisibility() != View.VISIBLE) continue;
-            if (preview != 0 && child.getId() == preview) spread(group);
+            if (preview != 0 && child.getId() == preview) {
+                spread(group);
+                align(group);
+            }
             else visit(child);
         }
     }
@@ -57,9 +60,86 @@ final class LandscapeSpread {
         for (String id : new String[] {"play_pause", "previous_rewind", "next_fast_forward"}) {
             margin(named(page, id), true, Math.round(extra * 0.40f));
         }
-        for (String id : new String[] {"player_lyrics", "media_route_button", "player_queue"}) {
+        // The cast button hangs off the lyrics button and follows it.
+        for (String id : new String[] {"player_lyrics", "player_queue"}) {
             margin(named(page, id), true, Math.round(extra * 0.35f));
         }
+    }
+
+    private static final float TRANSPORT_SCALE = 1.2f;
+
+    /** Title and bottom buttons end where the seek bar ends, the buttons on one line. */
+    private static void align(ViewGroup page) {
+        for (String id : new String[] {"play_pause", "previous_rewind", "next_fast_forward"}) {
+            View button = named(page, id);
+            if (button != null && button.getScaleX() != TRANSPORT_SCALE) {
+                button.setScaleX(TRANSPORT_SCALE);
+                button.setScaleY(TRANSPORT_SCALE);
+            }
+        }
+        View seek = named(page, "seek_bar_controls");
+        if (seek == null || seek.getWidth() == 0) return;
+        View bar = progress(seek);
+        View edge = bar != null && bar.getWidth() > 0 ? bar : seek;
+        float left = x(edge) + edge.getPaddingLeft();
+        float right = x(edge) + edge.getWidth() - edge.getPaddingRight();
+
+        for (String id : new String[] {"title", "subtitle"}) {
+            View text = named(page, id);
+            if (text != null && text.getWidth() > 0) {
+                text.setTranslationX(left - (x(text) + text.getPaddingLeft()));
+            }
+        }
+
+        View translations = visible(page, "voidhack_translations_button", "translations_button");
+        View sing = visible(page, "voidhack_sing_slot", "vocal_ctrl");
+        View[] row = {translations, named(page, "player_lyrics"), named(page, "media_route_button"),
+                named(page, "player_queue"), sing};
+        View anchor = sing != null ? sing : translations;
+        if (anchor == null) return;
+        // Half of the box drawn by the outer buttons.
+        float half = anchor.getWidth() / 2f - anchor.getPaddingLeft();
+        float first = left + half;
+        float step = (right - half - first) / (row.length - 1);
+        float middle = y(anchor) + anchor.getHeight() / 2f;
+        for (int i = 0; i < row.length; i++) {
+            View button = row[i];
+            if (button == null || button.getWidth() == 0) continue;
+            button.setTranslationX(first + step * i - (x(button) + button.getWidth() / 2f));
+            button.setTranslationY(middle - (y(button) + button.getHeight() / 2f));
+        }
+    }
+
+    private static View visible(View root, String name, String fallback) {
+        View view = named(root, name);
+        if (view == null || view.getVisibility() == View.GONE || view.getWidth() == 0) {
+            view = named(root, fallback);
+        }
+        return view == null || view.getVisibility() == View.GONE || view.getWidth() == 0 ? null : view;
+    }
+
+    private static View progress(View view) {
+        if (view instanceof android.widget.ProgressBar) return view;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = progress(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    // Positions in the window before this class moved anything.
+    private static float x(View view) {
+        int[] at = new int[2];
+        view.getLocationInWindow(at);
+        return at[0] - view.getTranslationX();
+    }
+
+    private static float y(View view) {
+        int[] at = new int[2];
+        view.getLocationInWindow(at);
+        return at[1] - view.getTranslationY();
     }
 
     private static void margin(View view, boolean top, int add) {
