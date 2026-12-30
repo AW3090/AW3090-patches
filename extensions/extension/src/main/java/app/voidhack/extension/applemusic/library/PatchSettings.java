@@ -256,7 +256,7 @@ public final class PatchSettings {
                     LinearLayout row = (LinearLayout) lastRow;
                     if (row.getChildCount() > 0 && row.getChildAt(0) instanceof LinearLayout) {
                         LinearLayout labels = (LinearLayout) row.getChildAt(0);
-                        TextView detail = text(summary, 15, false, secondary);
+                        TextView detail = text(summary, 13, false, secondary);
                         detail.setPadding(0, dp(3), 0, 0);
                         labels.addView(detail);
                     }

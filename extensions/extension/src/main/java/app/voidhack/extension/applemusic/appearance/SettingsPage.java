@@ -184,7 +184,8 @@ public class SettingsPage {
 
     public LinearLayout addListGroup(LinearLayout body) {
         LinearLayout group = card();
-        group.setPadding(dp(16), 0, dp(16), 0);
+        group.setPadding(dp(20), 0, dp(20), 0);
+        if ((activity.getResources().getConfiguration().uiMode & 48) != 32) group.setBackground(round(0xFFF3F2F7, 12));
         body.addView(group, cardParams());
         return group;
     }
@@ -219,7 +220,7 @@ public class SettingsPage {
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.addView(text(title, 18, false, primary));
         if (!TextUtils.isEmpty(summary)) {
-            TextView detail = text(summary, 15, false, secondary);
+            TextView detail = text(summary, 13, false, secondary);
             detail.setPadding(0, dp(3), 0, 0);
             detail.setBreakStrategy(Layout.BREAK_STRATEGY_BALANCED);
             if (Build.VERSION.SDK_INT >= 33) {
@@ -246,7 +247,7 @@ public class SettingsPage {
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.addView(text(title, 18, false, primary));
         if (summary != null && !summary.isEmpty()) {
-            TextView sum = text(summary, 15, false, secondary);
+            TextView sum = text(summary, 13, false, secondary);
             sum.setPadding(0, dp(3), dp(12), 0);
             sum.setLineSpacing(dp(2), 1f);
             labels.addView(sum);
@@ -274,7 +275,7 @@ public class SettingsPage {
         labels.setOrientation(LinearLayout.VERTICAL);
         labels.addView(text(title, 18, selected, selected ? accent : primary));
         if (summary != null && !summary.isEmpty()) {
-            TextView sum = text(summary, 15, false, secondary);
+            TextView sum = text(summary, 13, false, secondary);
             sum.setPadding(0, dp(3), dp(12), 0);
             sum.setLineSpacing(dp(2), 1f);
             labels.addView(sum);
