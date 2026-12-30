@@ -1,3 +1,10 @@
+## [1.2.1-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.2.0...v1.2.1-dev.1) (2026-12-30)
+
+### 🐛 Bug Fixes
+
+* align Sing and enlarge transport buttons in landscape ([63fe9b9](https://github.com/AW3090/AW3090-patches/commit/63fe9b9cd1dbb563215f79b9a7aac9716576e29b))
+* improve Spotify sign-in and sign-out ([fbee821](https://github.com/AW3090/AW3090-patches/commit/fbee8213a5b7314f8815805356771619c03db083))
+
 ## [1.2.0](https://github.com/AW3090/AW3090-patches/compare/v1.1.0...v1.2.0) (2026-12-30)
 
 ### ✨ New Features

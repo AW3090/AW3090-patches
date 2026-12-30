@@ -302,6 +302,13 @@ public final class PatchSettings {
                         on -> CanvasSettings.setHoldSeek(activity, on));
                 ((View) hold.getParent()).setPadding(0, dp(15), 0, dp(15));
             }
+            if (gestures()) {
+                separateRows(group);
+                AppleToggle up = addSwitchRow(group, CanvasSettings.text(activity, "swipe_up"),
+                        CanvasSettings.text(activity, "swipe_up_d"), CanvasSettings.swipeUp(activity),
+                        on -> CanvasSettings.setSwipeUp(activity, on));
+                ((View) up.getParent()).setPadding(0, dp(15), 0, dp(15));
+            }
         }
 
         /** Adds a titled section, and drops it again when no patch contributed a row. */

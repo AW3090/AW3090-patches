@@ -12,7 +12,6 @@ Based on [Nich87 Patches](https://github.com/Nich87/nich87-patches).
 <p align="center">
   <a href="https://github.com/AW3090/AW3090-patches/releases/latest"><img src="https://img.shields.io/github/v/release/AW3090/AW3090-patches?style=flat-square&color=blue" alt="GitHub Release"></a>
   <a href="https://github.com/AW3090/AW3090-patches/releases"><img src="https://img.shields.io/github/v/release/AW3090/AW3090-patches?include_prereleases&style=flat-square&color=orange&label=dev" alt="Latest dev build"></a>
-  <a href="https://github.com/AW3090/AW3090-patches/compare/main...dev"><img src="https://img.shields.io/github/commits-difference/AW3090/AW3090-patches?base=main&head=dev&style=flat-square&label=dev%20ahead%20of%20main" alt="Commits on dev not yet in main"></a>
   <a href="https://github.com/AW3090/AW3090-patches/actions"><img src="https://img.shields.io/github/actions/workflow/status/AW3090/AW3090-patches/release.yml?branch=main&style=flat-square&label=CI" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/AW3090/AW3090-patches?style=flat-square" alt="License"></a>
   <a href="https://morphe.software"><img src="https://img.shields.io/badge/Morphe-compatible-00D26A?style=flat-square" alt="Morphe Compatibility"></a>
@@ -39,7 +38,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.2.0](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.0)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
+> **[v1.2.1-dev.1](https://github.com/AW3090/AW3090-patches/releases/tag/v1.2.1-dev.1)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;46 patches total
 <details open>
 <summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;46 patches</summary>
 <br>
