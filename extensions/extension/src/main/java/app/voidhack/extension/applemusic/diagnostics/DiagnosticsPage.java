@@ -84,7 +84,7 @@ public final class DiagnosticsPage extends SettingsPage {
         viewer(logs, "debug_logs", null, () -> store.debugLogs());
         viewer(logs, "logcat", label(activity, "logcat_hint"), PatchDiagnostics::captureOwnLogcat);
         viewer(logs, "report", label(activity, "report_hint"),
-                () -> store.report(BuildInfo.load(activity).report()));
+                () -> store.report(BuildInfo.load(activity).report(label(activity, "applied_patches"))));
         LinearLayout clear = addListGroup(body);
         addActionRow(clear, label(activity, "clear_logs"), null, () ->
                 new AlertDialog.Builder(activity).setMessage(label(activity, "clear_confirm"))

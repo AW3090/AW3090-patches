@@ -16,6 +16,7 @@ val playbackFadePatch = bytecodePatch(
     description = "Fades the volume out when playback pauses and back in when it resumes.",
     default = true,
 ) {
+    dependsOn(recordApplied("Fade on pause and resume"))
     category("Audio & Playback")
 
     compatibleWith(appleMusicCompatibility)

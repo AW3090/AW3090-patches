@@ -25,6 +25,7 @@ val spotifyCanvasPatch = bytecodePatch(
     description = "Shows Spotify Canvas loops over Now Playing artwork.",
     default = false,
 ) {
+    dependsOn(recordApplied("Spotify Canvas"))
     category("Now Playing")
 
     compatibleWith(appleMusicCompatibility)

@@ -50,12 +50,6 @@ private object AppleMusicBuild
 private val settingsResources = resourcePatch {
     dependsOn(settingsStrings("settings", "strings"))
     execute {
-        val version = checkNotNull(
-            AppleMusicBuild::class.java.getResourceAsStream("/applemusic/settings/build-info.properties"),
-        ).bufferedReader().use { reader -> Properties().apply { load(reader) } }
-        get("assets/voidhack/diagnostics/build-info.json", false).apply { parentFile.mkdirs() }.writeText(
-            """{"patchVersion":"${version.getProperty("patchVersion")}","gitCommit":"${version.getProperty("gitCommit")}","appliedPatches":[]}""",
-        )
         for (name in listOf("voidhack_settings_github.png", "voidhack_settings_nich87.webp")) {
             val path = "drawable-nodpi/$name"
             val destination = get("res/$path", false)
@@ -63,6 +57,16 @@ private val settingsResources = resourcePatch {
             checkNotNull(SettingsCreated::class.java.getResourceAsStream("/applemusic/settings/$path"))
                 .use { input -> destination.outputStream().use { input.copyTo(it) } }
         }
+    }
+
+    // Runs after every patch has executed, so the list is complete.
+    finalize {
+        val version = checkNotNull(
+            AppleMusicBuild::class.java.getResourceAsStream("/applemusic/settings/build-info.properties"),
+        ).bufferedReader().use { reader -> Properties().apply { load(reader) } }
+        get("assets/voidhack/diagnostics/build-info.json", false).apply { parentFile.mkdirs() }.writeText(
+            """{"patchVersion":"${version.getProperty("patchVersion")}","gitCommit":"${version.getProperty("gitCommit")}","appliedPatches":${AppliedPatches.take(packageMetadata)}}""",
+        )
     }
 }
 

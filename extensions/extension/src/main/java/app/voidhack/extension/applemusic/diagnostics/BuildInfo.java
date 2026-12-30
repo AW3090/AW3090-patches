@@ -68,9 +68,11 @@ public final class BuildInfo {
         return "v" + patchVersion + " (" + gitCommit + ") • Apple Music " + appVersion;
     }
 
-    public String report() {
+    public String report(String patchesLabel) {
         StringBuilder text = new StringBuilder("AW3090 Patches ").append(summary()).append('\n')
-                .append(environment).append('\n');
+                .append(environment).append("\n\n").append(patchesLabel)
+                .append(" (").append(appliedPatches.size()).append(")\n");
+        for (String name : appliedPatches) text.append("• ").append(name).append('\n');
         return LogSanitizer.sanitizeText(text.toString());
     }
 }

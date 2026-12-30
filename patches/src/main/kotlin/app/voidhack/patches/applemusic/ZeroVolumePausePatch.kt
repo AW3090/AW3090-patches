@@ -13,6 +13,7 @@ val zeroVolumePausePatch = bytecodePatch(
     description = "Pauses playback when the media volume reaches zero and resumes when the volume is raised.",
     default = false,
 ) {
+    dependsOn(recordApplied("Pause at zero volume"))
     category("Audio & Playback")
 
     compatibleWith(appleMusicCompatibility)

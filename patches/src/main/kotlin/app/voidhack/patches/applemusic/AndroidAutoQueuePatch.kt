@@ -69,6 +69,7 @@ val androidAutoQueuePatch = bytecodePatch(
     description = "Show all upcoming tracks in a single scrollable Android Auto playback queue.",
     default = true,
 ) {
+    dependsOn(recordApplied("Android Auto full playback queue"))
     category("Android Auto")
 
     compatibleWith(appleMusicCompatibility)

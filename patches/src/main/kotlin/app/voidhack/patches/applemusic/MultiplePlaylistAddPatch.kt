@@ -157,6 +157,7 @@ val multiplePlaylistAddPatch = bytecodePatch(
     description = "Select multiple playlists in Apple's Add to Playlist screen and add the song to all selected playlists in order.",
     default = true,
 ) {
+    dependsOn(recordApplied("Add a song to multiple playlists"))
     category("Library & Playlists")
 
     compatibleWith(appleMusicCompatibility)
