@@ -31,11 +31,11 @@ private object SettingsItems : Fingerprint(
 
 internal fun settingsStrings(feature: String, file: String) = resourcePatch {
     execute {
-        for (directory in listOf("values", "values-ja", "values-vi")) {
+        for (directory in listOf("values", "values-ja", "values-vi", "values-ko", "values-zh-rCN", "values-zh-rTW")) {
             val path = "/applemusic/$feature/$directory/$file.xml"
             val stream = SettingsCreated::class.java.getResourceAsStream(path)
-            // Only some features ship a Vietnamese file.
-            if (stream == null && directory == "values-vi") continue
+            // Only some features ship the other languages.
+            if (stream == null && directory !in listOf("values", "values-ja")) continue
             val destination = get("res/$directory/strings.xml", false)
             if (!destination.exists()) {
                 destination.parentFile.mkdirs()
