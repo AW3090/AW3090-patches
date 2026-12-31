@@ -239,7 +239,9 @@ public final class TempoKeyController
         }
         View container = find(a, root, "player_container");
         matchFont(view, textIn(container == null ? null : find(a, container, "subtitle")));
-        if (!text.contentEquals(view.getText())) view.setText(text);
+        String shown = TempoKeyText.atSpeed(text,
+                app.voidhack.extension.applemusic.effects.FxSpeed.current());
+        if (!shown.contentEquals(view.getText())) view.setText(shown);
 
         // Player ẩn khi đang chạy Canvas thì chữ mờ dần rồi tắt.
         float target = CanvasController.isPlayerHidden() ? 0f : 1f;

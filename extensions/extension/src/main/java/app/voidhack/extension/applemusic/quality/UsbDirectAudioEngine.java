@@ -2262,6 +2262,16 @@ public final class UsbDirectAudioEngine {
             if (gain == 1f && target == 1f) return;
             int millis = PlaybackFade.fadeMillis();
             float step = millis > 0 && activeSampleRateHz > 0 ? 1000f / (activeSampleRateHz * (float) millis) : 1f;
+            if (fadingOut) {
+                // With a changed speed the queued audio can be shorter than the fade,
+                // so reach silence by the end of what is left instead of being cut off.
+                int frame = PcmFade.frameBytes(item.encoding, activeChannelCount);
+                long frames = item.data.length / frame;
+                for (QueueItem waiting : queue) {
+                    if (waiting.kind == QueueItem.KIND_PCM) frames += waiting.data.length / frame;
+                }
+                if (frames > 0) step = Math.max(step, gain / frames);
+            }
             gain = PcmFade.apply(item.data, item.encoding, activeChannelCount, gain, target, step);
         }
 

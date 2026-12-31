@@ -11,6 +11,11 @@ public final class FxSpeed {
     private static Field field;
     private static AudioTrack changed;
 
+    /** The chosen speed; 1 when the music effect is not in use. Pitch follows it. */
+    public static float current() {
+        return speed;
+    }
+
     public static void apply(Object sink) {
         float wanted = speed;
         // Leave the app's own playback parameters alone until a speed is chosen.
