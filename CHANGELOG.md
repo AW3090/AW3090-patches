@@ -1,3 +1,9 @@
+## [1.3.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-12-31)
+
+### ✨ New Features
+
+* add a search field inside AW3090 Patches settings ([9d733a6](https://github.com/AW3090/AW3090-patches/commit/9d733a60c12cf35fd281183a4964e2f659ee86c0))
+
 ## [1.3.0-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-31)
 
 ### 🐛 Bug Fixes
