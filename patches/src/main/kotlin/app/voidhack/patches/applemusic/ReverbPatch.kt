@@ -30,6 +30,13 @@ private object ReverbSink : Fingerprint(
     returnType = "V",
 )
 
+private object SinkBuffer : Fingerprint(
+    definingClass = "Lcom/google/android/exoplayer2/audio/DefaultAudioSink;",
+    name = "handleBuffer",
+    parameters = listOf("Ljava/nio/ByteBuffer;", "J"),
+    returnType = "Z",
+)
+
 private fun MutableClass.addReverbMethod(
     name: String, parameters: List<String>, returnType: String, registers: Int, body: String,
     accessFlags: Int = AccessFlags.PUBLIC.value,
@@ -45,7 +52,7 @@ private fun MutableClass.addReverbMethod(
 @Suppress("unused")
 val reverbPatch = bytecodePatch(
     name = "Reverb effect",
-    description = "Adds a reverb button to the player. 16-bit stereo output only. Reverb from apple-music-rust.",
+    description = "Adds speed and reverb controls to the player. Reverb needs 16-bit stereo output. Reverb from apple-music-rust.",
     default = false,
 ) {
     dependsOn(recordApplied("Reverb effect"))
@@ -103,6 +110,11 @@ val reverbPatch = bytecodePatch(
                 move-result-object p2
                 check-cast p2, $ARRAY
             """,
+        )
+
+        SinkBuffer.method.addInstruction(
+            0,
+            "invoke-static/range {p0 .. p0}, Lapp/voidhack/extension/applemusic/effects/FxSpeed;->apply(Ljava/lang/Object;)V",
         )
 
         val onCreate = mutableClassDefBy("Lcom/apple/android/music/AppleMusicApplication;")
