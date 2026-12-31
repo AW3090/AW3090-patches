@@ -225,6 +225,7 @@ public final class TempoKeyController
         if (view == null || view.getParent() != root) {
             if (view != null && view.getParent() != null) ((ViewGroup) view.getParent()).removeView(view);
             view = new TextView(a);
+            view.setTag("voidhack_tempo_key");
             view.setTextSize(13);
             view.setTextColor(0x99FFFFFF);
             view.setShadowLayer(4 * d, 0, d, 0x66000000);

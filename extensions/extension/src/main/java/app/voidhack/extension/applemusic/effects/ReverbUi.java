@@ -93,6 +93,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             return;
         }
         if (ghost == null) return;
+        fitPanel(activity, row, lyrics);
         // Four equal steps: lyrics, FX, cast, queue. Lyrics and queue stay put.
         float first = lyrics.getLeft() + lyrics.getWidth() / 2f;
         float step = (queue.getLeft() + queue.getWidth() / 2f - first) / 3;
@@ -250,54 +251,88 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         return view;
     }
 
+    /** The transport buttons the panel stands in for. Everything else stays on screen. */
+    private static final String[] TRANSPORT = {"previous_rewind", "play_pause", "next_fast_forward"};
+
     private static void toggle(Activity activity, TextView button) {
-        View decor = activity.getWindow().getDecorView();
-        View controls = named(activity, decor, "player_controls");
-        if (controls == null || !(controls.getParent() instanceof ViewGroup)) return;
-        ViewGroup parent = (ViewGroup) controls.getParent();
-        View existing = parent.findViewWithTag(PANEL_TAG);
+        // The button's own row is the player_controls that is on screen.
+        if (!(button.getParent() instanceof ViewGroup)) return;
+        ViewGroup controls = (ViewGroup) button.getParent();
+        View existing = controls.findViewWithTag(PANEL_TAG);
         if (existing != null) {
-            closeFx(controls, existing, button);
+            closeFx(activity, controls, existing, button);
         } else {
-            openFx(activity, parent, controls, button);
+            openFx(activity, controls, button);
         }
     }
 
-    private static void openFx(Activity activity, ViewGroup parent, View controls, TextView button) {
+    private static void openFx(Activity activity, ViewGroup controls, TextView button) {
         View panel = buildPanel(activity);
         panel.setTag(PANEL_TAG);
         panel.setAlpha(0f);
-        int width = Math.max(controls.getWidth(), parent.getWidth());
-        panel.setLayoutParams(new ViewGroup.LayoutParams(width, -2));
-        parent.addView(panel);
-        panel.setX(controls.getLeft());
-        panel.setY(controls.getTop());
-        controls.animate().alpha(0f).setDuration(180)
-                .withEndAction(() -> controls.setVisibility(View.INVISIBLE)).start();
+        // Swallow touches so the hidden transport buttons underneath cannot be pressed.
+        panel.setClickable(true);
+        controls.addView(panel, new ViewGroup.LayoutParams(controls.getWidth(), -2));
+        fadeTransport(activity, controls, 0f);
         panel.animate().alpha(1f).setDuration(180).start();
         button.setTextColor(ACTIVE);
     }
 
-    private static void closeFx(View controls, View panel, TextView button) {
-        controls.setVisibility(View.VISIBLE);
-        controls.animate().alpha(1f).setDuration(180).start();
-        panel.animate().alpha(0f).setDuration(180).withEndAction(() -> {
-            if (panel.getParent() instanceof ViewGroup) ((ViewGroup) panel.getParent()).removeView(panel);
-        }).start();
+    private static void closeFx(Activity activity, ViewGroup controls, View panel, TextView button) {
+        panel.setTag(null);
+        fadeTransport(activity, controls, 1f);
+        panel.animate().alpha(0f).setDuration(180).withEndAction(() -> controls.removeView(panel)).start();
         button.setTextColor(INACTIVE);
+    }
+
+    private static void fadeTransport(Activity activity, View controls, float alpha) {
+        for (String name : TRANSPORT) {
+            View view = named(activity, controls, name);
+            if (view != null) view.animate().alpha(alpha).setDuration(180).start();
+        }
+    }
+
+    /** Keeps the panel between the time/BPM lines and the bottom button row. */
+    private static void fitPanel(Activity activity, ViewGroup controls, View bottomRow) {
+        View panel = controls.findViewWithTag(PANEL_TAG);
+        View seek = named(activity, controls, "seek_bar_controls");
+        if (panel == null || seek == null || panel.getHeight() == 0) return;
+        int[] origin = new int[2], at = new int[2];
+        controls.getLocationInWindow(origin);
+        float top = seek.getBottom();
+        View decor = activity.getWindow().getDecorView();
+        View[] below = {named(activity, controls, "audio_badge_with_text"),
+                decor.findViewWithTag("voidhack_tempo_key")};
+        for (View view : below) {
+            if (view == null || !view.isShown()) continue;
+            view.getLocationInWindow(at);
+            float bottom = at[1] - origin[1] + view.getHeight();
+            if (bottom > top && bottom < bottomRow.getTop()) top = bottom;
+        }
+        float space = bottomRow.getTop() - top;
+        if (space <= 0) return;
+        float scale = Math.min(1f, space / panel.getHeight());
+        panel.setPivotX(panel.getWidth() / 2f);
+        panel.setPivotY(0);
+        panel.setScaleX(scale);
+        panel.setScaleY(scale);
+        panel.setX(0);
+        panel.setY(top + (space - panel.getHeight() * scale) / 2);
     }
 
     /** Compact Speed/Reverb/"Only for this song" panel, sized to sit where player_controls was. */
     private static View buildPanel(Activity activity) {
         boolean vi = "vi".equals(activity.getResources().getConfiguration().getLocales().get(0).getLanguage());
         float density = activity.getResources().getDisplayMetrics().density;
-        // 32 is UI_MODE_NIGHT_YES.
-        boolean dark = (activity.getResources().getConfiguration().uiMode & 48) == 32;
-        int primary = dark ? Color.WHITE : Color.BLACK;
-        int secondary = dark ? 0xFFAEAEB2 : 0xFF6C6C70;
-        int bar = Math.round(28 * density), gap = Math.round(6 * density);
+        // The player background is always dark artwork colour, whatever the system theme is.
+        int primary = Color.WHITE;
+        int secondary = 0xB3FFFFFF;
+        int bar = Math.round(24 * density), gap = Math.round(4 * density);
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
+        // Line up with the song title above.
+        int side = Math.round(32 * density);
+        box.setPadding(side, 0, side, 0);
 
         // Speed runs from 0.50x to 1.50x.
         TextView speedText = label(activity, "", 13, secondary);
@@ -349,9 +384,9 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         LinearLayout row = new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView button = label(activity, reset, 11, 0xFFFA2D48);
+        TextView button = label(activity, reset, 11, Color.WHITE);
         GradientDrawable pill = new GradientDrawable();
-        pill.setColor(0x26808080);
+        pill.setColor(0x33FFFFFF);
         pill.setCornerRadius(14 * density);
         button.setBackground(pill);
         int x = Math.round(10 * density), y = Math.round(3 * density);
