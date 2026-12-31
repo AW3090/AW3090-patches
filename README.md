@@ -41,7 +41,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.9](https://github.com/AW3090/AW3090-patches/releases/tag/v1.3.0-dev.9)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.3.0-dev.10](https://github.com/AW3090/AW3090-patches/releases/tag/v1.3.0-dev.10)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details open>
 <summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;49 patches</summary>
 <br>
@@ -88,6 +88,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Material You accent](#material-you-accent) | Sets Apple Music's accent to a custom HEX color or the Android 12+ system palette. | • Custom accent color |
 | [Mini-player previous button](#mini-player-previous-button) | Adds Apple Music's previous track button to the left of play/pause in the phone mini-player. |  |
 | [Minimize bottom bar on scroll](#minimize-bottom-bar-on-scroll) | Combines the mini-player and bottom tabs into one row when scrolling down on phones. The left button can follow the current tab or open a tab you choose. |  |
+| [Music effect](#music-effect) | Adds speed and reverb controls to the player. Reverb needs stereo PCM output; neither works with passthrough. Reverb from apple-music-rust. |  |
 | [Music recommendations](#music-recommendations) | Adds a Library section with Apple Music songs picked from listening history, favorite genres and related artists. |  |
 | [Now Playing swipe gestures](#now-playing-swipe-gestures) | Swipe sideways to change songs, swipe up for lyrics (left half) or the queue (right half), and hold an artwork edge to seek. |  |
 | [On-device pronunciation guides](#on-device-pronunciation-guides) | Generates on-device pronunciation guides for Apple Music, custom, and external lyrics (offline Japanese Kuromoji dictionary and Android ICU) with word-synced karaoke and unsynced lyrics support. |  |
@@ -98,7 +99,6 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Predictive back gesture](#predictive-back-gesture) | Enables Android's predictive back and makes album and playlist pages follow your finger when swiping back (Android 14+). |  |
 | [Repair Japanese library metadata](#repair-japanese-library-metadata) | Finds romanized library metadata and repairs selected songs using Japanese catalog data, preserving library entries and syncing changes to the account. |  |
 | [Repair unavailable library tracks](#repair-unavailable-library-tracks) | Detects unavailable tracks in the library and playlists, compares playable album replacements using Apple Music equivalents, ISRC and catalog search, and repairs selected tracks while preserving playlist positions. |  |
-| [Reverb effect](#reverb-effect) | Adds speed and reverb controls to the player. Reverb needs stereo PCM output. Reverb from apple-music-rust. |  |
 | [Samsung Modes and Routines support](#samsung-modes-and-routines-support) | Adds Apple Music to Samsung Modes and Routines' Play music action so a routine can resume the current playback queue. |  |
 | [Song tempo and key](#song-tempo-and-key) | Shows the tempo and key of the current song below the audio quality badge on Now Playing. |  |
 | [Spotify Canvas](#spotify-canvas) | Shows Spotify Canvas loops over Now Playing artwork. |  |

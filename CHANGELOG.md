@@ -1,3 +1,9 @@
+## [1.3.0-dev.10](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-31)
+
+### ✨ New Features
+
+* add USB Direct speed control, rename Reverb effect to Music effect ([3db06e2](https://github.com/AW3090/AW3090-patches/commit/3db06e2c2d79b88db77621742e6fc9bb031994bf))
+
 ## [1.3.0-dev.9](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-12-31)
 
 ### 🐛 Bug Fixes
