@@ -1,3 +1,10 @@
+## [1.3.0-dev.9](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.8...v1.3.0-dev.9) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* duplicate requestReconfigure breaks build ([cf8e01d](https://github.com/AW3090/AW3090-patches/commit/cf8e01d97af38a5d8378bfc02655fe1aecf81cdf))
+* effects with bit-perfect, Atmos and USB Direct reverb, theme and font sync ([8da9cf2](https://github.com/AW3090/AW3090-patches/commit/8da9cf211caf5f470fb3820914a761b65cadecd4))
+
 ## [1.3.0-dev.8](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-12-31)
 
 ### 🐛 Bug Fixes
