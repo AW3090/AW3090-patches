@@ -1,3 +1,9 @@
+## [1.3.0-dev.7](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-12-31)
+
+### ✨ New Features
+
+* add playback speed and redesign effects panel ([64b86d7](https://github.com/AW3090/AW3090-patches/commit/64b86d73ad025226ac76d3ba4d8419239eef82df))
+
 ## [1.3.0-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-12-31)
 
 ### 🐛 Bug Fixes

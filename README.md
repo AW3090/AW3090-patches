@@ -41,7 +41,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.0-dev.6](https://github.com/AW3090/AW3090-patches/releases/tag/v1.3.0-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
+> **[v1.3.0-dev.7](https://github.com/AW3090/AW3090-patches/releases/tag/v1.3.0-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;49 patches total
 <details open>
 <summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;49 patches</summary>
 <br>
@@ -98,7 +98,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Predictive back gesture](#predictive-back-gesture) | Enables Android's predictive back and makes album and playlist pages follow your finger when swiping back (Android 14+). |  |
 | [Repair Japanese library metadata](#repair-japanese-library-metadata) | Finds romanized library metadata and repairs selected songs using Japanese catalog data, preserving library entries and syncing changes to the account. |  |
 | [Repair unavailable library tracks](#repair-unavailable-library-tracks) | Detects unavailable tracks in the library and playlists, compares playable album replacements using Apple Music equivalents, ISRC and catalog search, and repairs selected tracks while preserving playlist positions. |  |
-| [Reverb effect](#reverb-effect) | Adds a reverb button to the player. 16-bit stereo output only. Reverb from apple-music-rust. |  |
+| [Reverb effect](#reverb-effect) | Adds speed and reverb controls to the player. Reverb needs 16-bit stereo output. Reverb from apple-music-rust. |  |
 | [Samsung Modes and Routines support](#samsung-modes-and-routines-support) | Adds Apple Music to Samsung Modes and Routines' Play music action so a routine can resume the current playback queue. |  |
 | [Song tempo and key](#song-tempo-and-key) | Shows the tempo and key of the current song below the audio quality badge on Now Playing. |  |
 | [Spotify Canvas](#spotify-canvas) | Shows Spotify Canvas loops over Now Playing artwork. |  |
