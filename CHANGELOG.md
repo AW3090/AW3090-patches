@@ -1,3 +1,9 @@
+## [1.3.0-dev.21](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* block player drag and Back collapse while FX is open ([6e0ba3e](https://github.com/AW3090/AW3090-patches/commit/6e0ba3e347035994ed0850218931e503b8d387c8))
+
 ## [1.3.0-dev.20](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-31)
 
 ### 🐛 Bug Fixes
