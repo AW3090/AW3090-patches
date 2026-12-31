@@ -95,23 +95,13 @@ val reverbPatch = bytecodePatch(
         }
 
         // Prepended, so the vocal separation processor stays last as its patch expects.
+        // Only v0 is free here (6 registers, 5 parameters), so the array is built in Java.
         ReverbSink.method.addInstructionsWithLabels(
             0,
             """
-                if-eqz p2, :skip
-                array-length v0, p2
-                add-int/lit8 v0, v0, 0x1
-                new-array v0, v0, $ARRAY
-                new-instance v1, $PROCESSOR
-                invoke-direct {v1}, $PROCESSOR-><init>()V
-                const/4 v2, 0x0
-                aput-object v1, v0, v2
-                array-length v1, p2
-                const/4 v3, 0x1
-                invoke-static {p2, v2, v0, v3, v1}, Ljava/lang/System;->arraycopy(Ljava/lang/Object;ILjava/lang/Object;II)V
-                move-object p2, v0
-                :skip
-                nop
+                invoke-static {p2}, Lapp/voidhack/extension/applemusic/effects/ReverbPlayback;->prepend([Ljava/lang/Object;)[Ljava/lang/Object;
+                move-result-object p2
+                check-cast p2, $ARRAY
             """,
         )
 

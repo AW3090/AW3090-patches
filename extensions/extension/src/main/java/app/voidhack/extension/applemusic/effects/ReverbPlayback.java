@@ -47,6 +47,17 @@ public final class ReverbPlayback {
         return state.out;
     }
 
+    /** Returns the sink's processors with the reverb first. */
+    public static Object[] prepend(Object[] processors) {
+        if (processors == null) return null;
+        Class<?> type = processors.getClass().getComponentType();
+        Object[] result = (Object[]) java.lang.reflect.Array.newInstance(type, processors.length + 1);
+        // The patch gives this class the processor superclass, so it fits the array.
+        result[0] = new ReverbAudioProcessor();
+        System.arraycopy(processors, 0, result, 1, processors.length);
+        return result;
+    }
+
     /** Drops the echoes after a seek or track change. */
     public static synchronized void flush(Object owner) {
         STATES.remove(owner);
