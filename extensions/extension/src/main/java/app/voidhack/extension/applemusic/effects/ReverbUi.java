@@ -69,6 +69,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         root.getViewTreeObserver().addOnPreDrawListener(() -> {
             place(activity, root);
             keepBackGestureOff(root);
+            if (android.os.Build.VERSION.SDK_INT >= 33) claimBack(activity, root);
             return true;
         });
     }
@@ -100,6 +101,40 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         } else {
             EXCLUDED.put(root, wanted);
             root.setSystemGestureExclusionRects(java.util.Collections.singletonList(wanted));
+        }
+    }
+
+    /** Windows where Back currently belongs to the FX panel; holds the registered callback. */
+    private static final java.util.Map<View, Object> BACK = new java.util.WeakHashMap<>();
+
+    /**
+     * Android caps the excluded edge height, so a swipe can still become Back and shrink the
+     * player. While a panel is on screen, Back closes that panel and never reaches the player.
+     */
+    private static void claimBack(Activity activity, View root) {
+        boolean wanted = EXCLUDED.containsKey(root);
+        if (wanted == BACK.containsKey(root)) return;
+        android.window.OnBackInvokedDispatcher dispatcher = activity.getOnBackInvokedDispatcher();
+        if (!wanted) {
+            dispatcher.unregisterOnBackInvokedCallback((android.window.OnBackInvokedCallback) BACK.remove(root));
+            return;
+        }
+        java.lang.ref.WeakReference<Activity> owner = new java.lang.ref.WeakReference<>(activity);
+        android.window.OnBackInvokedCallback callback = () -> {
+            Activity current = owner.get();
+            if (current != null) closeAll(current);
+        };
+        dispatcher.registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_OVERLAY, callback);
+        BACK.put(root, callback);
+    }
+
+    private static void closeAll(Activity activity) {
+        View decor = activity.getWindow().getDecorView();
+        for (View panel : new java.util.ArrayList<>(OPEN)) {
+            if (panel.getRootView() != decor || !(panel.getParent() instanceof ViewGroup controls)) continue;
+            View button = controls.findViewWithTag(TAG);
+            if (button instanceof TextView text) closeFx(activity, controls, panel, text);
         }
     }
 
