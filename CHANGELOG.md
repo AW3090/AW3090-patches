@@ -1,3 +1,9 @@
+## [1.2.3-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.3-dev.1...v1.2.3-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* generate build-info.properties so patch version and applied patches load ([64eebe7](https://github.com/AW3090/AW3090-patches/commit/64eebe7485c6e7eb485c1634f6586d8da6048207))
+
 ## [1.2.3-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.2.2...v1.2.3-dev.1) (2026-12-30)
 
 ### 🐛 Bug Fixes
