@@ -1,3 +1,9 @@
+## [1.3.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* show the settings search row above AW3090 Patches settings ([b3478d1](https://github.com/AW3090/AW3090-patches/commit/b3478d1f6e789d5bd68a1525896804700c071186))
+
 ## [1.3.0-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.2.3-dev.2...v1.3.0-dev.1) (2026-12-31)
 
 ### ✨ New Features
