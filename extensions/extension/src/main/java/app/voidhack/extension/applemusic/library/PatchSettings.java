@@ -4,6 +4,10 @@ import app.voidhack.extension.applemusic.diagnostics.PatchLog;
 import app.voidhack.extension.applemusic.appearance.AccentText;
 import app.voidhack.extension.applemusic.appearance.AppleToggle;
 import android.app.Activity;
+import java.lang.reflect.Field;
+import java.lang.reflect.Modifier;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import app.voidhack.extension.applemusic.diagnostics.DiagnosticsPage;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -80,9 +84,53 @@ public final class PatchSettings {
     public static void attach(Object fragment) {
         try {
             owner = new WeakReference<>((Activity) MusicReflection.call(fragment, "getActivity"));
+            Activity activity = owner.get();
+            if (activity != null) {
+                SettingsSearchBar.install(activity, fragment, () -> openPage(activity, true));
+            }
         } catch (ReflectiveOperationException | RuntimeException error) {
             owner.clear();
             PatchLog.w(TITLE, "Could not attach to Apple Music settings", error);
+        }
+    }
+
+    /** Titles of Apple Music's own settings rows, for the search. */
+    private static final Set<String> appleTitles = new LinkedHashSet<>();
+
+    private static void openPage(Activity activity, boolean searching) {
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+        String lyricsTitle = lyrics() ? LrclibController.settingsTitle(activity) : null;
+        List<LicenseDocument> licenses = LicenseDocument.forPatches(
+                LyricsFeatures.pronunciation(), AudioQualityFeatures.usbDacOutput(), sing());
+        if (canvas()) licenses.add(LicenseDocument.spotifyCanvas());
+        new Page(activity, lyricsTitle, licenses, searching);
+    }
+
+    /** Apple's row models are obfuscated: the first text a row holds is its title. */
+    private static void collectTitles(Object item, int depth) {
+        if (item == null || depth > 3) return;
+        if (item instanceof Iterable<?> many) {
+            for (Object each : many) collectTitles(each, depth);
+            return;
+        }
+        if (!item.getClass().getName().startsWith("com.apple.android.music.settings2.")) return;
+        boolean titled = false;
+        for (Class<?> type = item.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
+            for (Field field : type.getDeclaredFields()) {
+                if (Modifier.isStatic(field.getModifiers())) continue;
+                try {
+                    field.setAccessible(true);
+                    Object value = field.get(item);
+                    if (value instanceof String text) {
+                        if (!titled && text.trim().length() > 1) {
+                            appleTitles.add(text);
+                            titled = true;
+                        }
+                    } else {
+                        collectTitles(value, depth + 1);
+                    }
+                } catch (ReflectiveOperationException | RuntimeException ignored) {}
+            }
         }
     }
 
@@ -91,16 +139,12 @@ public final class PatchSettings {
         Activity activity = reference.get();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return items;
         try {
-            String lyricsTitle = lyrics() ? LrclibController.settingsTitle(activity) : null;
-            List<LicenseDocument> licenses = LicenseDocument.forPatches(
-                    LyricsFeatures.pronunciation(), AudioQualityFeatures.usbDacOutput(), sing());
-            if (canvas()) licenses.add(LicenseDocument.spotifyCanvas());
+            appleTitles.clear();
+            collectTitles(items, 0);
 
             Object action = MusicReflection.action(() -> {
                 Activity current = reference.get();
-                if (current != null && !current.isFinishing() && !current.isDestroyed()) {
-                    new Page(current, lyricsTitle, licenses);
-                }
+                if (current != null) openPage(current, false);
             });
             Object row = MusicReflection.create("com.apple.android.music.settings2.model.b$b$b",
                     label(activity, "title"), null, false, null, null, action, 382);
@@ -157,9 +201,13 @@ public final class PatchSettings {
     private static final class Page extends SettingsPage {
         private final LinearLayout body = createScrollBody();
 
-        Page(Activity activity, String lyricsTitle, List<LicenseDocument> licenses) {
-            super(activity, label(activity, "title"), backLabel(activity));
-            addSearch();
+        private final boolean searching;
+
+        Page(Activity activity, String lyricsTitle, List<LicenseDocument> licenses, boolean searching) {
+            super(activity, label(activity, searching ? "search" : "title"), backLabel(activity));
+            this.searching = searching;
+            // Without the pill on Apple's screen, the patch page keeps its own search field.
+            addSearch(searching || !SettingsSearchBar.available());
             group("appearance", this::showAppearance);
             group("navigation", this::showNavigation);
             group("now_playing", this::showNowPlaying);
@@ -225,18 +273,37 @@ public final class PatchSettings {
             aw3090Profile.setTint(primary);
             addActionRow(links, label(activity, "profile"), "@AW3090", aw3090Profile,
                     () -> openLink(AW3090_PROFILE));
+            if (searching) {
+                if (!appleTitles.isEmpty()) {
+                    body.addView(sectionHeader("Apple Music"));
+                    LinearLayout apple = addListGroup(body);
+                    for (String title : appleTitles) {
+                        entry(apple, title, () -> {
+                            dialog.dismiss();
+                            SettingsSearchBar.reveal(title);
+                        });
+                    }
+                }
+                search.requestFocus();
+                if (dialog.getWindow() != null) {
+                    dialog.getWindow().setSoftInputMode(
+                            android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE);
+                }
+            }
         }
 
         private EditText search;
         private TextView empty;
 
-        private void addSearch() {
+        private void addSearch(boolean visible) {
             search = new EditText(activity);
             search.setHint(label(activity, "search"));
-            search.setSingleLine(true);
+            SettingsSearchBar.style(search);
             search.setTextColor(primary);
-            search.setHintTextColor(secondary);
-            body.addView(search, new LinearLayout.LayoutParams(-1, -2));
+            search.setVisibility(visible ? View.VISIBLE : View.GONE);
+            LinearLayout.LayoutParams field = new LinearLayout.LayoutParams(-1, dp(44));
+            field.setMargins(dp(20), dp(12), dp(20), 0);
+            body.addView(search, field);
             empty = text(label(activity, "no_results"), 15, false, secondary);
             empty.setVisibility(View.GONE);
             body.addView(empty);
