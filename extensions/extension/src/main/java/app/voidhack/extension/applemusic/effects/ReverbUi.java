@@ -68,8 +68,39 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         View root = activity.getWindow().getDecorView();
         root.getViewTreeObserver().addOnPreDrawListener(() -> {
             place(activity, root);
+            keepBackGestureOff(root);
             return true;
         });
+    }
+
+    /** Windows whose edges are currently reserved for the FX sliders. */
+    private static final java.util.Map<View, android.graphics.Rect> EXCLUDED = new java.util.WeakHashMap<>();
+
+    /**
+     * A fast swipe that starts beside a slider is read by Android as Back, which shrinks and
+     * collapses the player. A SeekBar reserves its own area against that; do the same for the
+     * whole panel, edge to edge, while it is open.
+     */
+    private static void keepBackGestureOff(View root) {
+        if (android.os.Build.VERSION.SDK_INT < 29) return;
+        android.graphics.Rect wanted = null;
+        for (View panel : OPEN) {
+            if (panel.getRootView() != root || !panel.isShown()) continue;
+            android.graphics.Rect seen = new android.graphics.Rect();
+            if (!panel.getGlobalVisibleRect(seen)) continue;
+            // A collapsing or off-screen player must not hold the edges.
+            if (seen.height() < panel.getHeight() * panel.getScaleY() / 2) continue;
+            wanted = new android.graphics.Rect(0, seen.top, root.getWidth(), seen.bottom);
+        }
+        android.graphics.Rect current = EXCLUDED.get(root);
+        if (java.util.Objects.equals(current, wanted)) return;
+        if (wanted == null) {
+            EXCLUDED.remove(root);
+            root.setSystemGestureExclusionRects(java.util.Collections.emptyList());
+        } else {
+            EXCLUDED.put(root, wanted);
+            root.setSystemGestureExclusionRects(java.util.Collections.singletonList(wanted));
+        }
     }
 
     private static View named(Activity activity, View root, String name) {
