@@ -2,6 +2,19 @@
 
 ### ✨ New Features
 
+* Korean and Chinese translations for patch settings ([3e8c081](https://github.com/AW3090/AW3090-patches/commit/3e8c081f9dade6d398f8660d6bfdd27fb7380dea))
+* Music effect with speed, pitch, reverb and USB Direct support ([961aca0](https://github.com/AW3090/AW3090-patches/commit/961aca0bce42e6c8b14044712bd6a1f2cea0baa3))
+* search inside AW3090 Patches settings ([93059c2](https://github.com/AW3090/AW3090-patches/commit/93059c27166206756313a40c6bb4fd9e63a5b7ad))
+
+### 🐛 Bug Fixes
+
+* applied patches and version information now load ([f2b011c](https://github.com/AW3090/AW3090-patches/commit/f2b011c7dc4b7ada00220ad6851e05af3952bea9))
+* redesigned Now Player on landscape ([9fac0ce](https://github.com/AW3090/AW3090-patches/commit/9fac0ce9f4379e449ed763eea2b005eb542b51bd))
+
+## [1.3.0](https://github.com/AW3090/AW3090-patches/compare/v1.2.2...v1.3.0) (2026-12-31)
+
+### ✨ New Features
+
 * **Music Effects:** Added speed, pitch, and reverb controls with Hi-Res, Bit-perfect, Dolby Atmos, and USB Direct support, saved per song
 * **Inline FX Panel:** Fades over the transport controls instead of using a popup, matching the app's accent color
 * **Settings Search:** Added a search bar above AW3090 Patches settings
