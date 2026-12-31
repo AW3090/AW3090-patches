@@ -34,6 +34,19 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static final java.util.Set<View> OPEN =
             java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
+    /** Gọi từ khung trượt của trình phát: true thì khung không được nhận cú kéo. */
+    public static boolean blocksSheet(View sheet) {
+        // Đang thu nhỏ thì vẫn phải vuốt mở được.
+        if (sheet == null || sheet.getTop() > sheet.getHeight() / 5) return false;
+        for (View panel : OPEN) {
+            if (!panel.isShown()) continue;
+            for (android.view.ViewParent p = panel.getParent(); p != null; p = p.getParent()) {
+                if (p == sheet) return true;
+            }
+        }
+        return false;
+    }
+
     /** Có bảng FX đang nhìn thấy trên màn hình của activity này. */
     public static boolean isOpen(Activity activity) {
         View decor = activity.getWindow().getDecorView();

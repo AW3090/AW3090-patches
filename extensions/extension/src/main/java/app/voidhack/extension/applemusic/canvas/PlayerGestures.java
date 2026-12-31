@@ -162,10 +162,6 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         return isPhone(a) && decor.getWidth() > decor.getHeight();
     }
 
-    // Đang mở FX: mọi cú chạm bị ghim theo chiều dọc, nên trình phát không thể bị kéo xuống,
-    // kể cả khi tay lệch xuống lúc kéo thanh trượt.
-    private boolean pinned;
-    private float pinY;
 
     private boolean inArtworkArea(Activity a, MotionEvent e) {
         if (session.get() == null) return false;
@@ -313,13 +309,6 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
     private boolean swipe(MotionEvent e) {
         Activity a = activity.get();
         if (a == null) return false;
-        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            pinned = ReverbUi.isOpen(a);
-            pinY = e.getRawY();
-        } else if (pinned) {
-            // Chỉ đổi toạ độ app nhận được; getRawY vẫn là vị trí thật.
-            e.offsetLocation(0f, pinY - e.getRawY());
-        }
         float dx = e.getRawX() - startX, dy = e.getRawY() - startY;
         View decor = a.getWindow().getDecorView();
         if (holding) {
@@ -358,7 +347,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
                 boolean gestures = PatchSettings.hasGestures();
                 candidate = gestures && (inside || miniCandidate
                         || !isPhoneLandscape(a) && onTitle(a, startX, startY));
-                upCandidate = gestures && !pinned && CanvasSettings.swipeUp(a) && onNowPlaying(a);
+                upCandidate = gestures && !ReverbUi.isOpen(a) && CanvasSettings.swipeUp(a) && onNowPlaying(a);
                 side = startX < decor.getWidth() * 0.25f ? -1 : startX > decor.getWidth() * 0.75f ? 1 : 0;
                 View cover = find(a, "artwork_container");
                 if (inside && isPhoneLandscape(a) && cover != null) {

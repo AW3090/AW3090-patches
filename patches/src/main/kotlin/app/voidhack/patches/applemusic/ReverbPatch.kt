@@ -4,6 +4,7 @@ import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import app.morphe.patcher.extensions.InstructionExtensions.getInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.AppTarget
@@ -145,5 +146,36 @@ val reverbPatch = bytecodePatch(
         val onCreate = mutableClassDefBy("Lcom/apple/android/music/AppleMusicApplication;")
             .methods.single { it.name == "onCreate" && it.parameterTypes.isEmpty() }
         onCreate.addInstruction(0, "invoke-static/range {p0 .. p0}, Lapp/voidhack/extension/applemusic/effects/ReverbUi;->install(Landroid/app/Application;)V")
+
+        // While the FX panel is open the player sheet takes no touch, so it cannot be dragged down.
+        val coordinator = "Landroidx/coordinatorlayout/widget/CoordinatorLayout;"
+        val view = "Landroid/view/View;"
+        val touch = listOf(coordinator, view, "Landroid/view/MotionEvent;")
+        listOf(
+            "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;",
+            "Lcom/apple/android/music/player/PlayerBottomSheetBehavior;",
+        ).forEach { type ->
+            val handlers = mutableClassDefBy(type).methods.filter { method ->
+                val parameters = method.parameterTypes.map { it.toString() }
+                method.returnType == "Z" && method.implementation != null && parameters == touch
+            }
+            check(handlers.isNotEmpty()) { "No sheet touch handlers in $type" }
+            handlers.forEach { method ->
+                check(method.implementation!!.registerCount > method.parameterTypes.size + 1) {
+                    "No free register in $type->${method.name}"
+                }
+                method.addInstructionsWithLabels(
+                    0,
+                    """
+                        invoke-static/range {p2 .. p2}, Lapp/voidhack/extension/applemusic/effects/ReverbUi;->blocksSheet(Landroid/view/View;)Z
+                        move-result v0
+                        if-eqz v0, :pass
+                        const/4 v0, 0x0
+                        return v0
+                    """,
+                    ExternalLabel("pass", method.getInstruction(0)),
+                )
+            }
+        }
     }
 }
