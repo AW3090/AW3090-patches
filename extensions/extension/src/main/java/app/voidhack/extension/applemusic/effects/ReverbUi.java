@@ -140,6 +140,19 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
     }
 
+    /** A drag that starts anywhere in the panel must not pull the player down. */
+    private static final class DragGuard extends LinearLayout {
+        DragGuard(Context context) {
+            super(context);
+        }
+
+        @Override public boolean dispatchTouchEvent(MotionEvent event) {
+            if (getParent() != null) getParent().requestDisallowInterceptTouchEvent(true);
+            super.dispatchTouchEvent(event);
+            return true;
+        }
+    }
+
     /** Thick capsule bar like the player's progress bar. */
     private static final class Capsule extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -327,16 +340,18 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         // The player background is always dark artwork colour, whatever the system theme is.
         int primary = Color.WHITE;
         int secondary = 0xB3FFFFFF;
-        int bar = Math.round(24 * density), gap = Math.round(4 * density);
-        LinearLayout box = new LinearLayout(activity);
+        int bar = Math.round(38 * density), gap = Math.round(4 * density);
+        // The touch area reaches into the neighbouring rows, so the panel does not grow.
+        int overlap = Math.round(5 * density);
+        LinearLayout box = new DragGuard(activity);
         box.setOrientation(LinearLayout.VERTICAL);
         // Line up with the song title above.
         int side = Math.round(32 * density);
         box.setPadding(side, 0, side, 0);
 
         // Speed runs from 0.50x to 1.50x.
-        TextView speedText = label(activity, "", 13, secondary);
-        TextView reverbText = label(activity, "", 13, secondary);
+        TextView speedText = label(activity, "", 15, secondary);
+        TextView reverbText = label(activity, "", 15, secondary);
         Capsule[] bars = new Capsule[2];
         Runnable show = () -> {
             speedText.setText(String.format(Locale.ROOT, "%s  %.2f×", vi ? "Tốc độ và cao độ" : "Speed and pitch", FxSettings.speed() / 100f));
@@ -351,18 +366,19 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             show.run();
         });
         String reset = vi ? "Đặt lại" : "Reset";
+        LinearLayout.LayoutParams speedBar = new LinearLayout.LayoutParams(-1, bar);
+        speedBar.topMargin = speedBar.bottomMargin = -overlap;
+        LinearLayout.LayoutParams reverbBar = new LinearLayout.LayoutParams(speedBar);
         box.addView(compactHeader(activity, speedText, reset, () -> bars[0].set(50)), -1, -2);
-        box.addView(bars[0], -1, bar);
-        LinearLayout.LayoutParams gapParams = new LinearLayout.LayoutParams(-1, gap);
-        box.addView(new View(activity), gapParams);
+        box.addView(bars[0], speedBar);
         box.addView(compactHeader(activity, reverbText, reset, () -> bars[1].set(0)), -1, -2);
-        box.addView(bars[1], -1, bar);
+        box.addView(bars[1], reverbBar);
 
         if (FxSettings.knowsSong()) {
             LinearLayout only = new LinearLayout(activity);
             only.setGravity(Gravity.CENTER_VERTICAL);
             only.setPadding(0, gap, 0, 0);
-            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 13, primary),
+            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 15, primary),
                     new LinearLayout.LayoutParams(0, -2, 1));
             only.addView(new Toggle(activity, FxSettings.onlyThisSong(), on -> {
                 FxSettings.setOnlyThisSong(on);
@@ -384,7 +400,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         LinearLayout row = new LinearLayout(activity);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView button = label(activity, reset, 11, Color.WHITE);
+        TextView button = label(activity, reset, 12, Color.WHITE);
         GradientDrawable pill = new GradientDrawable();
         pill.setColor(0x33FFFFFF);
         pill.setCornerRadius(14 * density);
