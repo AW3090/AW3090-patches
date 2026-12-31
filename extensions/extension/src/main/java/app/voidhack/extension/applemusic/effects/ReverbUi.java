@@ -81,11 +81,12 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             button = new TextView(activity);
             button.setTag(TAG);
             button.setText("FX");
-            button.setTextColor(Color.WHITE);
+            button.setTextColor(0x99FFFFFF);
             button.setTextSize(16);
             button.setGravity(Gravity.CENTER);
             button.setContentDescription("Effects");
             button.setOnClickListener(v -> open(activity));
+            matchFont(activity, button);
             row.addView(button, new ViewGroup.LayoutParams(size, size));
             View placeholder = new CastIcon(activity);
             placeholder.setTag(GHOST);
@@ -146,8 +147,11 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         private final int max;
         private int value;
 
-        Capsule(Context context, int max, int value, IntConsumer changed) {
+        private final int ink;
+
+        Capsule(Context context, int ink, int max, int value, IntConsumer changed) {
             super(context);
+            this.ink = ink & 0x00FFFFFF;
             this.max = max;
             this.changed = changed;
             this.value = Math.max(0, Math.min(max, value));
@@ -169,11 +173,11 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             float height = 8 * getResources().getDisplayMetrics().density;
             float top = (getHeight() - height) / 2, radius = height / 2;
             RectF track = new RectF(0, top, getWidth(), top + height);
-            paint.setColor(0x40FFFFFF);
+            paint.setColor(0x26000000 | ink);
             canvas.drawRoundRect(track, radius, radius, paint);
             canvas.save();
             canvas.clipRect(0, 0, getWidth() * value / (float) max, getHeight());
-            paint.setColor(0xEEFFFFFF);
+            paint.setColor(0xCC000000 | ink);
             canvas.drawRoundRect(track, radius, radius, paint);
             canvas.restore();
         }
@@ -193,7 +197,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
         TextView button = label(activity, reset, 13, 0xFFFA2D48);
         GradientDrawable pill = new GradientDrawable();
-        pill.setColor(0x26FFFFFF);
+        pill.setColor(0x26808080);
         pill.setCornerRadius(20 * density);
         button.setBackground(pill);
         int x = Math.round(14 * density), y = Math.round(6 * density);
@@ -228,6 +232,35 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
     }
 
+    /** Copies the typeface and letter spacing of the artist line, so custom fonts apply too. */
+    private static void matchFont(Activity activity, View target) {
+        TextView source = firstText(named(activity, activity.getWindow().getDecorView(), "subtitle"));
+        if (source != null) copyFont(source, target);
+    }
+
+    private static TextView firstText(View view) {
+        if (view instanceof TextView) return (TextView) view;
+        if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) {
+                TextView found = firstText(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
+    private static void copyFont(TextView source, View target) {
+        if (target instanceof TextView) {
+            TextView text = (TextView) target;
+            text.setTypeface(source.getTypeface());
+            text.setLetterSpacing(source.getLetterSpacing());
+        } else if (target instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) target;
+            for (int i = 0; i < group.getChildCount(); i++) copyFont(source, group.getChildAt(i));
+        }
+    }
+
     private static TextView label(Activity activity, String text, int sp, int color) {
         TextView view = new TextView(activity);
         view.setText(text);
@@ -239,31 +272,35 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static void open(Activity activity) {
         boolean vi = "vi".equals(activity.getResources().getConfiguration().getLocales().get(0).getLanguage());
         float density = activity.getResources().getDisplayMetrics().density;
+        // 32 is UI_MODE_NIGHT_YES.
+        boolean dark = (activity.getResources().getConfiguration().uiMode & 48) == 32;
+        int primary = dark ? Color.WHITE : Color.BLACK;
+        int secondary = dark ? 0xFFAEAEB2 : 0xFF6C6C70;
         int pad = Math.round(24 * density), bar = Math.round(44 * density);
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(pad, pad, pad, pad);
         GradientDrawable sheet = new GradientDrawable();
-        sheet.setColor(0xF21C1C1E);
+        sheet.setColor(dark ? 0xF21C1C1E : 0xF2FFFFFF);
         sheet.setCornerRadius(28 * density);
         box.setBackground(sheet);
-        TextView title = label(activity, vi ? "Hiệu ứng" : "Effects", 20, Color.WHITE);
+        TextView title = label(activity, vi ? "Hiệu ứng" : "Effects", 20, primary);
         title.setTypeface(Typeface.DEFAULT_BOLD);
         box.addView(title);
 
         // Speed runs from 0.50x to 1.50x.
-        TextView speedText = label(activity, "", 15, 0xFFAEAEB2);
-        TextView reverbText = label(activity, "", 15, 0xFFAEAEB2);
+        TextView speedText = label(activity, "", 15, secondary);
+        TextView reverbText = label(activity, "", 15, secondary);
         Capsule[] bars = new Capsule[2];
         Runnable show = () -> {
-            speedText.setText(String.format(Locale.ROOT, "%s  %.2f×", vi ? "Tốc độ" : "Speed", FxSettings.speed() / 100f));
+            speedText.setText(String.format(Locale.ROOT, "%s  %.2f×", vi ? "Tốc độ và cao độ" : "Speed and pitch", FxSettings.speed() / 100f));
             reverbText.setText("Reverb  " + FxSettings.reverb() + "%");
         };
-        bars[0] = new Capsule(activity, 100, FxSettings.speed() - 50, value -> {
+        bars[0] = new Capsule(activity, primary, 100, FxSettings.speed() - 50, value -> {
             FxSettings.set(value + 50, FxSettings.reverb());
             show.run();
         });
-        bars[1] = new Capsule(activity, 100, FxSettings.reverb(), value -> {
+        bars[1] = new Capsule(activity, primary, 100, FxSettings.reverb(), value -> {
             FxSettings.set(FxSettings.speed(), value);
             show.run();
         });
@@ -277,7 +314,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             LinearLayout only = new LinearLayout(activity);
             only.setGravity(Gravity.CENTER_VERTICAL);
             only.setPadding(0, pad / 2, 0, 0);
-            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 17, Color.WHITE),
+            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 17, primary),
                     new LinearLayout.LayoutParams(0, -2, 1));
             only.addView(new Toggle(activity, FxSettings.onlyThisSong(), on -> {
                 FxSettings.setOnlyThisSong(on);
@@ -289,6 +326,9 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             box.addView(only, -1, -2);
         }
         show.run();
+
+        matchFont(activity, box);
+        title.setTypeface(title.getTypeface(), Typeface.BOLD);
 
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);

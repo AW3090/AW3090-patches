@@ -807,6 +807,7 @@ public final class UsbDirectAudioEngine {
         byte[] copy = new byte[buffer.remaining()];
         int position = buffer.position();
         buffer.get(copy);
+        app.voidhack.extension.applemusic.effects.UsbReverb.process(copy, fmt.encoding, fmt.channelCount, fmt.sampleRate);
         if (!w.enqueuePcm(copy, fmt.encoding)) {
             buffer.position(position);
             return 0;
@@ -905,6 +906,7 @@ public final class UsbDirectAudioEngine {
     }
 
     public static void onSinkFlush(Object sink) {
+        app.voidhack.extension.applemusic.effects.UsbReverb.flush();
         if (!isOwnedBy(sink)) return;
         startMediaTimeNeedsInit = true;
         lastReportedFrames = 0L;

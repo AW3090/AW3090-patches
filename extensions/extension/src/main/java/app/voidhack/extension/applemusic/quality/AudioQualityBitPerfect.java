@@ -125,6 +125,10 @@ public final class AudioQualityBitPerfect {
         RECONFIGURE_REQUESTED.set(true);
     }
 
+    public static void requestReconfigure() {
+        RECONFIGURE_REQUESTED.set(true);
+    }
+
     /**
      * Called on ExoPlayer's playback thread at the start of DefaultAudioSink.handleBuffer().
      */
@@ -218,6 +222,11 @@ public final class AudioQualityBitPerfect {
             String reason = ctx == null ? "Missing application context"
                     : (exclusiveUsbEnabled ? "USB Direct enabled" : "USB preferred mixer disabled");
             Log.i(TAG, reason + ": " + request);
+            return null;
+        }
+        if (app.voidhack.extension.applemusic.effects.FxSettings.active()) {
+            clearPreferredMixerSafely();
+            Log.i(TAG, "Effects are on: " + request);
             return null;
         }
         if (audioAttributes == null || audioAttributes.getUsage() != AudioAttributes.USAGE_MEDIA) {

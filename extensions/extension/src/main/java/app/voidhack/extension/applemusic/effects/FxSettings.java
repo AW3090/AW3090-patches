@@ -77,8 +77,18 @@ public final class FxSettings {
         apply();
     }
 
+    /** True while speed or reverb changes the sound, which rules out bit-perfect output. */
+    public static boolean active() {
+        return FxSpeed.speed != 1 || ReverbPlayback.amount > 0;
+    }
+
     private static void apply() {
+        boolean before = active();
         FxSpeed.speed = speed() / 100f;
         ReverbPlayback.amount = reverb() / 100f;
+        // Reopen the output so bit-perfect is left or restored right away.
+        if (before != active()) {
+            app.voidhack.extension.applemusic.quality.AudioQualityBitPerfect.requestReconfigure();
+        }
     }
 }

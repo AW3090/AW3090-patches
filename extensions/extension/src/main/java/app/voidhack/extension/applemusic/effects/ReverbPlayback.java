@@ -22,7 +22,7 @@ public final class ReverbPlayback {
         // 2 is ENCODING_PCM_16BIT and 4 is ENCODING_PCM_FLOAT (hi-res output).
         boolean floating = encoding == 4;
         int width = floating ? 4 : 2;
-        if ((!floating && encoding != 2) || channels != 2 || in.remaining() % (width * 2) != 0) return in;
+        if ((!floating && encoding != 2) || channels < 2 || in.remaining() % (width * channels) != 0) return in;
         State state = STATES.get(owner);
         if (state == null) STATES.put(owner, state = new State());
         if (asked <= 0 && state.reverb == null) return in;
@@ -31,24 +31,30 @@ public final class ReverbPlayback {
             state.rate = rate;
         }
         int bytes = in.remaining();
-        int count = bytes / width;
-        if (state.samples.length < count) state.samples = new float[count];
         ByteBuffer read = in.duplicate().order(ByteOrder.nativeOrder());
-        for (int i = 0; i < count; i++) state.samples[i] = floating ? read.getFloat() : read.getShort() / 32768f;
-        state.reverb.process(state.samples, count / 2, asked);
         if (state.out == null || state.out.capacity() < bytes) {
             state.out = ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder());
         }
         state.out.clear();
-        for (int i = 0; i < count; i++) {
-            if (floating) {
-                state.out.putFloat(Math.max(-1f, Math.min(1f, state.samples[i])));
-                continue;
-            }
-            int value = Math.round(state.samples[i] * 32768f);
-            state.out.putShort((short) Math.max(-32768, Math.min(32767, value)));
-        }
+        state.out.put(in.duplicate());
         state.out.flip();
+        int frames = bytes / (width * channels);
+        int stride = width * channels;
+        if (state.samples.length < frames * 2) state.samples = new float[frames * 2];
+        for (int i = 0; i < frames * 2; i++) {
+            int at = read.position() + (i / 2) * stride + (i % 2) * width;
+            state.samples[i] = floating ? read.getFloat(at) : read.getShort(at) / 32768f;
+        }
+        state.reverb.process(state.samples, frames, asked);
+        for (int i = 0; i < frames * 2; i++) {
+            int at = (i / 2) * stride + (i % 2) * width;
+            if (floating) {
+                state.out.putFloat(at, Math.max(-1f, Math.min(1f, state.samples[i])));
+            } else {
+                int value = Math.round(state.samples[i] * 32768f);
+                state.out.putShort(at, (short) Math.max(-32768, Math.min(32767, value)));
+            }
+        }
         in.position(in.limit());
         return state.out;
     }
