@@ -6,6 +6,7 @@ import android.media.VolumeShaper;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.SystemClock;
 import java.util.Map;
 import java.util.WeakHashMap;
 
@@ -42,18 +43,30 @@ public final class PlaybackFade {
                 && track.getPlayState() == AudioTrack.PLAYSTATE_PLAYING
                 && ramp(track, 1f, 0f)) {
             faded = true;
-            Runnable finish = () -> {
-                if (!cancel(track)) return;
-                try {
-                    track.pause();
-                } catch (IllegalStateException released) {
-                    // The player dropped this track during the fade.
+            // A changed playback speed can stretch or shorten the ramp, so wait for the
+            // volume to actually reach silence instead of assuming it took FADE_MS.
+            long deadline = SystemClock.uptimeMillis() + FADE_MS * 3;
+            Runnable finish = new Runnable() {
+                @Override public void run() {
+                    synchronized (PENDING) {
+                        if (PENDING.get(track) != this) return;
+                    }
+                    if (volume(track) > 0.01f && SystemClock.uptimeMillis() < deadline) {
+                        HANDLER.postDelayed(this, 20);
+                        return;
+                    }
+                    if (!cancel(track)) return;
+                    try {
+                        track.pause();
+                    } catch (IllegalStateException released) {
+                        // The player dropped this track during the fade.
+                    }
                 }
             };
             synchronized (PENDING) {
                 PENDING.put(track, finish);
             }
-            HANDLER.postDelayed(finish, FADE_MS);
+            HANDLER.postDelayed(finish, 100);
             return;
         }
         track.pause();
@@ -81,6 +94,19 @@ public final class PlaybackFade {
     public static int fadeMillis() {
         Context context = app;
         return context != null ? FADE_MS : 0;
+    }
+
+    /** Current ramp volume, or 0 once the shaper is gone. */
+    private static float volume(AudioTrack track) {
+        VolumeShaper shaper;
+        synchronized (SHAPERS) {
+            shaper = SHAPERS.get(track);
+        }
+        try {
+            return shaper == null ? 0f : shaper.getVolume();
+        } catch (RuntimeException released) {
+            return 0f;
+        }
     }
 
     private static boolean cancel(AudioTrack track) {
