@@ -1,3 +1,9 @@
+## [1.3.0-dev.23](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* FX accent follows the app light or dark tone ([3c9b9b5](https://github.com/AW3090/AW3090-patches/commit/3c9b9b5c7b2c1c70bbc2c1da0505775289749377))
+
 ## [1.3.0-dev.22](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-31)
 
 ### 🐛 Bug Fixes
