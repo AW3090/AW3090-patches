@@ -1,3 +1,9 @@
+## [1.3.0-dev.18](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.17...v1.3.0-dev.18) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* detect the open FX panel so the player cannot be dragged ([7cc0919](https://github.com/AW3090/AW3090-patches/commit/7cc09191080dd518939a5a6dbcc1ae198a825884))
+
 ## [1.3.0-dev.17](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.16...v1.3.0-dev.17) (2026-12-31)
 
 ### 🐛 Bug Fixes
