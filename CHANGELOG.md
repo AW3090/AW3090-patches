@@ -1,3 +1,9 @@
+## [1.3.0-dev.8](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.7...v1.3.0-dev.8) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* reverb on hi-res, FX on all player pages, per-song effects ([32ce393](https://github.com/AW3090/AW3090-patches/commit/32ce3939bfd8ff31eec18184317ca8522b659648))
+
 ## [1.3.0-dev.7](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.6...v1.3.0-dev.7) (2026-12-31)
 
 ### ✨ New Features
