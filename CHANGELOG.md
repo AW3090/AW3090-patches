@@ -1,3 +1,9 @@
+## [1.3.0-dev.15](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.14...v1.3.0-dev.15) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* landscape player layout and FX panel ([a330601](https://github.com/AW3090/AW3090-patches/commit/a330601f81df44fc5616dc1d6b1447e2664ba778))
+
 ## [1.3.0-dev.14](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.13...v1.3.0-dev.14) (2026-12-31)
 
 ### 🐛 Bug Fixes
