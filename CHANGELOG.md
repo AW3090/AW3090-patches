@@ -1,3 +1,9 @@
+## [1.3.0-dev.19](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* stop the player sheet taking drags while FX is open ([86f6f80](https://github.com/AW3090/AW3090-patches/commit/86f6f80be7fc443f06648c1ef549176bbdd3a908))
+
 ## [1.3.0-dev.18](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.17...v1.3.0-dev.18) (2026-12-31)
 
 ### 🐛 Bug Fixes
