@@ -9,7 +9,6 @@ import android.graphics.Paint;
 import android.graphics.Canvas;
 import android.content.Context;
 import android.app.Application;
-import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -255,20 +254,19 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
         if (ghost == null) return;
         fitPanel(activity, row, lyrics);
+        boolean castVisible = cast.getVisibility() == View.VISIBLE && cast.getWidth() > 0;
         // The phone landscape player spaces the whole row itself, FX included.
         if (!arrangedByLandscape(row)) {
-        // Four equal steps: lyrics, FX, cast, queue. Lyrics and queue stay put.
-        float first = lyrics.getLeft() + lyrics.getWidth() / 2f;
-        float step = (queue.getLeft() + queue.getWidth() / 2f - first) / 3;
-        float middle = lyrics.getTop() + lyrics.getHeight() / 2f;
-        button.setX(first + step - button.getWidth() / 2f);
-        button.setY(middle - button.getHeight() / 2f);
-        boolean castShown = cast.getVisibility() == View.VISIBLE && cast.getWidth() > 0;
-        if (castShown) cast.setTranslationX(first + 2 * step - cast.getLeft() - cast.getWidth() / 2f);
-        ghost.setX(first + 2 * step - ghost.getWidth() / 2f);
-        ghost.setY(middle - ghost.getHeight() / 2f);
+            // Four equal steps: lyrics, FX, cast, queue. Lyrics and queue stay put.
+            float first = lyrics.getLeft() + lyrics.getWidth() / 2f;
+            float step = (queue.getLeft() + queue.getWidth() / 2f - first) / 3;
+            float middle = lyrics.getTop() + lyrics.getHeight() / 2f;
+            button.setX(first + step - button.getWidth() / 2f);
+            button.setY(middle - button.getHeight() / 2f);
+            if (castVisible) cast.setTranslationX(first + 2 * step - cast.getLeft() - cast.getWidth() / 2f);
+            ghost.setX(first + 2 * step - ghost.getWidth() / 2f);
+            ghost.setY(middle - ghost.getHeight() / 2f);
         }
-        boolean castVisible = cast.getVisibility() == View.VISIBLE && cast.getWidth() > 0;
         int wanted = castVisible ? View.INVISIBLE : View.VISIBLE;
         if (ghost.getVisibility() != wanted) ghost.setVisibility(wanted);
         // Follow the row's fade, which the lyrics button shares.

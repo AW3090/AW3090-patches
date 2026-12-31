@@ -46,9 +46,7 @@ public final class UsbSpeed {
         markPhase = phase;
         markLast = last.clone();
         markSegments = segments.size();
-        int width = encoding == 2 ? 2
-                : encoding == 21 || encoding == 0x20000000 ? 3
-                : encoding == 4 || encoding == 22 || encoding == 0x30000000 ? 4 : 0;
+        int width = Pcm.width(encoding);
         if (width == 0 || channels <= 0) return data;
         int stride = width * channels, frames = data.length / stride;
         Segment current = segments.isEmpty() ? null : segments.get(segments.size() - 1);
@@ -75,8 +73,8 @@ public final class UsbSpeed {
             int left = (int) Math.floor(position);
             double part = position - left;
             for (int c = 0; c < channels; c++) {
-                int a = left < 0 ? last[c] : read(data, left * stride + c * width, width);
-                int b = read(data, Math.min(frames - 1, left + 1) * stride + c * width, width);
+                int a = left < 0 ? last[c] : Pcm.read(data, left * stride + c * width, width);
+                int b = Pcm.read(data, Math.min(frames - 1, left + 1) * stride + c * width, width);
                 int bits;
                 if (floating) {
                     float x = Float.intBitsToFloat(a), y = Float.intBitsToFloat(b);
@@ -85,13 +83,13 @@ public final class UsbSpeed {
                     bits = (int) Math.round(a + ((double) b - a) * part);
                 }
                 int to = i * stride + c * width;
-                for (int k = 0; k < width; k++) result[to + k] = (byte) (bits >> (32 - 8 * (width - k)));
+                Pcm.write(result, to, width, bits);
             }
         }
         // Where the next output falls, counted from this buffer's last frame.
         phase = at + count * speed - (frames - 1);
         last = new int[channels];
-        for (int c = 0; c < channels; c++) last[c] = read(data, (frames - 1) * stride + c * width, width);
+        for (int c = 0; c < channels; c++) last[c] = Pcm.read(data, (frames - 1) * stride + c * width, width);
         produced += count;
         return result;
     }
@@ -111,12 +109,5 @@ public final class UsbSpeed {
             if (played >= segment.out) return Math.round(segment.media + (played - segment.out) * segment.speed);
         }
         return played;
-    }
-
-    /** Sample left-aligned in 32 bits. */
-    private static int read(byte[] data, int at, int width) {
-        int bits = 0;
-        for (int k = 0; k < width; k++) bits |= (data[at + k] & 0xFF) << (32 - 8 * (width - k));
-        return bits;
     }
 }
