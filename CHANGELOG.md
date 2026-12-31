@@ -1,3 +1,9 @@
+## [1.3.0-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.2...v1.3.0-dev.3) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* remove search from settings ([0633a06](https://github.com/AW3090/AW3090-patches/commit/0633a06db655d3edf48d2fb65dbd243f73828d39))
+
 ## [1.3.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.1...v1.3.0-dev.2) (2026-12-31)
 
 ### 🐛 Bug Fixes
