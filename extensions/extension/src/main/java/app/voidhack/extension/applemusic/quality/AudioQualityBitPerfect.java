@@ -121,10 +121,6 @@ public final class AudioQualityBitPerfect {
         requestReconfigure();
     }
 
-    static void requestReconfigure() {
-        RECONFIGURE_REQUESTED.set(true);
-    }
-
     public static void requestReconfigure() {
         RECONFIGURE_REQUESTED.set(true);
     }
