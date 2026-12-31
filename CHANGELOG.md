@@ -1,3 +1,9 @@
+## [1.3.0-dev.20](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.19...v1.3.0-dev.20) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* keep fast swipes on the FX sliders from triggering Back ([a9bd3f6](https://github.com/AW3090/AW3090-patches/commit/a9bd3f6dc188575dd175f665d262aa05ec662a23))
+
 ## [1.3.0-dev.19](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.18...v1.3.0-dev.19) (2026-12-31)
 
 ### 🐛 Bug Fixes
