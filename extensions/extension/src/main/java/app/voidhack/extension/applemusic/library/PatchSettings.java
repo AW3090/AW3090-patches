@@ -96,6 +96,9 @@ public final class PatchSettings {
             List<LicenseDocument> licenses = LicenseDocument.forPatches(
                     LyricsFeatures.pronunciation(), AudioQualityFeatures.usbDacOutput(), sing());
             if (canvas()) licenses.add(LicenseDocument.spotifyCanvas());
+            if (app.voidhack.extension.applemusic.effects.ReverbUi.installed()) {
+                licenses.add(LicenseDocument.musicEffect());
+            }
 
             Object action = MusicReflection.action(() -> {
                 Activity current = reference.get();

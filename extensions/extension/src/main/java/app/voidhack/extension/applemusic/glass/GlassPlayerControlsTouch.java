@@ -50,7 +50,7 @@ final class GlassPlayerControlsTouch {
             if (page == null) page = sheet;
             View controls = LiquidGlass.findVisible(page, "player_controls");
             // This path drags the sheet itself, past BottomSheetBehavior, so it needs its own check.
-            if (app.voidhack.extension.applemusic.effects.ReverbUi.blocksSheet(sheet)
+            if (app.voidhack.extension.applemusic.effects.ReverbUi.blocksTouch(sheet, event)
                     || PlayerCollapseDeadZone.protects(page, controls, x, y)) {
                 suppressSheetDrag = true;
             } else if (startsInControls(page, controls, x, y)) {

@@ -11,6 +11,7 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.SupportedAbi
 import app.morphe.patcher.patch.bytecodePatch
+import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod
 import app.morphe.patcher.util.proxy.mutableTypes.MutableMethod.Companion.toMutable
@@ -52,6 +53,18 @@ private fun MutableClass.addReverbMethod(
     methods.add(method)
 }
 
+// Shown on the in-app licence page.
+private val musicEffectLicense = resourcePatch {
+    execute {
+        val name = "effects/LICENSE-apple-music-rust.txt"
+        checkNotNull(SinkBuffer::class.java.getResourceAsStream("/applemusic/$name")).use { input ->
+            val target = get("assets/voidhack/$name", false)
+            target.parentFile.mkdirs()
+            target.outputStream().use { input.copyTo(it) }
+        }
+    }
+}
+
 @Suppress("unused")
 val reverbPatch = bytecodePatch(
     name = "Music effect",
@@ -72,7 +85,7 @@ val reverbPatch = bytecodePatch(
             ),
         ),
     )
-    dependsOn(thirdPartyLicensesPatch)
+    dependsOn(thirdPartyLicensesPatch, musicEffectLicense)
 
     extendWith("extensions/extension.mpe")
 
@@ -167,7 +180,7 @@ val reverbPatch = bytecodePatch(
                 method.addInstructionsWithLabels(
                     0,
                     """
-                        invoke-static/range {p2 .. p2}, Lapp/voidhack/extension/applemusic/effects/ReverbUi;->blocksSheet(Landroid/view/View;)Z
+                        invoke-static/range {p2 .. p3}, Lapp/voidhack/extension/applemusic/effects/ReverbUi;->blocksTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z
                         move-result v0
                         if-eqz v0, :pass
                         const/4 v0, 0x0

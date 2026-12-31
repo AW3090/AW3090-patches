@@ -47,6 +47,56 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         return false;
     }
 
+    private static boolean streamBlocked;
+
+    /** Cho hook của khung trượt: quyết định lúc chạm xuống, giữ nguyên suốt cú vuốt đó. */
+    public static boolean blocksTouch(View sheet, MotionEvent event) {
+        if (sheet == null || event == null) return false;
+        if (event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            int[] origin = new int[2];
+            sheet.getRootView().getLocationOnScreen(origin);
+            streamBlocked = blocksAt(sheet, event.getRawX() - origin[0], event.getRawY() - origin[1]);
+        }
+        return streamBlocked;
+    }
+
+    /** Màn dọc khoá nửa dưới; màn ngang chỉ cho vuốt trên artwork. x, y tính theo cửa sổ. */
+    public static boolean blocksAt(View sheet, float x, float y) {
+        if (!blocksSheet(sheet)) return false;
+        if (sheet.getRootView().getWidth() > sheet.getRootView().getHeight()) {
+            // Bảng FX luôn khoá, kể cả khi nằm đè lên khung artwork.
+            return inPanel(sheet, (int) x, (int) y) || !onArtwork(sheet, (int) x, (int) y);
+        }
+        float boundary = sheet.getRootView().getHeight() / 2f;
+        return y >= boundary;
+    }
+
+    private static boolean inPanel(View sheet, int x, int y) {
+        android.graphics.Rect seen = new android.graphics.Rect();
+        for (View panel : OPEN) {
+            if (panel.getRootView() == sheet.getRootView() && panel.isShown()
+                    && panel.getGlobalVisibleRect(seen) && seen.contains(x, y)) return true;
+        }
+        return false;
+    }
+
+    private static final String[] ARTWORK = {"fullplayerSongImage", "artwork_image", "artwork_container"};
+
+    private static boolean onArtwork(View view, int x, int y) {
+        if (!view.isShown()) return false;
+        android.graphics.Rect seen = new android.graphics.Rect();
+        for (String name : ARTWORK) {
+            int id = view.getResources().getIdentifier(name, "id", view.getContext().getPackageName());
+            if (id != 0 && view.getId() == id && view.getGlobalVisibleRect(seen) && seen.contains(x, y)) return true;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                if (onArtwork(group.getChildAt(i), x, y)) return true;
+            }
+        }
+        return false;
+    }
+
     /** Có bảng FX đang nhìn thấy trên màn hình của activity này. */
     public static boolean isOpen(Activity activity) {
         View decor = activity.getWindow().getDecorView();
@@ -59,7 +109,19 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static final int INACTIVE = 0x99FFFFFF;
     private static final int ACTIVE = 0xFFFA2D48;
 
+    private static int accent(Context context) {
+        return app.voidhack.extension.applemusic.appearance.MaterialYouAccent.forSurface(context, true, ACTIVE);
+    }
+
+    private static boolean installed;
+
+    /** True when the Music effect patch was applied. */
+    public static boolean installed() {
+        return installed;
+    }
+
     public static void install(Application app) {
+        installed = true;
         FxSettings.load(app);
         app.registerActivityLifecycleCallbacks(new ReverbUi());
     }
@@ -325,7 +387,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
 
         @Override protected void onDraw(Canvas canvas) {
             float radius = getHeight() / 2f;
-            paint.setColor(on ? 0xFFFA2D48 : 0xFF48484A);
+            paint.setColor(on ? accent(getContext()) : 0xFF48484A);
             canvas.drawRoundRect(new RectF(0, 0, getWidth(), getHeight()), radius, radius, paint);
             paint.setColor(Color.WHITE);
             canvas.drawCircle(on ? getWidth() - radius : radius, radius, radius * 0.86f, paint);
@@ -394,7 +456,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         controls.addView(panel, new ViewGroup.LayoutParams(controls.getWidth(), -2));
         fadeTransport(activity, controls, 0f);
         panel.animate().alpha(1f).setDuration(180).start();
-        button.setTextColor(ACTIVE);
+        button.setTextColor(accent(activity));
     }
 
     private static void closeFx(Activity activity, ViewGroup controls, View panel, TextView button) {

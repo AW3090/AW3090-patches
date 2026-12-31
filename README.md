@@ -172,3 +172,4 @@ In Apple Music, open **Settings → AW3090 Patches → Third-party licenses** to
 ## Music effect credit
 
 The reverb in Music effect is ported from [apple-music-rust](https://github.com/cheditx/apple-music-rust) by [cheditx](https://github.com/cheditx) and contributors (MIT License). See `THIRD_PARTY_LICENSES.md`.
+Speed and pitch control is this project's own code and uses no code from apple-music-rust.
