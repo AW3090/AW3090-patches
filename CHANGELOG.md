@@ -1,3 +1,9 @@
+## [1.3.0-dev.16](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.15...v1.3.0-dev.16) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* FX drag lock, landscape swipe area, lyrics preview and title position ([71152b0](https://github.com/AW3090/AW3090-patches/commit/71152b0350a7a4e9e0232c28c83202f689b8570f))
+
 ## [1.3.0-dev.15](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.14...v1.3.0-dev.15) (2026-12-31)
 
 ### 🐛 Bug Fixes
