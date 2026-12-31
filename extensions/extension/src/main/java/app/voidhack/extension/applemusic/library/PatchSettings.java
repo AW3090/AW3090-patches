@@ -6,8 +6,8 @@ import app.voidhack.extension.applemusic.appearance.AppleToggle;
 import android.app.Activity;
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import app.voidhack.extension.applemusic.diagnostics.DiagnosticsPage;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
@@ -84,18 +84,14 @@ public final class PatchSettings {
     public static void attach(Object fragment) {
         try {
             owner = new WeakReference<>((Activity) MusicReflection.call(fragment, "getActivity"));
-            Activity activity = owner.get();
-            if (activity != null) {
-                SettingsSearchBar.install(activity, fragment, () -> openPage(activity, true));
-            }
         } catch (ReflectiveOperationException | RuntimeException error) {
             owner.clear();
             PatchLog.w(TITLE, "Could not attach to Apple Music settings", error);
         }
     }
 
-    /** Titles of Apple Music's own settings rows, for the search. */
-    private static final Set<String> appleTitles = new LinkedHashSet<>();
+    /** Apple Music's own settings rows, for the search: title and tap action, if the row has one. */
+    private static final Map<String, Object> appleRows = new LinkedHashMap<>();
 
     private static void openPage(Activity activity, boolean searching) {
         if (activity.isFinishing() || activity.isDestroyed()) return;
@@ -114,7 +110,8 @@ public final class PatchSettings {
             return;
         }
         if (!item.getClass().getName().startsWith("com.apple.android.music.settings2.")) return;
-        boolean titled = false;
+        String title = null;
+        Object tap = null;
         for (Class<?> type = item.getClass(); type != null && type != Object.class; type = type.getSuperclass()) {
             for (Field field : type.getDeclaredFields()) {
                 if (Modifier.isStatic(field.getModifiers())) continue;
@@ -122,16 +119,37 @@ public final class PatchSettings {
                     field.setAccessible(true);
                     Object value = field.get(item);
                     if (value instanceof String text) {
-                        if (!titled && text.trim().length() > 1) {
-                            appleTitles.add(text);
-                            titled = true;
-                        }
+                        if (title == null && text.trim().length() > 1) title = text;
+                    } else if (MusicReflection.isAction(value)) {
+                        tap = value;
                     } else {
                         collectTitles(value, depth + 1);
                     }
                 } catch (ReflectiveOperationException | RuntimeException ignored) {}
             }
         }
+        if (title != null) appleRows.put(title, tap);
+    }
+
+    /** Does what tapping the Apple Music row would do. Switches have no tap action. */
+    private static void openAppleRow(Activity activity, String title) {
+        Object tap = appleRows.get(title);
+        try {
+            if (tap != null) {
+                MusicReflection.run(tap);
+                return;
+            }
+        } catch (ReflectiveOperationException | RuntimeException error) {
+            PatchLog.w(TITLE, "Could not open the Apple Music setting", error);
+        }
+        android.widget.Toast.makeText(activity, title, android.widget.Toast.LENGTH_LONG).show();
+    }
+
+    private static Object category(String title, Object action) throws ReflectiveOperationException {
+        Object row = MusicReflection.create("com.apple.android.music.settings2.model.b$b$b",
+                title, null, false, null, null, action, 382);
+        return MusicReflection.create("com.apple.android.music.settings2.model.b$a",
+                null, Collections.singletonList(row), null, 59);
     }
 
     public static List<?> withEntry(List<?> items) {
@@ -139,19 +157,19 @@ public final class PatchSettings {
         Activity activity = reference.get();
         if (activity == null || activity.isFinishing() || activity.isDestroyed()) return items;
         try {
-            appleTitles.clear();
+            appleRows.clear();
             collectTitles(items, 0);
 
             Object action = MusicReflection.action(() -> {
                 Activity current = reference.get();
                 if (current != null) openPage(current, false);
             });
-            Object row = MusicReflection.create("com.apple.android.music.settings2.model.b$b$b",
-                    label(activity, "title"), null, false, null, null, action, 382);
-            Object category = MusicReflection.create("com.apple.android.music.settings2.model.b$a",
-                    null, Collections.singletonList(row), null, 59);
             List<Object> result = new ArrayList<>(items);
-            result.add(0, category);
+            result.add(0, category("\uD83D\uDD0D  " + label(activity, "search"), MusicReflection.action(() -> {
+                Activity current = reference.get();
+                if (current != null) openPage(current, true);
+            })));
+            result.add(1, category(label(activity, "title"), action));
             return result;
         } catch (ReflectiveOperationException | RuntimeException error) {
             PatchLog.w(TITLE, "Could not add the patch settings entry", error);
@@ -206,8 +224,7 @@ public final class PatchSettings {
         Page(Activity activity, String lyricsTitle, List<LicenseDocument> licenses, boolean searching) {
             super(activity, label(activity, searching ? "search" : "title"), backLabel(activity));
             this.searching = searching;
-            // Without the pill on Apple's screen, the patch page keeps its own search field.
-            addSearch(searching || !SettingsSearchBar.available());
+            addSearch(searching);
             group("appearance", this::showAppearance);
             group("navigation", this::showNavigation);
             group("now_playing", this::showNowPlaying);
@@ -274,13 +291,13 @@ public final class PatchSettings {
             addActionRow(links, label(activity, "profile"), "@AW3090", aw3090Profile,
                     () -> openLink(AW3090_PROFILE));
             if (searching) {
-                if (!appleTitles.isEmpty()) {
+                if (!appleRows.isEmpty()) {
                     body.addView(sectionHeader("Apple Music"));
                     LinearLayout apple = addListGroup(body);
-                    for (String title : appleTitles) {
+                    for (String title : appleRows.keySet()) {
                         entry(apple, title, () -> {
                             dialog.dismiss();
-                            SettingsSearchBar.reveal(title);
+                            openAppleRow(activity, title);
                         });
                     }
                 }
