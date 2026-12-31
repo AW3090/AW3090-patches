@@ -169,6 +169,6 @@ Licensed under [GPLv3](LICENSE), with the name restrictions in [NOTICE](NOTICE).
 See [Third-party licenses and credits](THIRD_PARTY_LICENSES.md) for bundled components and optional downloads.
 In Apple Music, open **Settings → AW3090 Patches → Third-party licenses** to see the notices for the patches you applied.
 
-## Reverb credit
+## Music effect credit
 
-The reverb effect is ported from [apple-music-rust](https://github.com/cheditx/apple-music-rust) by [cheditx](https://github.com/cheditx) and contributors (MIT License). See `THIRD_PARTY_LICENSES.md`.
+The reverb in Music effect is ported from [apple-music-rust](https://github.com/cheditx/apple-music-rust) by [cheditx](https://github.com/cheditx) and contributors (MIT License). See `THIRD_PARTY_LICENSES.md`.

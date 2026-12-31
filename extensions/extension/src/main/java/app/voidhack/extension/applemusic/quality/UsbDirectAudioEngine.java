@@ -799,6 +799,7 @@ public final class UsbDirectAudioEngine {
         if (startMediaTimeNeedsInit) {
             startMediaTimeUs = Math.max(0L, presentationTimeUs);
             lastReportedFrames = 0L;
+            app.voidhack.extension.applemusic.effects.UsbSpeed.reset();
             startMediaTimeNeedsInit = false;
             handledEndOfStream = false;
             eosDrained = false;
@@ -807,8 +808,10 @@ public final class UsbDirectAudioEngine {
         byte[] copy = new byte[buffer.remaining()];
         int position = buffer.position();
         buffer.get(copy);
+        copy = app.voidhack.extension.applemusic.effects.UsbSpeed.process(copy, fmt.encoding, fmt.channelCount);
         app.voidhack.extension.applemusic.effects.UsbReverb.process(copy, fmt.encoding, fmt.channelCount, fmt.sampleRate);
         if (!w.enqueuePcm(copy, fmt.encoding)) {
+            app.voidhack.extension.applemusic.effects.UsbSpeed.rewind();
             buffer.position(position);
             return 0;
         }
@@ -845,7 +848,7 @@ public final class UsbDirectAudioEngine {
             int framesPerUrb = UsbDirectNative.nativeGetFramesPerUrb(h);
             long played = written - ((long) inFlight * framesPerUrb);
             lastReportedFrames = Math.max(lastReportedFrames, played);
-            return startMediaTimeUs + (lastReportedFrames * 1_000_000L) / rate;
+            return startMediaTimeUs + (app.voidhack.extension.applemusic.effects.UsbSpeed.mediaFrames(lastReportedFrames) * 1_000_000L) / rate;
         }
     }
 

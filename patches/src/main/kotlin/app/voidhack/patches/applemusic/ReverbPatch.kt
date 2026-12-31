@@ -53,11 +53,11 @@ private fun MutableClass.addReverbMethod(
 
 @Suppress("unused")
 val reverbPatch = bytecodePatch(
-    name = "Reverb effect",
-    description = "Adds speed and reverb controls to the player. Reverb needs stereo PCM output. Reverb from apple-music-rust.",
+    name = "Music effect",
+    description = "Adds speed and reverb controls to the player. Reverb needs stereo PCM output; neither works with passthrough. Reverb from apple-music-rust.",
     default = false,
 ) {
-    dependsOn(recordApplied("Reverb effect"))
+    dependsOn(recordApplied("Music effect"))
     category("Audio & Playback")
 
     compatibleWith(
