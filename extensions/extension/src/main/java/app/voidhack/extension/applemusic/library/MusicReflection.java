@@ -34,19 +34,6 @@ final class MusicReflection {
         });
     }
 
-    /** True for the no-argument function objects the app uses as tap actions. */
-    static boolean isAction(Object value) {
-        try {
-            return value != null && Class.forName(binding("pi.a", "oi.a", "um8", "ao8")).isInstance(value);
-        } catch (ReflectiveOperationException | RuntimeException error) {
-            return false;
-        }
-    }
-
-    static void run(Object action) throws ReflectiveOperationException {
-        Class.forName(binding("pi.a", "oi.a", "um8", "ao8")).getMethod("invoke").invoke(action);
-    }
-
     static Object create(String name, Object... arguments) throws ReflectiveOperationException {
         for (Constructor<?> constructor : Class.forName(name).getConstructors()) {
             if (matches(constructor.getParameterTypes(), arguments)) return constructor.newInstance(arguments);
