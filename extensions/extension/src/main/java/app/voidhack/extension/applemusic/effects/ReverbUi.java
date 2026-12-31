@@ -1,18 +1,13 @@
 package app.voidhack.extension.applemusic.effects;
 
 import android.app.Activity;
-import android.view.Window;
 import android.view.MotionEvent;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.Typeface;
 import android.graphics.RectF;
 import android.graphics.Path;
 import android.graphics.Paint;
 import android.graphics.Canvas;
 import android.content.Context;
-import android.app.Dialog;
-import android.app.AlertDialog;
 import android.app.Application;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -31,6 +26,9 @@ import java.util.function.IntConsumer;
 public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static final String GHOST = "voidhack_cast_ghost";
     private static final String TAG = "voidhack_reverb";
+    private static final String PANEL_TAG = "voidhack_fx_panel";
+    private static final int INACTIVE = 0x99FFFFFF;
+    private static final int ACTIVE = 0xFFFA2D48;
 
     public static void install(Application app) {
         FxSettings.load(app);
@@ -81,11 +79,12 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             button = new TextView(activity);
             button.setTag(TAG);
             button.setText("FX");
-            button.setTextColor(0x99FFFFFF);
+            button.setTextColor(INACTIVE);
             button.setTextSize(16);
             button.setGravity(Gravity.CENTER);
             button.setContentDescription("Effects");
-            button.setOnClickListener(v -> open(activity));
+            TextView finalButton = button;
+            button.setOnClickListener(v -> toggle(activity, finalButton));
             matchFont(activity, button);
             row.addView(button, new ViewGroup.LayoutParams(size, size));
             View placeholder = new CastIcon(activity);
@@ -189,24 +188,6 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
     }
 
-    private static View header(Activity activity, TextView title, String reset, Runnable action) {
-        float density = activity.getResources().getDisplayMetrics().density;
-        LinearLayout row = new LinearLayout(activity);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, Math.round(16 * density), 0, 0);
-        row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView button = label(activity, reset, 13, 0xFFFA2D48);
-        GradientDrawable pill = new GradientDrawable();
-        pill.setColor(0x26808080);
-        pill.setCornerRadius(20 * density);
-        button.setBackground(pill);
-        int x = Math.round(14 * density), y = Math.round(6 * density);
-        button.setPadding(x, y, x, y);
-        button.setOnClickListener(v -> action.run());
-        row.addView(button);
-        return row;
-    }
-
     /** iOS-style switch. */
     private static final class Toggle extends View {
         private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -269,28 +250,58 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         return view;
     }
 
-    private static void open(Activity activity) {
+    private static void toggle(Activity activity, TextView button) {
+        View decor = activity.getWindow().getDecorView();
+        View controls = named(activity, decor, "player_controls");
+        if (controls == null || !(controls.getParent() instanceof ViewGroup)) return;
+        ViewGroup parent = (ViewGroup) controls.getParent();
+        View existing = parent.findViewWithTag(PANEL_TAG);
+        if (existing != null) {
+            closeFx(controls, existing, button);
+        } else {
+            openFx(activity, parent, controls, button);
+        }
+    }
+
+    private static void openFx(Activity activity, ViewGroup parent, View controls, TextView button) {
+        View panel = buildPanel(activity);
+        panel.setTag(PANEL_TAG);
+        panel.setAlpha(0f);
+        int width = Math.max(controls.getWidth(), parent.getWidth());
+        panel.setLayoutParams(new ViewGroup.LayoutParams(width, -2));
+        parent.addView(panel);
+        panel.setX(controls.getLeft());
+        panel.setY(controls.getTop());
+        controls.animate().alpha(0f).setDuration(180)
+                .withEndAction(() -> controls.setVisibility(View.INVISIBLE)).start();
+        panel.animate().alpha(1f).setDuration(180).start();
+        button.setTextColor(ACTIVE);
+    }
+
+    private static void closeFx(View controls, View panel, TextView button) {
+        controls.setVisibility(View.VISIBLE);
+        controls.animate().alpha(1f).setDuration(180).start();
+        panel.animate().alpha(0f).setDuration(180).withEndAction(() -> {
+            if (panel.getParent() instanceof ViewGroup) ((ViewGroup) panel.getParent()).removeView(panel);
+        }).start();
+        button.setTextColor(INACTIVE);
+    }
+
+    /** Compact Speed/Reverb/"Only for this song" panel, sized to sit where player_controls was. */
+    private static View buildPanel(Activity activity) {
         boolean vi = "vi".equals(activity.getResources().getConfiguration().getLocales().get(0).getLanguage());
         float density = activity.getResources().getDisplayMetrics().density;
         // 32 is UI_MODE_NIGHT_YES.
         boolean dark = (activity.getResources().getConfiguration().uiMode & 48) == 32;
         int primary = dark ? Color.WHITE : Color.BLACK;
         int secondary = dark ? 0xFFAEAEB2 : 0xFF6C6C70;
-        int pad = Math.round(24 * density), bar = Math.round(44 * density);
+        int bar = Math.round(28 * density), gap = Math.round(6 * density);
         LinearLayout box = new LinearLayout(activity);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(pad, pad, pad, pad);
-        GradientDrawable sheet = new GradientDrawable();
-        sheet.setColor(dark ? 0xF21C1C1E : 0xF2FFFFFF);
-        sheet.setCornerRadius(28 * density);
-        box.setBackground(sheet);
-        TextView title = label(activity, vi ? "Hiệu ứng" : "Effects", 20, primary);
-        title.setTypeface(Typeface.DEFAULT_BOLD);
-        box.addView(title);
 
         // Speed runs from 0.50x to 1.50x.
-        TextView speedText = label(activity, "", 15, secondary);
-        TextView reverbText = label(activity, "", 15, secondary);
+        TextView speedText = label(activity, "", 13, secondary);
+        TextView reverbText = label(activity, "", 13, secondary);
         Capsule[] bars = new Capsule[2];
         Runnable show = () -> {
             speedText.setText(String.format(Locale.ROOT, "%s  %.2f×", vi ? "Tốc độ và cao độ" : "Speed and pitch", FxSettings.speed() / 100f));
@@ -305,16 +316,18 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             show.run();
         });
         String reset = vi ? "Đặt lại" : "Reset";
-        box.addView(header(activity, speedText, reset, () -> bars[0].set(50)), -1, -2);
+        box.addView(compactHeader(activity, speedText, reset, () -> bars[0].set(50)), -1, -2);
         box.addView(bars[0], -1, bar);
-        box.addView(header(activity, reverbText, reset, () -> bars[1].set(0)), -1, -2);
+        LinearLayout.LayoutParams gapParams = new LinearLayout.LayoutParams(-1, gap);
+        box.addView(new View(activity), gapParams);
+        box.addView(compactHeader(activity, reverbText, reset, () -> bars[1].set(0)), -1, -2);
         box.addView(bars[1], -1, bar);
 
         if (FxSettings.knowsSong()) {
             LinearLayout only = new LinearLayout(activity);
             only.setGravity(Gravity.CENTER_VERTICAL);
-            only.setPadding(0, pad / 2, 0, 0);
-            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 17, primary),
+            only.setPadding(0, gap, 0, 0);
+            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 13, primary),
                     new LinearLayout.LayoutParams(0, -2, 1));
             only.addView(new Toggle(activity, FxSettings.onlyThisSong(), on -> {
                 FxSettings.setOnlyThisSong(on);
@@ -322,22 +335,30 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
                 bars[0].show(FxSettings.speed() - 50);
                 bars[1].show(FxSettings.reverb());
                 show.run();
-            }), Math.round(51 * density), Math.round(31 * density));
+            }), Math.round(40 * density), Math.round(24 * density));
             box.addView(only, -1, -2);
         }
         show.run();
-
         matchFont(activity, box);
-        title.setTypeface(title.getTypeface(), Typeface.BOLD);
+        return box;
+    }
 
-        Dialog dialog = new Dialog(activity);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(box);
-        Window window = dialog.getWindow();
-        window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        window.setGravity(Gravity.BOTTOM);
-        dialog.show();
-        window.setLayout(-1, -2);
+    /** Label + small Reset pill on one line, no section title. */
+    private static View compactHeader(Activity activity, TextView title, String reset, Runnable action) {
+        float density = activity.getResources().getDisplayMetrics().density;
+        LinearLayout row = new LinearLayout(activity);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView button = label(activity, reset, 11, 0xFFFA2D48);
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(0x26808080);
+        pill.setCornerRadius(14 * density);
+        button.setBackground(pill);
+        int x = Math.round(10 * density), y = Math.round(3 * density);
+        button.setPadding(x, y, x, y);
+        button.setOnClickListener(v -> action.run());
+        row.addView(button);
+        return row;
     }
 
     @Override public void onActivityStarted(Activity activity) {}
