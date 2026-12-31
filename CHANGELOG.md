@@ -1,3 +1,9 @@
+## [1.3.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* skip the pause/resume fade when a speed change reconfigures the sink ([acc4381](https://github.com/AW3090/AW3090-patches/commit/acc4381bab238c6bb517484c5157177b1b31c963))
+
 ## [1.3.0-dev.23](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.22...v1.3.0-dev.23) (2026-12-31)
 
 ### 🐛 Bug Fixes
