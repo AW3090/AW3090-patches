@@ -162,12 +162,6 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         return isPhone(a) && decor.getWidth() > decor.getHeight();
     }
 
-    /** Trình phát mở hết và đang hiện bảng FX, ở mọi hướng màn hình. */
-    private static boolean fxLocksPlayer(Activity a) {
-        View root = find(a, "player_root");
-        return root != null && pulled(root) < 0.02f && ReverbUi.isOpen(root);
-    }
-
     // Đang mở FX: mọi cú chạm bị ghim theo chiều dọc, nên trình phát không thể bị kéo xuống,
     // kể cả khi tay lệch xuống lúc kéo thanh trượt.
     private boolean pinned;
@@ -320,7 +314,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         Activity a = activity.get();
         if (a == null) return false;
         if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
-            pinned = fxLocksPlayer(a);
+            pinned = ReverbUi.isOpen(a);
             pinY = e.getRawY();
         } else if (pinned) {
             // Chỉ đổi toạ độ app nhận được; getRawY vẫn là vị trí thật.

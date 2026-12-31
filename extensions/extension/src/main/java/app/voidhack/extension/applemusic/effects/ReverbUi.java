@@ -30,10 +30,18 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static final String TAG = "voidhack_reverb";
     private static final String PANEL_TAG = "voidhack_fx_panel";
 
-    /** Bảng FX đang mở trong trình phát này. */
-    public static boolean isOpen(View root) {
-        View panel = root.findViewWithTag(PANEL_TAG);
-        return panel != null && panel.isShown();
+    // Các bảng FX đang mở. Bảng tự ghi tên vào đây, không phải dò lại trong cây giao diện.
+    private static final java.util.Set<View> OPEN =
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    /** Có bảng FX đang nhìn thấy trên màn hình của activity này. */
+    public static boolean isOpen(Activity activity) {
+        View decor = activity.getWindow().getDecorView();
+        android.graphics.Rect seen = new android.graphics.Rect();
+        for (View panel : OPEN) {
+            if (panel.getRootView() == decor && panel.isShown() && panel.getGlobalVisibleRect(seen)) return true;
+        }
+        return false;
     }
     private static final int INACTIVE = 0x99FFFFFF;
     private static final int ACTIVE = 0xFFFA2D48;
@@ -300,6 +308,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static void openFx(Activity activity, ViewGroup controls, TextView button) {
         View panel = buildPanel(activity);
         panel.setTag(PANEL_TAG);
+        OPEN.add(panel);
         panel.setAlpha(0f);
         // Swallow touches so the hidden transport buttons underneath cannot be pressed.
         panel.setClickable(true);
@@ -311,6 +320,7 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
 
     private static void closeFx(Activity activity, ViewGroup controls, View panel, TextView button) {
         panel.setTag(null);
+        OPEN.remove(panel);
         fadeTransport(activity, controls, 1f);
         panel.animate().alpha(0f).setDuration(180).withEndAction(() -> controls.removeView(panel)).start();
         button.setTextColor(INACTIVE);
