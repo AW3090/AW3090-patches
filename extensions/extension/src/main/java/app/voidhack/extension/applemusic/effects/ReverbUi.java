@@ -18,6 +18,8 @@ import android.view.ViewGroup;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
+import app.voidhack.extension.applemusic.tablet.LandscapeLyricsPreview;
+
 import java.util.Locale;
 import java.util.function.Consumer;
 import java.util.function.IntConsumer;
@@ -94,6 +96,8 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
         if (ghost == null) return;
         fitPanel(activity, row, lyrics);
+        // The phone landscape player spaces the whole row itself, FX included.
+        if (!arrangedByLandscape(row)) {
         // Four equal steps: lyrics, FX, cast, queue. Lyrics and queue stay put.
         float first = lyrics.getLeft() + lyrics.getWidth() / 2f;
         float step = (queue.getLeft() + queue.getWidth() / 2f - first) / 3;
@@ -104,12 +108,20 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         if (castShown) cast.setTranslationX(first + 2 * step - cast.getLeft() - cast.getWidth() / 2f);
         ghost.setX(first + 2 * step - ghost.getWidth() / 2f);
         ghost.setY(middle - ghost.getHeight() / 2f);
-        int wanted = castShown ? View.INVISIBLE : View.VISIBLE;
+        }
+        boolean castVisible = cast.getVisibility() == View.VISIBLE && cast.getWidth() > 0;
+        int wanted = castVisible ? View.INVISIBLE : View.VISIBLE;
         if (ghost.getVisibility() != wanted) ghost.setVisibility(wanted);
         // Follow the row's fade, which the lyrics button shares.
         if (button.getAlpha() != lyrics.getAlpha()) button.setAlpha(lyrics.getAlpha());
         float grey = lyrics.getAlpha() * 0.35f;
         if (ghost.getAlpha() != grey) ghost.setAlpha(grey);
+    }
+
+    private static boolean arrangedByLandscape(ViewGroup row) {
+        if (!(row.getParent() instanceof ViewGroup page) || page.getWidth() <= page.getHeight()) return false;
+        return page.findViewWithTag(LandscapeLyricsPreview.TAG) != null
+                && LandscapeLyricsPreview.isPhonePreview(page);
     }
 
     /** Greyed stand-in shown while the app hides its cast button. */
@@ -298,6 +310,17 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         button.setTextColor(INACTIVE);
     }
 
+    private static View progress(View view) {
+        if (view instanceof android.widget.ProgressBar) return view;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = progress(group.getChildAt(i));
+                if (found != null) return found;
+            }
+        }
+        return null;
+    }
+
     private static void fadeTransport(Activity activity, View controls, float alpha) {
         for (String name : TRANSPORT) {
             View view = named(activity, controls, name);
@@ -322,14 +345,25 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             float bottom = at[1] - origin[1] + view.getHeight();
             if (bottom > top && bottom < bottomRow.getTop()) top = bottom;
         }
-        float space = bottomRow.getTop() - top;
+        float space = bottomRow.getY() - top;
         if (space <= 0) return;
         float scale = Math.min(1f, space / panel.getHeight());
-        panel.setPivotX(panel.getWidth() / 2f);
+        panel.setPivotX(0);
         panel.setPivotY(0);
         panel.setScaleX(scale);
         panel.setScaleY(scale);
-        panel.setX(0);
+        // As wide as the seek bar on screen, also when the panel had to shrink.
+        View bar = progress(seek);
+        View edge = bar != null && bar.getWidth() > 0 ? bar : seek;
+        edge.getLocationInWindow(at);
+        float left = at[0] - origin[0] + edge.getPaddingLeft();
+        int width = Math.round((edge.getWidth() - edge.getPaddingLeft() - edge.getPaddingRight()) / scale);
+        ViewGroup.LayoutParams params = panel.getLayoutParams();
+        if (width > 0 && Math.abs(params.width - width) > 1) {
+            params.width = width;
+            panel.setLayoutParams(params);
+        }
+        panel.setX(left);
         panel.setY(top + (space - panel.getHeight() * scale) / 2);
     }
 
@@ -345,9 +379,6 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         int overlap = Math.round(5 * density);
         LinearLayout box = new DragGuard(activity);
         box.setOrientation(LinearLayout.VERTICAL);
-        // Line up with the song title above.
-        int side = Math.round(32 * density);
-        box.setPadding(side, 0, side, 0);
 
         // Speed runs from 0.50x to 1.50x.
         TextView speedText = label(activity, "", 15, secondary);
