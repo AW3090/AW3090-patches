@@ -1,3 +1,9 @@
+## [1.3.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-31)
+
+### ✨ New Features
+
+* add reverb effect with player button ([2c7fe33](https://github.com/AW3090/AW3090-patches/commit/2c7fe3300f0ecee1f7e0e3297f35c80fc9c9e13e))
+
 ## [1.3.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.3...v1.3.0-dev.4) (2026-12-31)
 
 ### ✨ New Features
