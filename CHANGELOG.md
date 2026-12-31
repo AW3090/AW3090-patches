@@ -1,3 +1,14 @@
+## [1.3.0-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.2.3-dev.2...v1.3.0-dev.1) (2026-12-31)
+
+### ✨ New Features
+
+* add a settings search bar above AW3090 Patches settings ([c01b2b0](https://github.com/AW3090/AW3090-patches/commit/c01b2b04d087d893bfb5d3fc1e68b263f2123a0f))
+* translate patch settings into Korean and Chinese ([cbe341b](https://github.com/AW3090/AW3090-patches/commit/cbe341b4897b3d8166af00fba50cdd65c6ab6316))
+
+### 🐛 Bug Fixes
+
+* theme the sp_dc sign-in dialog and hide Canvas messages by default ([0f8759b](https://github.com/AW3090/AW3090-patches/commit/0f8759becbbba9dc7d36f8508254a9cf4997a6c2))
+
 ## [1.2.3-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.2.3-dev.1...v1.2.3-dev.2) (2026-12-31)
 
 ### 🐛 Bug Fixes
