@@ -1,3 +1,9 @@
+## [1.3.0-dev.17](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.16...v1.3.0-dev.17) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* never drag the player down while FX is open ([abae150](https://github.com/AW3090/AW3090-patches/commit/abae15015f4d72b02c30f659319b57d1c3352fce))
+
 ## [1.3.0-dev.16](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.15...v1.3.0-dev.16) (2026-12-31)
 
 ### 🐛 Bug Fixes
