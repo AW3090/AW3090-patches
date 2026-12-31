@@ -1,3 +1,9 @@
+## [1.3.0-dev.22](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.21...v1.3.0-dev.22) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* limit FX swipe areas, accent color and licence page ([efe232b](https://github.com/AW3090/AW3090-patches/commit/efe232b9ae0b1995c1ac9ae0e66d422af37e5b62))
+
 ## [1.3.0-dev.21](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.20...v1.3.0-dev.21) (2026-12-31)
 
 ### 🐛 Bug Fixes
