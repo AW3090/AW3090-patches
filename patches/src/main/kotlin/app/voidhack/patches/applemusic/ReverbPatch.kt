@@ -3,6 +3,8 @@ package app.voidhack.patches.applemusic
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.instructions
+import com.android.tools.smali.dexlib2.iface.instruction.FiveRegisterInstruction
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
@@ -52,7 +54,7 @@ private fun MutableClass.addReverbMethod(
 @Suppress("unused")
 val reverbPatch = bytecodePatch(
     name = "Reverb effect",
-    description = "Adds speed and reverb controls to the player. Reverb needs 16-bit stereo output. Reverb from apple-music-rust.",
+    description = "Adds speed and reverb controls to the player. Reverb needs stereo PCM output. Reverb from apple-music-rust.",
     default = false,
 ) {
     dependsOn(recordApplied("Reverb effect"))
@@ -111,6 +113,29 @@ val reverbPatch = bytecodePatch(
                 check-cast p2, $ARRAY
             """,
         )
+
+        // Before the final return, after the sink has built its float chain.
+        ReverbSink.method.addInstruction(
+            ReverbSink.method.implementation!!.instructions.toList().lastIndex,
+            "invoke-static/range {p0 .. p0}, Lapp/voidhack/extension/applemusic/effects/ReverbPlayback;->appendFloat(Ljava/lang/Object;)V",
+        )
+
+        val context = "Landroid/content/Context;"
+        val session = "Landroid/media/session/MediaSession;"
+        val parameters = listOf(context, "Ljava/lang/String;")
+        for (signature in listOf(parameters, parameters + "Landroid/os/Bundle;")) {
+            val factories = PlaybackSessionFactory(signature).matchAll()
+            check(factories.isNotEmpty()) { "Missing platform MediaSession factory for $signature" }
+            for (factory in factories) {
+                val method = factory.method
+                val index = factory.instructionMatches.first().index
+                val call = method.instructions[index] as FiveRegisterInstruction
+                method.addInstruction(
+                    index + 1,
+                    "invoke-static {v${call.registerD}, v${call.registerC}}, Lapp/voidhack/extension/applemusic/effects/FxSettings;->observe($context$session)V",
+                )
+            }
+        }
 
         SinkBuffer.method.addInstruction(
             0,

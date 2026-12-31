@@ -24,23 +24,17 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import java.util.Locale;
+import java.util.function.Consumer;
 import java.util.function.IntConsumer;
 
 /** Adds the effects button to the player's bottom row. */
 public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
-    private static final String CREDIT =
-            "Reverb ported from apple-music-rust\nhttps://github.com/cheditx/apple-music-rust\nAuthor: cheditx and contributors\nDesign: after J. Stautner and M. Puckette\n\nMIT License\n\nCopyright (c) 2026 apple-music-rust contributors\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.";
     private static final String GHOST = "voidhack_cast_ghost";
     private static final String TAG = "voidhack_reverb";
 
     public static void install(Application app) {
-        ReverbPlayback.amount = preferences(app).getInt("amount", 0) / 100f;
-        FxSpeed.speed = preferences(app).getInt("speed", 100) / 100f;
+        FxSettings.load(app);
         app.registerActivityLifecycleCallbacks(new ReverbUi());
-    }
-
-    private static SharedPreferences preferences(android.content.Context context) {
-        return context.getSharedPreferences("voidhack_effects", 0);
     }
 
     @Override public void onActivityCreated(Activity activity, Bundle state) {
@@ -57,8 +51,21 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     }
 
     private static void place(Activity activity, View root) {
-        View cast = named(activity, root, "media_route_button");
-        if (cast == null || !(cast.getParent() instanceof ViewGroup)) return;
+        int id = activity.getResources().getIdentifier("media_route_button", "id", activity.getPackageName());
+        if (id != 0) placeAll(activity, root, id);
+    }
+
+    private static void placeAll(Activity activity, View view, int id) {
+        if (view.getId() == id) {
+            placeRow(activity, view);
+        } else if (view instanceof ViewGroup) {
+            ViewGroup group = (ViewGroup) view;
+            for (int i = 0; i < group.getChildCount(); i++) placeAll(activity, group.getChildAt(i), id);
+        }
+    }
+
+    private static void placeRow(Activity activity, View cast) {
+        if (!(cast.getParent() instanceof ViewGroup)) return;
         ViewGroup row = (ViewGroup) cast.getParent();
         // Only the player's ConstraintLayout tolerates an unconstrained child.
         if (!row.getClass().getName().endsWith("ConstraintLayout")) return;
@@ -143,7 +150,13 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             super(context);
             this.max = max;
             this.changed = changed;
-            set(value);
+            this.value = Math.max(0, Math.min(max, value));
+        }
+
+        /** Moves the bar without saving. */
+        void show(int next) {
+            value = Math.max(0, Math.min(max, next));
+            invalidate();
         }
 
         void set(int next) {
@@ -172,6 +185,49 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
     }
 
+    private static View header(Activity activity, TextView title, String reset, Runnable action) {
+        float density = activity.getResources().getDisplayMetrics().density;
+        LinearLayout row = new LinearLayout(activity);
+        row.setGravity(Gravity.CENTER_VERTICAL);
+        row.setPadding(0, Math.round(16 * density), 0, 0);
+        row.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView button = label(activity, reset, 13, 0xFFFA2D48);
+        GradientDrawable pill = new GradientDrawable();
+        pill.setColor(0x26FFFFFF);
+        pill.setCornerRadius(20 * density);
+        button.setBackground(pill);
+        int x = Math.round(14 * density), y = Math.round(6 * density);
+        button.setPadding(x, y, x, y);
+        button.setOnClickListener(v -> action.run());
+        row.addView(button);
+        return row;
+    }
+
+    /** iOS-style switch. */
+    private static final class Toggle extends View {
+        private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+        private boolean on;
+
+        Toggle(Context context, boolean initial, Consumer<Boolean> changed) {
+            super(context);
+            on = initial;
+            setContentDescription("Only for this song");
+            setOnClickListener(v -> {
+                on = !on;
+                invalidate();
+                changed.accept(on);
+            });
+        }
+
+        @Override protected void onDraw(Canvas canvas) {
+            float radius = getHeight() / 2f;
+            paint.setColor(on ? 0xFFFA2D48 : 0xFF48484A);
+            canvas.drawRoundRect(new RectF(0, 0, getWidth(), getHeight()), radius, radius, paint);
+            paint.setColor(Color.WHITE);
+            canvas.drawCircle(on ? getWidth() - radius : radius, radius, radius * 0.86f, paint);
+        }
+    }
+
     private static TextView label(Activity activity, String text, int sp, int color) {
         TextView view = new TextView(activity);
         view.setText(text);
@@ -195,32 +251,44 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         title.setTypeface(Typeface.DEFAULT_BOLD);
         box.addView(title);
 
-        // Speed runs from 0.50x to 1.50x; tap its label to return to normal.
+        // Speed runs from 0.50x to 1.50x.
         TextView speedText = label(activity, "", 15, 0xFFAEAEB2);
-        speedText.setPadding(0, pad, 0, 0);
-        box.addView(speedText);
-        Capsule speed = new Capsule(activity, 100, Math.round(FxSpeed.speed * 100) - 50, value -> {
-            int percent = value + 50;
-            FxSpeed.speed = percent / 100f;
-            speedText.setText(String.format(Locale.ROOT, "%s  %.2f×", vi ? "Tốc độ" : "Speed", percent / 100f));
-            preferences(activity).edit().putInt("speed", percent).apply();
-        });
-        speedText.setOnClickListener(v -> speed.set(50));
-        box.addView(speed, -1, bar);
-
         TextView reverbText = label(activity, "", 15, 0xFFAEAEB2);
-        reverbText.setPadding(0, pad / 2, 0, 0);
-        box.addView(reverbText);
-        box.addView(new Capsule(activity, 100, Math.round(ReverbPlayback.amount * 100), value -> {
-            ReverbPlayback.amount = value / 100f;
-            reverbText.setText("Reverb  " + value + "%");
-            preferences(activity).edit().putInt("amount", value).apply();
-        }), -1, bar);
+        Capsule[] bars = new Capsule[2];
+        Runnable show = () -> {
+            speedText.setText(String.format(Locale.ROOT, "%s  %.2f×", vi ? "Tốc độ" : "Speed", FxSettings.speed() / 100f));
+            reverbText.setText("Reverb  " + FxSettings.reverb() + "%");
+        };
+        bars[0] = new Capsule(activity, 100, FxSettings.speed() - 50, value -> {
+            FxSettings.set(value + 50, FxSettings.reverb());
+            show.run();
+        });
+        bars[1] = new Capsule(activity, 100, FxSettings.reverb(), value -> {
+            FxSettings.set(FxSettings.speed(), value);
+            show.run();
+        });
+        String reset = vi ? "Đặt lại" : "Reset";
+        box.addView(header(activity, speedText, reset, () -> bars[0].set(50)), -1, -2);
+        box.addView(bars[0], -1, bar);
+        box.addView(header(activity, reverbText, reset, () -> bars[1].set(0)), -1, -2);
+        box.addView(bars[1], -1, bar);
 
-        TextView credit = label(activity, "Reverb: apple-music-rust © cheditx & contributors (MIT)", 11, 0xFF8E8E93);
-        credit.setPadding(0, pad / 2, 0, 0);
-        credit.setOnClickListener(v -> new AlertDialog.Builder(activity).setMessage(CREDIT).show());
-        box.addView(credit);
+        if (FxSettings.knowsSong()) {
+            LinearLayout only = new LinearLayout(activity);
+            only.setGravity(Gravity.CENTER_VERTICAL);
+            only.setPadding(0, pad / 2, 0, 0);
+            only.addView(label(activity, vi ? "Chỉ cho bài này" : "Only for this song", 17, Color.WHITE),
+                    new LinearLayout.LayoutParams(0, -2, 1));
+            only.addView(new Toggle(activity, FxSettings.onlyThisSong(), on -> {
+                FxSettings.setOnlyThisSong(on);
+                // Turning it off brings back the shared values.
+                bars[0].show(FxSettings.speed() - 50);
+                bars[1].show(FxSettings.reverb());
+                show.run();
+            }), Math.round(51 * density), Math.round(31 * density));
+            box.addView(only, -1, -2);
+        }
+        show.run();
 
         Dialog dialog = new Dialog(activity);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);

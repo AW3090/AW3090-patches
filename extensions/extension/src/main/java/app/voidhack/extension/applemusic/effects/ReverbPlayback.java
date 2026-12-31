@@ -19,8 +19,10 @@ public final class ReverbPlayback {
 
     public static synchronized ByteBuffer process(Object owner, ByteBuffer in, int rate, int channels, int encoding) {
         float asked = amount;
-        // 2 is AudioFormat.ENCODING_PCM_16BIT.
-        if (encoding != 2 || channels != 2 || in.remaining() % 4 != 0) return in;
+        // 2 is ENCODING_PCM_16BIT and 4 is ENCODING_PCM_FLOAT (hi-res output).
+        boolean floating = encoding == 4;
+        int width = floating ? 4 : 2;
+        if ((!floating && encoding != 2) || channels != 2 || in.remaining() % (width * 2) != 0) return in;
         State state = STATES.get(owner);
         if (state == null) STATES.put(owner, state = new State());
         if (asked <= 0 && state.reverb == null) return in;
@@ -29,16 +31,20 @@ public final class ReverbPlayback {
             state.rate = rate;
         }
         int bytes = in.remaining();
-        int count = bytes / 2;
+        int count = bytes / width;
         if (state.samples.length < count) state.samples = new float[count];
         ByteBuffer read = in.duplicate().order(ByteOrder.nativeOrder());
-        for (int i = 0; i < count; i++) state.samples[i] = read.getShort() / 32768f;
+        for (int i = 0; i < count; i++) state.samples[i] = floating ? read.getFloat() : read.getShort() / 32768f;
         state.reverb.process(state.samples, count / 2, asked);
         if (state.out == null || state.out.capacity() < bytes) {
             state.out = ByteBuffer.allocateDirect(bytes).order(ByteOrder.nativeOrder());
         }
         state.out.clear();
         for (int i = 0; i < count; i++) {
+            if (floating) {
+                state.out.putFloat(Math.max(-1f, Math.min(1f, state.samples[i])));
+                continue;
+            }
             int value = Math.round(state.samples[i] * 32768f);
             state.out.putShort((short) Math.max(-32768, Math.min(32767, value)));
         }
@@ -56,6 +62,21 @@ public final class ReverbPlayback {
         result[0] = new ReverbAudioProcessor();
         System.arraycopy(processors, 0, result, 1, processors.length);
         return result;
+    }
+
+    /** Hi-res output uses a second processor chain, which needs its own reverb. */
+    public static void appendFloat(Object sink) {
+        try {
+            java.lang.reflect.Field field = sink.getClass().getDeclaredField("toFloatPcmAvailableAudioProcessors");
+            field.setAccessible(true);
+            Object[] chain = (Object[]) field.get(sink);
+            if (chain == null) return;
+            Object[] longer = java.util.Arrays.copyOf(chain, chain.length + 1);
+            longer[chain.length] = new ReverbAudioProcessor();
+            field.set(sink, longer);
+        } catch (ReflectiveOperationException | RuntimeException error) {
+            android.util.Log.w("voidhack_reverb", "No float chain", error);
+        }
     }
 
     /** Drops the echoes after a seek or track change. */
