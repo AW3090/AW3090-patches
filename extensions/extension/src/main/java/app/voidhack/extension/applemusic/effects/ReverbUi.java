@@ -29,6 +29,12 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static final String GHOST = "voidhack_cast_ghost";
     private static final String TAG = "voidhack_reverb";
     private static final String PANEL_TAG = "voidhack_fx_panel";
+
+    /** Bảng FX đang mở trong trình phát này. */
+    public static boolean isOpen(View root) {
+        View panel = root.findViewWithTag(PANEL_TAG);
+        return panel != null && panel.isShown();
+    }
     private static final int INACTIVE = 0x99FFFFFF;
     private static final int ACTIVE = 0xFFFA2D48;
 

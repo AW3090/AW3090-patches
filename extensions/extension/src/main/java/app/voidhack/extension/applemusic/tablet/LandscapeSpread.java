@@ -101,6 +101,7 @@ final class LandscapeSpread {
                 text.setTranslationX(left - (x(text) + text.getPaddingLeft()));
             }
         }
+        lowerTitleRow(page);
 
         View translations = visible(page, "voidhack_translations_button", "translations_button");
         View sing = visible(page, "voidhack_sing_slot", "vocal_ctrl");
@@ -141,6 +142,35 @@ final class LandscapeSpread {
             }
             button.setTranslationX(first + step * i - (x(button) + centerX));
             button.setTranslationY(middle - (y(button) + centerY));
+        }
+    }
+
+    /** Tên bài, nghệ sĩ và hai nút cạnh đó được hạ thấp hơn thanh trạng thái. */
+    private static final float TITLE_DROP_DP = 16f;
+
+    private static void lowerTitleRow(ViewGroup page) {
+        View title = named(page, "title");
+        View subtitle = named(page, "subtitle");
+        if (title == null || subtitle == null || title.getHeight() == 0) return;
+        float d = page.getResources().getDisplayMetrics().density;
+        float top = y(title) - 12 * d;
+        float bottom = y(subtitle) + subtitle.getHeight() + 12 * d;
+        title.setTranslationY(TITLE_DROP_DP * d);
+        subtitle.setTranslationY(TITLE_DROP_DP * d);
+        lowerButtons(page, top, bottom, x(title) + title.getTranslationX(), TITLE_DROP_DP * d, 64 * d);
+    }
+
+    private static void lowerButtons(ViewGroup group, float top, float bottom, float left, float drop, float max) {
+        for (int i = 0; i < group.getChildCount(); i++) {
+            View child = group.getChildAt(i);
+            float center = y(child) + child.getHeight() / 2f;
+            boolean button = child.isClickable() || child instanceof android.widget.ImageView;
+            if (button && child.getWidth() > 0 && child.getWidth() <= max && child.getHeight() <= max
+                    && center >= top && center <= bottom && x(child) >= left) {
+                child.setTranslationY(drop);
+            } else if (child instanceof ViewGroup inner) {
+                lowerButtons(inner, top, bottom, left, drop, max);
+            }
         }
     }
 
