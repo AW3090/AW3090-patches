@@ -1,3 +1,9 @@
+## [1.3.0-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.5...v1.3.0-dev.6) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* reverb crash from clobbered registers ([5a0139f](https://github.com/AW3090/AW3090-patches/commit/5a0139ff5cfb6ea01b8157c8a2ea4b92257ce156))
+
 ## [1.3.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.4...v1.3.0-dev.5) (2026-12-31)
 
 ### ✨ New Features
