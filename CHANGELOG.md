@@ -1,3 +1,9 @@
+## [1.3.0-dev.14](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.13...v1.3.0-dev.14) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* pause fade with effects (incl. USB DAC), show BPM and key at current speed ([9f1ea1e](https://github.com/AW3090/AW3090-patches/commit/9f1ea1e2f4e3c220fa60c6f349f31ae437dcef4a))
+
 ## [1.3.0-dev.13](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.12...v1.3.0-dev.13) (2026-12-31)
 
 ### 🐛 Bug Fixes
