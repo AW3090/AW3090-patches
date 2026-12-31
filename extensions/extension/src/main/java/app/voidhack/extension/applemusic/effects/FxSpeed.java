@@ -3,6 +3,8 @@ package app.voidhack.extension.applemusic.effects;
 import android.media.AudioTrack;
 import android.media.PlaybackParams;
 
+import app.voidhack.extension.applemusic.library.PlaybackFade;
+
 import java.lang.reflect.Field;
 
 /** Plays faster or slower, pitch following, through the sink's AudioTrack. */
@@ -29,6 +31,9 @@ public final class FxSpeed {
             if (track == null || track.getState() != AudioTrack.STATE_INITIALIZED) return;
             PlaybackParams params = track.getPlaybackParams();
             if (Math.abs(params.getSpeed() - wanted) < 0.001f) return;
+            // Applying a new speed can make the sink pause and replay the track to
+            // reconfigure; that isn't a real pause, so it shouldn't fade the volume.
+            PlaybackFade.skipNextTransition(track);
             track.setPlaybackParams(params.setSpeed(wanted).setPitch(wanted));
             changed = wanted == 1 ? null : track;
         } catch (ReflectiveOperationException | RuntimeException ignored) {
