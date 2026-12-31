@@ -162,11 +162,16 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         return isPhone(a) && decor.getWidth() > decor.getHeight();
     }
 
+    /** Trình phát mở hết và đang hiện bảng FX, ở mọi hướng màn hình. */
     private static boolean fxLocksPlayer(Activity a) {
         View root = find(a, "player_root");
-        return root != null && isPhone(a) && !isPhoneLandscape(a) && pulled(root) < 0.02f
-                && ReverbUi.isOpen(root);
+        return root != null && pulled(root) < 0.02f && ReverbUi.isOpen(root);
     }
+
+    // Đang mở FX: mọi cú chạm bị ghim theo chiều dọc, nên trình phát không thể bị kéo xuống,
+    // kể cả khi tay lệch xuống lúc kéo thanh trượt.
+    private boolean pinned;
+    private float pinY;
 
     private boolean inArtworkArea(Activity a, MotionEvent e) {
         if (session.get() == null) return false;
@@ -314,6 +319,13 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
     private boolean swipe(MotionEvent e) {
         Activity a = activity.get();
         if (a == null) return false;
+        if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            pinned = fxLocksPlayer(a);
+            pinY = e.getRawY();
+        } else if (pinned) {
+            // Chỉ đổi toạ độ app nhận được; getRawY vẫn là vị trí thật.
+            e.offsetLocation(0f, pinY - e.getRawY());
+        }
         float dx = e.getRawX() - startX, dy = e.getRawY() - startY;
         View decor = a.getWindow().getDecorView();
         if (holding) {
@@ -327,14 +339,6 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
             if (action == MotionEvent.ACTION_UP || action == MotionEvent.ACTION_CANCEL) openingSheet = false;
             if (action != MotionEvent.ACTION_DOWN) return true;
             openingSheet = false;
-        }
-        // Điện thoại dọc đang mở FX: nuốt cú kéo xuống trước khi trình phát kịp thu nhỏ.
-        if (e.getActionMasked() == MotionEvent.ACTION_MOVE && !swiping && dy > Math.abs(dx)
-                && dy > ViewConfiguration.get(a).getScaledTouchSlop() / 2f && fxLocksPlayer(a)) {
-            openingSheet = true;
-            candidate = upCandidate = lyricTap = lyricsButtonTap = false;
-            decor.removeCallbacks(hold);
-            return true;
         }
         if (upCandidate && e.getActionMasked() == MotionEvent.ACTION_MOVE && !swiping
                 && opensSheet(a, decor, dx, dy)) return true;
@@ -360,7 +364,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
                 boolean gestures = PatchSettings.hasGestures();
                 candidate = gestures && (inside || miniCandidate
                         || !isPhoneLandscape(a) && onTitle(a, startX, startY));
-                upCandidate = gestures && CanvasSettings.swipeUp(a) && onNowPlaying(a);
+                upCandidate = gestures && !pinned && CanvasSettings.swipeUp(a) && onNowPlaying(a);
                 side = startX < decor.getWidth() * 0.25f ? -1 : startX > decor.getWidth() * 0.75f ? 1 : 0;
                 View cover = find(a, "artwork_container");
                 if (inside && isPhoneLandscape(a) && cover != null) {
