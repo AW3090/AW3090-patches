@@ -1,3 +1,9 @@
+## [1.3.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.0...v1.3.1) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* republish release for Morphe ([d3cd3a7](https://github.com/AW3090/AW3090-patches/commit/d3cd3a794cd0fd29686dda7ad088e98861f3380b))
+
 ## [1.4.0](https://github.com/AW3090/AW3090-patches/compare/v1.3.0...v1.4.0) (2026-12-31)
 
 ### ✨ New Features
