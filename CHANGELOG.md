@@ -1,3 +1,9 @@
+## [1.3.0-dev.11](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.10...v1.3.0-dev.11) (2026-12-31)
+
+### ✨ New Features
+
+* replace FX dialog with inline panel that fades over player controls ([8ccbeda](https://github.com/AW3090/AW3090-patches/commit/8ccbedaac37ea16daa380cad223273af5a981c37))
+
 ## [1.3.0-dev.10](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-31)
 
 ### ✨ New Features

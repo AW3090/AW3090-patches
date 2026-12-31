@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T07:00:31",
-  "description": "## [1.3.0-dev.10](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.9...v1.3.0-dev.10) (2026-12-31)\n\n### ✨ New Features\n\n* add USB Direct speed control, rename Reverb effect to Music effect ([3db06e2](https://github.com/AW3090/AW3090-patches/commit/3db06e2c2d79b88db77621742e6fc9bb031994bf))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.0-dev.10/patches-1.3.0-dev.10.mpp",
+  "created_at": "2026-12-31T07:57:30",
+  "description": "## [1.3.0-dev.11](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.10...v1.3.0-dev.11) (2026-12-31)\n\n### ✨ New Features\n\n* replace FX dialog with inline panel that fades over player controls ([8ccbeda](https://github.com/AW3090/AW3090-patches/commit/8ccbedaac37ea16daa380cad223273af5a981c37))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.0-dev.11/patches-1.3.0-dev.11.mpp",
   "signature_download_url": "",
-  "version": "1.3.0-dev.10"
+  "version": "1.3.0-dev.11"
 }
