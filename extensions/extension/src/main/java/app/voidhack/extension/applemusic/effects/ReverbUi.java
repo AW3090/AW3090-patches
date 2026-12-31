@@ -110,7 +110,11 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
     private static final int ACTIVE = 0xFFFA2D48;
 
     private static int accent(Context context) {
-        return app.voidhack.extension.applemusic.appearance.MaterialYouAccent.forSurface(context, true, ACTIVE);
+        // The same light or dark tone as the app's tabs; forcing dark gave a pale variant.
+        boolean dark = (context.getResources().getConfiguration().uiMode
+                & android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+                == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        return app.voidhack.extension.applemusic.appearance.MaterialYouAccent.forSurface(context, dark, ACTIVE);
     }
 
     private static boolean installed;
