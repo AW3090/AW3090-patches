@@ -1,3 +1,9 @@
+## [1.3.0-dev.13](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.12...v1.3.0-dev.13) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* larger FX text, slider touch area and selected icon ([b710d7a](https://github.com/AW3090/AW3090-patches/commit/b710d7a698a90ce59ccc96c94178b7327ab9f7dc))
+
 ## [1.3.0-dev.12](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.11...v1.3.0-dev.12) (2026-12-31)
 
 ### 🐛 Bug Fixes
