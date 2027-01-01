@@ -1,3 +1,10 @@
+## [1.3.2-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.1...v1.3.2-dev.1) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* keep lyrics in time when the speed changes ([273cad8](https://github.com/AW3090/AW3090-patches/commit/273cad83b28e7b30c9dd47793bae8e2bafeb997c))
+* keep tempo/key visible, thicken FX text, move Canvas offline rows ([a24f99b](https://github.com/AW3090/AW3090-patches/commit/a24f99b2bac802347fc46dc4f15b678f9fb8b050))
+
 ## [1.3.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-31)
 
 ### 🐛 Bug Fixes
