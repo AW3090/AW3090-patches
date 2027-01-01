@@ -259,14 +259,8 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         fitPanel(activity, row, lyrics);
         boolean castVisible = cast.getVisibility() == View.VISIBLE && cast.getWidth() > 0;
         // The tablet dock and the phone landscape player space these buttons themselves.
-        boolean docked = row.getParent() instanceof View page
-                && page.findViewWithTag("voidhack_dock_player_lyrics") != null;
-        if (docked) {
-            // FX sits just right of the cast button in the bottom left corner.
-            button.setX(cast.getX() + cast.getWidth() + 12 * density);
-            button.setY(cast.getY() + (cast.getHeight() - button.getHeight()) / 2f);
-            ghost.setX(cast.getX());
-            ghost.setY(cast.getY());
+        if (app.voidhack.extension.applemusic.tablet.TabletDock.isDocked(cast)) {
+            // Nothing to move: the dock owns the cast button, its stand-in and FX.
         } else if (!arrangedByLandscape(row)) {
             // Four equal steps: lyrics, FX, cast, queue. Lyrics and queue stay put.
             float first = lyrics.getLeft() + lyrics.getWidth() / 2f;

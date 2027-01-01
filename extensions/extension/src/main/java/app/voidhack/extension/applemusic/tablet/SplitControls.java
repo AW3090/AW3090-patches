@@ -301,6 +301,7 @@ public final class SplitControls extends FrameLayout {
                 && right - left < page.getWidth() * 0.6f) {
             TabletDock.arrange(group, this, left, right);
         } else {
+            TabletDock.release(this);
             alignButtons(page, left, right);
         }
     }
