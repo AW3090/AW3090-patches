@@ -1,43 +1,9 @@
-## [1.3.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.0...v1.3.1) (2026-12-31)
+## [1.3.2-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.1...v1.3.2-dev.1) (2027-01-01)
 
 ### 🐛 Bug Fixes
 
-* republish release for Morphe ([d3cd3a7](https://github.com/AW3090/AW3090-patches/commit/d3cd3a794cd0fd29686dda7ad088e98861f3380b))
-
-## [1.3.0](https://github.com/AW3090/AW3090-patches/compare/v1.2.2...v1.3.0) (2026-12-31)
-
-### ✨ New Features
-
-* Korean and Chinese translations for patch settings ([3e8c081](https://github.com/AW3090/AW3090-patches/commit/3e8c081f9dade6d398f8660d6bfdd27fb7380dea))
-* Music effect with speed, pitch, reverb and USB Direct support ([961aca0](https://github.com/AW3090/AW3090-patches/commit/961aca0bce42e6c8b14044712bd6a1f2cea0baa3))
-* search inside AW3090 Patches settings ([93059c2](https://github.com/AW3090/AW3090-patches/commit/93059c27166206756313a40c6bb4fd9e63a5b7ad))
-
-### 🐛 Bug Fixes
-
-* applied patches and version information now load ([f2b011c](https://github.com/AW3090/AW3090-patches/commit/f2b011c7dc4b7ada00220ad6851e05af3952bea9))
-* redesigned Now Player on landscape ([9fac0ce](https://github.com/AW3090/AW3090-patches/commit/9fac0ce9f4379e449ed763eea2b005eb542b51bd))
-
-## [1.3.0](https://github.com/AW3090/AW3090-patches/compare/v1.2.2...v1.3.0) (2026-12-31)
-
-### ✨ New Features
-
-* **Music Effects:** Added speed, pitch, and reverb controls with Hi-Res, Bit-perfect, Dolby Atmos, and USB Direct support, saved per song
-* **Inline FX Panel:** Fades over the transport controls instead of using a popup, matching the app's accent color
-* **Settings Search:** Added a search bar above AW3090 Patches settings
-* **Translations:** Added Korean and Chinese translations for patch settings
-
-### 🎨 Improvements
-
-* Redesigned the **Now Playing** layout in landscape mode
-* Themed the `sp_dc` sign-in dialog and disabled **Canvas** messages by default
-* Polished FX panel text size, touch areas, landscape layout, and the license page
-
-### 🐛 Bug Fixes
-
-* Prevented the player sheet and Back gesture from reacting while the FX panel is open
-* Fixed volume briefly dipping when speed or reverb changes during playback
-* Fixed applied patches and version information not loading in **Settings**
-
+* keep lyrics in time when the speed changes ([273cad8](https://github.com/AW3090/AW3090-patches/commit/273cad83b28e7b30c9dd47793bae8e2bafeb997c))
+* keep tempo/key visible, thicken FX text, move Canvas offline rows ([a24f99b](https://github.com/AW3090/AW3090-patches/commit/a24f99b2bac802347fc46dc4f15b678f9fb8b050))
 
 ## [1.3.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-31)
 

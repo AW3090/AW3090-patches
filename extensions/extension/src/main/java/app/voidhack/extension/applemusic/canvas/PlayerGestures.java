@@ -1,5 +1,6 @@
 package app.voidhack.extension.applemusic.canvas;
 
+import app.voidhack.extension.applemusic.effects.FxSpeed;
 import app.voidhack.extension.applemusic.effects.ReverbUi;
 import app.voidhack.extension.applemusic.library.PatchSettings;
 import android.app.Activity;
@@ -498,7 +499,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         if (state == null) return;
         target = state.getPosition();
         if (state.getState() == PlaybackState.STATE_PLAYING)
-            target += (long) ((SystemClock.elapsedRealtime() - state.getLastPositionUpdateTime()) * state.getPlaybackSpeed());
+            target += (long) ((SystemClock.elapsedRealtime() - state.getLastPositionUpdateTime()) * state.getPlaybackSpeed() * FxSpeed.current());
         holding = true;
         candidate = false;
         ticks = 0;
@@ -761,7 +762,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         long position = state.getPosition();
         if (state.getState() == PlaybackState.STATE_PLAYING)
             position += (long) ((SystemClock.elapsedRealtime() - state.getLastPositionUpdateTime())
-                    * state.getPlaybackSpeed());
+                    * state.getPlaybackSpeed() * FxSpeed.current());
         return position;
     }
 
