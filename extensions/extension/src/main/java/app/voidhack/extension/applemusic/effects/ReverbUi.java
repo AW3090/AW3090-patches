@@ -246,6 +246,9 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
             TextView finalButton = button;
             button.setOnClickListener(v -> toggle(activity, finalButton));
             matchFont(activity, button);
+            // A touch heavier than the artist-name font it otherwise matches, so it
+            // reads at the same visual weight as the lyrics/cast/queue icons beside it.
+            button.getPaint().setFakeBoldText(true);
             row.addView(button, new ViewGroup.LayoutParams(size, size));
             View placeholder = new CastIcon(activity);
             placeholder.setTag(GHOST);
