@@ -188,8 +188,10 @@ public final class TempoKeyController
             unwatch();
             watched = decor;
             decor.getViewTreeObserver().addOnPreDrawListener(this);
-            decor.invalidate();
         }
+        // A quiet screen may never redraw on its own; without this nudge the label can
+        // get stuck invisible until something unrelated happens to invalidate the window.
+        decor.invalidate();
         MAIN.postDelayed(this, 300);
     }
 

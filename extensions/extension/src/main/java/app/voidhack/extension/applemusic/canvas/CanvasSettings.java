@@ -75,16 +75,6 @@ public final class CanvasSettings {
         needLogin.add(toggle(page, group, p, "wide_canvas", false, CanvasText.get(activity, "wide"), CanvasText.get(activity, "wide_d")));
         needLogin.add(toggle(page, group, p, "toasts", false, CanvasText.get(activity, "toasts"), CanvasText.get(activity, "toasts_d")));
 
-        needLogin.add(toggle(page, group, p, "offline", true, CanvasText.get(activity, "offline"), CanvasText.get(activity, "offline_d")));
-
-        page.addActionRow(group, CanvasText.get(activity, "delete_dl"), CanvasText.get(activity, "delete_dl_d"), () -> {
-            // Không tự tải lại những gì vừa xoá; bấm tải thủ công sẽ bật lại.
-            p.edit().putBoolean("auto_sync", false).apply();
-            clear(activity, true, null);
-        });
-        needLogin.add(group.getChildAt(group.getChildCount() - 1));
-        lock.run();
-
         LinearLayout body = (LinearLayout) group.getParent();
         body.addView(page.sectionHeader(CanvasText.get(activity, "playback")), 0);
         TextView note = new TextView(activity);
@@ -96,6 +86,7 @@ public final class CanvasSettings {
         body.addView(note, 0);
         body.addView(page.sectionHeader("Offline"));
         LinearLayout saved = page.addListGroup(body);
+        needLogin.add(toggle(page, saved, p, "offline", true, CanvasText.get(activity, "offline"), CanvasText.get(activity, "offline_d")));
         page.addActionRow(saved, CanvasText.get(activity, "sync"), CanvasText.get(activity, "sync_d"),
                 () -> SpotifyToken.get(activity, true, token -> {
                     p.edit().putBoolean("auto_sync", true).putBoolean("logged_in", true).apply();
@@ -103,6 +94,14 @@ public final class CanvasSettings {
                     Toast.makeText(activity, CanvasText.get(activity, "syncing"), Toast.LENGTH_SHORT).show();
                     CanvasSync.start(activity, token, true);
                 }));
+        page.addActionRow(saved, CanvasText.get(activity, "delete_dl"), CanvasText.get(activity, "delete_dl_d"), () -> {
+            // Không tự tải lại những gì vừa xoá; bấm tải thủ công sẽ bật lại.
+            p.edit().putBoolean("auto_sync", false).apply();
+            clear(activity, true, null);
+        });
+        needLogin.add(saved.getChildAt(saved.getChildCount() - 1));
+        lock.run();
+
         body.addView(page.sectionHeader(CanvasText.get(activity, "online")));
         cacheControls(page, page.addListGroup(body));
         View accountHeader = page.sectionHeader(CanvasText.get(activity, "account"));
