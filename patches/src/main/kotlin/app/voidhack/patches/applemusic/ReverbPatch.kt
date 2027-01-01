@@ -1,5 +1,7 @@
 package app.voidhack.patches.applemusic
 
+import com.android.tools.smali.dexlib2.iface.instruction.TwoRegisterInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructionsWithLabels
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
@@ -39,6 +41,13 @@ private object SinkBuffer : Fingerprint(
     name = "handleBuffer",
     parameters = listOf("Ljava/nio/ByteBuffer;", "J"),
     returnType = "Z",
+)
+
+private object TrackPosition : Fingerprint(
+    definingClass = "Lcom/google/android/exoplayer2/audio/AudioTrackPositionTracker;",
+    name = "getCurrentPositionUs",
+    parameters = listOf("Z"),
+    returnType = "J",
 )
 
 private fun MutableClass.addReverbMethod(
@@ -155,6 +164,23 @@ val reverbPatch = bytecodePatch(
             0,
             "invoke-static/range {p0 .. p0}, Lapp/voidhack/extension/applemusic/effects/FxSpeed;->apply(Ljava/lang/Object;)V",
         )
+
+        // The tracker carries its last timestamp forward in real time; make that song time.
+        TrackPosition.method.apply {
+            val code = implementation!!.instructions.toList()
+            val since = code.indices.single {
+                code[it].opcode == Opcode.SUB_LONG_2ADDR &&
+                    code.getOrNull(it + 1)?.opcode == Opcode.ADD_LONG_2ADDR
+            }
+            val register = (code[since] as TwoRegisterInstruction).registerA
+            addInstructions(
+                since + 1,
+                """
+                    invoke-static/range {v$register .. v${register + 1}}, Lapp/voidhack/extension/applemusic/effects/FxSpeed;->elapsed(J)J
+                    move-result-wide v$register
+                """,
+            )
+        }
 
         val onCreate = mutableClassDefBy("Lcom/apple/android/music/AppleMusicApplication;")
             .methods.single { it.name == "onCreate" && it.parameterTypes.isEmpty() }
