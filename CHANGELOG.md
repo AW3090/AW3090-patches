@@ -1,3 +1,9 @@
+## [1.3.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.1...v1.3.2) (2027-01-01)
+
+### 🐛 Bug Fixes
+
+* keep tempo/key visible, thicken FX text, move Canvas offline rows ([a24f99b](https://github.com/AW3090/AW3090-patches/commit/a24f99b2bac802347fc46dc4f15b678f9fb8b050))
+
 ## [1.3.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.0...v1.3.1) (2026-12-31)
 
 ### 🐛 Bug Fixes
