@@ -12,6 +12,49 @@
 * keep lyrics in time when the speed changes ([273cad8](https://github.com/AW3090/AW3090-patches/commit/273cad83b28e7b30c9dd47793bae8e2bafeb997c))
 * keep tempo/key visible, thicken FX text, move Canvas offline rows ([a24f99b](https://github.com/AW3090/AW3090-patches/commit/a24f99b2bac802347fc46dc4f15b678f9fb8b050))
 
+## [1.3.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.0...v1.3.1) (2026-12-31)
+
+### 🐛 Bug Fixes
+
+* republish release for Morphe ([d3cd3a7](https://github.com/AW3090/AW3090-patches/commit/d3cd3a794cd0fd29686dda7ad088e98861f3380b))
+
+## [1.3.0](https://github.com/AW3090/AW3090-patches/compare/v1.2.2...v1.3.0) (2026-12-31)
+
+### ✨ New Features
+
+* add a search field inside AW3090 Patches settings ([9d733a6](https://github.com/AW3090/AW3090-patches/commit/9d733a60c12cf35fd281183a4964e2f659ee86c0))
+* add a settings search bar above AW3090 Patches settings ([c01b2b0](https://github.com/AW3090/AW3090-patches/commit/c01b2b04d087d893bfb5d3fc1e68b263f2123a0f))
+* add playback speed and redesign effects panel ([64b86d7](https://github.com/AW3090/AW3090-patches/commit/64b86d73ad025226ac76d3ba4d8419239eef82df))
+* add reverb effect with player button ([2c7fe33](https://github.com/AW3090/AW3090-patches/commit/2c7fe3300f0ecee1f7e0e3297f35c80fc9c9e13e))
+* add USB Direct speed control, rename Reverb effect to Music effect ([3db06e2](https://github.com/AW3090/AW3090-patches/commit/3db06e2c2d79b88db77621742e6fc9bb031994bf))
+* replace FX dialog with inline panel that fades over player controls ([8ccbeda](https://github.com/AW3090/AW3090-patches/commit/8ccbedaac37ea16daa380cad223273af5a981c37))
+* translate patch settings into Korean and Chinese ([cbe341b](https://github.com/AW3090/AW3090-patches/commit/cbe341b4897b3d8166af00fba50cdd65c6ab6316))
+
+### 🐛 Bug Fixes
+
+* applied patches, Vietnamese settings and search ([96a2f6a](https://github.com/AW3090/AW3090-patches/commit/96a2f6a695610109e66dc883294f7a7eefbc3c01))
+* block player drag and Back collapse while FX is open ([6e0ba3e](https://github.com/AW3090/AW3090-patches/commit/6e0ba3e347035994ed0850218931e503b8d387c8))
+* detect the open FX panel so the player cannot be dragged ([7cc0919](https://github.com/AW3090/AW3090-patches/commit/7cc09191080dd518939a5a6dbcc1ae198a825884))
+* duplicate requestReconfigure breaks build ([cf8e01d](https://github.com/AW3090/AW3090-patches/commit/cf8e01d97af38a5d8378bfc02655fe1aecf81cdf))
+* effects with bit-perfect, Atmos and USB Direct reverb, theme and font sync ([8da9cf2](https://github.com/AW3090/AW3090-patches/commit/8da9cf211caf5f470fb3820914a761b65cadecd4))
+* FX accent follows the app light or dark tone ([3c9b9b5](https://github.com/AW3090/AW3090-patches/commit/3c9b9b5c7b2c1c70bbc2c1da0505775289749377))
+* FX drag lock, landscape swipe area, lyrics preview and title position ([71152b0](https://github.com/AW3090/AW3090-patches/commit/71152b0350a7a4e9e0232c28c83202f689b8570f))
+* generate build-info.properties so patch version and applied patches load ([64eebe7](https://github.com/AW3090/AW3090-patches/commit/64eebe7485c6e7eb485c1634f6586d8da6048207))
+* keep fast swipes on the FX sliders from triggering Back ([a9bd3f6](https://github.com/AW3090/AW3090-patches/commit/a9bd3f6dc188575dd175f665d262aa05ec662a23))
+* keep FX panel inside the transport control area ([0873b11](https://github.com/AW3090/AW3090-patches/commit/0873b1153b0928a485222b961cac9356dd88b280))
+* landscape player layout and FX panel ([a330601](https://github.com/AW3090/AW3090-patches/commit/a330601f81df44fc5616dc1d6b1447e2664ba778))
+* larger FX text, slider touch area and selected icon ([b710d7a](https://github.com/AW3090/AW3090-patches/commit/b710d7a698a90ce59ccc96c94178b7327ab9f7dc))
+* limit FX swipe areas, accent color and licence page ([efe232b](https://github.com/AW3090/AW3090-patches/commit/efe232b9ae0b1995c1ac9ae0e66d422af37e5b62))
+* never drag the player down while FX is open ([abae150](https://github.com/AW3090/AW3090-patches/commit/abae15015f4d72b02c30f659319b57d1c3352fce))
+* pause fade with effects (incl. USB DAC), show BPM and key at current speed ([9f1ea1e](https://github.com/AW3090/AW3090-patches/commit/9f1ea1e2f4e3c220fa60c6f349f31ae437dcef4a))
+* remove search from settings ([0633a06](https://github.com/AW3090/AW3090-patches/commit/0633a06db655d3edf48d2fb65dbd243f73828d39))
+* reverb crash from clobbered registers ([5a0139f](https://github.com/AW3090/AW3090-patches/commit/5a0139ff5cfb6ea01b8157c8a2ea4b92257ce156))
+* reverb on hi-res, FX on all player pages, per-song effects ([32ce393](https://github.com/AW3090/AW3090-patches/commit/32ce3939bfd8ff31eec18184317ca8522b659648))
+* show the settings search row above AW3090 Patches settings ([b3478d1](https://github.com/AW3090/AW3090-patches/commit/b3478d1f6e789d5bd68a1525896804700c071186))
+* skip the pause/resume fade when a speed change reconfigures the sink ([acc4381](https://github.com/AW3090/AW3090-patches/commit/acc4381bab238c6bb517484c5157177b1b31c963))
+* stop the player sheet taking drags while FX is open ([86f6f80](https://github.com/AW3090/AW3090-patches/commit/86f6f80be7fc443f06648c1ef549176bbdd3a908))
+* theme the sp_dc sign-in dialog and hide Canvas messages by default ([0f8759b](https://github.com/AW3090/AW3090-patches/commit/0f8759becbbba9dc7d36f8508254a9cf4997a6c2))
+
 ## [1.3.0-dev.24](https://github.com/AW3090/AW3090-patches/compare/v1.3.0-dev.23...v1.3.0-dev.24) (2026-12-31)
 
 ### 🐛 Bug Fixes
