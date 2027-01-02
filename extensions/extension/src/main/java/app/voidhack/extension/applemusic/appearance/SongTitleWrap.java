@@ -8,7 +8,7 @@ import android.view.ViewTreeObserver;
 import android.widget.TextView;
 
 /**
- * Keeps song titles in track rows on up to three lines. The layout already asks for this, but some
+ * Keeps song titles and artists in track rows on up to three lines. The layout already asks for this, but some
  * rows are put back to one line while the app runs, so it is applied again when the row is shown.
  */
 public final class SongTitleWrap {
@@ -43,7 +43,8 @@ public final class SongTitleWrap {
     }
 
     private static boolean isSongTitle(TextView text) {
-        if (!(text.getParent() instanceof ViewGroup) || !"title".equals(name(text))) return false;
+        String own = name(text);
+        if (!(text.getParent() instanceof ViewGroup) || !("title".equals(own) || "subtitle".equals(own))) return false;
         ViewGroup row = (ViewGroup) text.getParent();
         for (int i = 0; i < row.getChildCount(); i++) {
             String sibling = name(row.getChildAt(i));

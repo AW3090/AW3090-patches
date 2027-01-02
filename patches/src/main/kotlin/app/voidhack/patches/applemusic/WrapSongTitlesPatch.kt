@@ -56,25 +56,29 @@ private val wrapComposeSongTitles = bytecodePatch {
             ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == TITLE_TAG
         }
         check(tag >= 0) { "No title tag in the track cell" }
-        // The first number the cell asks its row style for is the title's line limit.
-        val limit = cell.drop(tag)
+        // The cell asks its row style for two numbers: the title's line limit, then the artist's.
+        val limits = cell.drop(tag)
             .filter { it.opcode == Opcode.INVOKE_INTERFACE }
             .map { (it as ReferenceInstruction).reference as MethodReference }
-            .first { it.returnType == "I" && it.parameterTypes.isEmpty() }
-        val style = limit.definingClass
+            .filter { it.returnType == "I" && it.parameterTypes.isEmpty() }
+            .take(2)
+        check(limits.size == 2) { "Expected title and artist line limits" }
+        val style = limits.first().definingClass
         // The regular and the compact row style are nested in the interface.
         listOf("a", "c").forEach { suffix ->
             val type = mutableClassDefBy("${style.removeSuffix(";")}\$$suffix;")
             check(style in type.interfaces) { "${type.type} is not a row style" }
-            type.methods.single {
-                it.name == limit.name && it.returnType == "I" && it.parameterTypes.isEmpty()
-            }.addInstructions(
-                0,
-                """
-                    const/4 v0, 0x3
-                    return v0
-                """,
-            )
+            limits.forEach { limit ->
+                type.methods.single {
+                    it.name == limit.name && it.returnType == "I" && it.parameterTypes.isEmpty()
+                }.addInstructions(
+                    0,
+                    """
+                        const/4 v0, 0x3
+                        return v0
+                    """,
+                )
+            }
         }
     }
 }
@@ -82,7 +86,7 @@ private val wrapComposeSongTitles = bytecodePatch {
 @Suppress("unused")
 val wrapSongTitlesPatch = resourcePatch(
     name = "Wrap long song titles",
-    description = "Lets song titles in album and playlist track lists use up to three lines instead of being cut off.",
+    description = "Lets song titles and artist names in album and playlist track lists use up to three lines instead of being cut off.",
     default = true,
 ) {
     dependsOn(recordApplied("Wrap long song titles"), wrapSongTitlesAtRuntime, wrapComposeSongTitles)
@@ -116,8 +120,11 @@ val wrapSongTitlesPatch = resourcePatch(
                         view.setAttribute("app:layout_goneMarginBottom", "6dp")
                     }
                     if (view.getAttribute("android:id").substringAfter('/') == "subtitle") {
-                        view.setAttribute("android:layout_marginTop", "0dp")
+                        view.setAttribute("android:layout_marginTop", "4dp")
                         view.setAttribute("android:layout_marginBottom", "6dp")
+                        view.removeAttribute("android:singleLine")
+                        view.setAttribute("android:maxLines", "3")
+                        view.setAttribute("android:ellipsize", "end")
                     }
                     // match_parent inside a wrap_content ConstraintLayout would not follow the row.
                     if (view.parentNode === row && view.getAttribute("android:layout_height") == "match_parent") {
