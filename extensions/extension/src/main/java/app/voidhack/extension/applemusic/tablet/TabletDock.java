@@ -1,5 +1,6 @@
 package app.voidhack.extension.applemusic.tablet;
 
+import java.util.Map;
 import java.util.WeakHashMap;
 import java.util.Set;
 import java.util.Collections;
@@ -37,21 +38,8 @@ public final class TabletDock {
         page.getLocationInWindow(origin);
         float middle = y(lyrics) + lyrics.getHeight() / 2f;
 
-        // Keep the title, times and buttons within the width of the artwork.
-        View artwork = artwork(page);
-        if (artwork != null) {
-            int[] at = new int[2];
-            artwork.getLocationInWindow(at);
-            int width = Math.min(artwork.getWidth(), artwork.getHeight());
-            int start = at[0] + (artwork.getWidth() - width) / 2;
-            int padLeft = Math.max(0, controls.getPaddingLeft() + start - left);
-            int padRight = Math.max(0, controls.getPaddingRight() + right - (start + width));
-            if (Math.abs(padLeft - controls.getPaddingLeft()) > 1
-                    || Math.abs(padRight - controls.getPaddingRight()) > 1) {
-                controls.setPadding(padLeft, controls.getPaddingTop(), padRight, controls.getPaddingBottom());
-                return; // The next layout pass places the buttons.
-            }
-        }
+        // Narrow the seek bar to the artwork. The title row and buttons follow its ends.
+        if (narrowSeekBar(page, controls, left, right)) return; // Placed after the next layout pass.
 
         // Bottom left: where the sound goes, then FX.
         float size = cast.getWidth() > 0 ? cast.getWidth() : 44 * density;
@@ -124,11 +112,76 @@ public final class TabletDock {
         }
     }
 
-    /** The page spans both columns again. */
-    static void release(View controls) {
+    /** Margins the seek bar had before this class narrowed it. */
+    private static final Map<View, int[]> MARGINS = new WeakHashMap<>();
+
+    /**
+     * Measured against where the bar sits without our margins, so repeated passes give the
+     * same answer and cannot keep shrinking it.
+     */
+    private static boolean narrowSeekBar(ViewGroup page, View controls, int left, int right) {
+        View artwork = artwork(page);
+        View seek = named(controls, "seek_bar_controls");
+        if (artwork == null || seek == null || seek.isLayoutRequested()
+                || !(seek.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params)) return false;
+        int[] base = MARGINS.get(seek);
+        if (base == null) MARGINS.put(seek, base = new int[] {params.leftMargin, params.rightMargin});
+        int[] at = new int[2];
+        artwork.getLocationInWindow(at);
+        int width = Math.round(Math.min(artwork.getWidth() * artwork.getScaleX(),
+                artwork.getHeight() * artwork.getScaleY()));
+        int start = at[0] + Math.round((artwork.getWidth() * artwork.getScaleX() - width) / 2f);
+        // Where the ends of the bar would be with the original margins.
+        int naturalLeft = left - (params.leftMargin - base[0]);
+        int naturalRight = right + (params.rightMargin - base[1]);
+        int extraLeft = Math.max(0, start - naturalLeft);
+        int extraRight = Math.max(0, naturalRight - (start + width));
+        // An artwork that does not sit under the bar is not the one to follow.
+        if (naturalRight - naturalLeft - extraLeft - extraRight < (naturalRight - naturalLeft) / 2) return false;
+        int wantedLeft = base[0] + extraLeft, wantedRight = base[1] + extraRight;
+        if (Math.abs(wantedLeft - params.leftMargin) <= 1 && Math.abs(wantedRight - params.rightMargin) <= 1) {
+            return false;
+        }
+        params.leftMargin = wantedLeft;
+        params.rightMargin = wantedRight;
+        seek.setLayoutParams(params);
+        return true;
+    }
+
+    /** Puts everything back when the page spans both columns or the window becomes a phone. */
+    static void release(View page, View controls) {
         View cast = named(controls, "media_route_button");
         if (cast == null || !DOCKED.remove(cast)) return;
-        controls.setPadding(0, controls.getPaddingTop(), 0, controls.getPaddingBottom());
+        cast.setTranslationX(0);
+        View seek = named(controls, "seek_bar_controls");
+        int[] base = seek == null ? null : MARGINS.remove(seek);
+        if (base != null && seek.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params) {
+            params.leftMargin = base[0];
+            params.rightMargin = base[1];
+            seek.setLayoutParams(params);
+        }
+        for (String name : new String[] {"player_queue", "player_lyrics"}) {
+            View target = named(controls, name);
+            if (target == null) continue;
+            target.setAlpha(1f);
+            target.setTranslationX(0);
+            if (target.getParent() instanceof ViewGroup row) {
+                View badge = row.findViewWithTag("voidhack_lrclib_badge");
+                if (badge != null) badge.setClipBounds(null);
+            }
+            if (page instanceof ViewGroup group && group.findViewWithTag(PROXY + name) instanceof Proxy proxy
+                    && proxy.getParent() == group) {
+                group.removeView(proxy);
+            }
+        }
+        for (String name : new String[] {
+                "voidhack_sing_slot", "vocal_ctrl", "translations_button", "voidhack_translations_button"}) {
+            View extra = named(page, name);
+            if (extra == null) continue;
+            if (HIDDEN.remove(extra)) extra.setAlpha(1f);
+            extra.setTranslationX(0);
+            extra.setTranslationY(0);
+        }
     }
 
     private static View artwork(View page) {

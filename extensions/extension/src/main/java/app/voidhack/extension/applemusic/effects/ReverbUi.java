@@ -274,9 +274,11 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         }
         int wanted = castVisible ? View.INVISIBLE : View.VISIBLE;
         if (ghost.getVisibility() != wanted) ghost.setVisibility(wanted);
-        // Follow the row's fade, which the lyrics button shares.
-        if (button.getAlpha() != lyrics.getAlpha()) button.setAlpha(lyrics.getAlpha());
-        float grey = lyrics.getAlpha() * 0.35f;
+        // Follow the row's fade. A docked lyrics button is made transparent, so use cast then.
+        float fade = app.voidhack.extension.applemusic.tablet.TabletDock.isDocked(cast)
+                ? cast.getAlpha() : lyrics.getAlpha();
+        if (button.getAlpha() != fade) button.setAlpha(fade);
+        float grey = fade * 0.35f;
         if (ghost.getAlpha() != grey) ghost.setAlpha(grey);
     }
 

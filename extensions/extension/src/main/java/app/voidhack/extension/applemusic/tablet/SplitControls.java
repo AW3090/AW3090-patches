@@ -286,7 +286,10 @@ public final class SplitControls extends FrameLayout {
      */
     private void alignEnds() {
         if (!isAttachedToWindow() || !(getParent() instanceof View page)) return;
-        if (page.getResources().getConfiguration().smallestScreenWidthDp < 600) return;
+        if (page.getResources().getConfiguration().smallestScreenWidthDp < 600) {
+            TabletDock.release(page, this);
+            return;
+        }
         View seek = namedView(this, "seek_bar_controls");
         if (seek == null || !seek.isShown() || seek.getWidth() == 0) return;
         View bar = findProgress(seek);
@@ -301,7 +304,7 @@ public final class SplitControls extends FrameLayout {
                 && right - left < page.getWidth() * 0.6f) {
             TabletDock.arrange(group, this, left, right);
         } else {
-            TabletDock.release(this);
+            TabletDock.release(page, this);
             alignButtons(page, left, right);
         }
     }
