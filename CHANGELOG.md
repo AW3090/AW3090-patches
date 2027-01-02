@@ -1,3 +1,9 @@
+## [1.4.0-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* tablet controls width, FX visibility and layout restore ([d7e42af](https://github.com/AW3090/AW3090-patches/commit/d7e42afbbfe8591d8b8d24710e4fddce2ebf4f31))
+
 ## [1.4.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2027-01-02)
 
 ### 🐛 Bug Fixes
