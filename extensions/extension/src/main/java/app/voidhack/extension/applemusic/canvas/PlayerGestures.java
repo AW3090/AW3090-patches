@@ -65,7 +65,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
     private long target, seekFrom;
     private boolean lyricTap, lyricsButtonTap;
     /** Vuốt lên ở Now Playing: nửa trái mở lời bài hát, nửa phải mở hàng chờ. */
-    private boolean upCandidate, openingSheet;
+    private boolean upCandidate, downCandidate, openingSheet;
     private static final float OPEN_SHEET_DP = 56f;
     private SeekBadge badge;
     private final Runnable hold = this::startSeek;
@@ -252,11 +252,19 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
     }
 
     // Nền "selector" của app tạo khung trắng quanh tên bài và nghệ sĩ khi nhấn hoặc nhấn giữ.
+    private View pressContainer, pressTitle, pressSubtitle;
+
+    // Trước đây tra lại player_container/title/subtitle bằng findViewById mỗi khung hình
+    // (onPreDraw chạy liên tục, kể cả trong lúc vuốt mở lời/hàng chờ), rất tốn vì đó là
+    // một lượt quét cây view; giờ chỉ tra lại khi view cũ không còn gắn vào màn hình.
     private void clearPressHighlight(Activity a) {
-        View container = find(a, "player_container");
-        if (container == null) return;
-        for (String name : new String[] {"title", "subtitle"}) {
-            View view = container.findViewById(id(a, name));
+        if (pressContainer == null || !pressContainer.isAttachedToWindow()) {
+            pressContainer = find(a, "player_container");
+            pressTitle = pressContainer == null ? null : pressContainer.findViewById(id(a, "title"));
+            pressSubtitle = pressContainer == null ? null : pressContainer.findViewById(id(a, "subtitle"));
+        }
+        if (pressContainer == null) return;
+        for (View view : new View[] {pressTitle, pressSubtitle}) {
             if (view == null) continue;
             if (view.getBackground() != null) view.setBackground(null);
             if (view.getForeground() != null) view.setForeground(null);
@@ -290,6 +298,28 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         return onScreen(decor, id(a, "lyrics_main_content")) == null
                 && onScreen(decor, id(a, "queue_main_content")) == null
                 && onScreen(decor, id(a, "player_lyrics")) != null;
+    }
+
+    /** Đang ở bảng lời hoặc hàng chờ, nơi vuốt xuống (ở đúng vị trí mở ra lúc nãy) sẽ đóng lại. */
+    private boolean inLyricsOrQueue(Activity a) {
+        View root = find(a, "player_root");
+        if (root == null || !root.isShown() || pulled(root) > 0.02f) return false;
+        View decor = a.getWindow().getDecorView();
+        return onScreen(decor, id(a, "lyrics_main_content")) != null
+                || onScreen(decor, id(a, "queue_main_content")) != null;
+    }
+
+    private boolean closesSheet(Activity a, View decor, float dx, float dy) {
+        float density = a.getResources().getDisplayMetrics().density;
+        if (dy < OPEN_SHEET_DP * density || dy < Math.abs(dx) * 1.5f) return false;
+        downCandidate = false;
+        if (!inLyricsOrQueue(a)) return false;
+        candidate = lyricTap = lyricsButtonTap = false;
+        decor.removeCallbacks(hold);
+        openingSheet = true;
+        // Giống hệt cách nút lời/hàng chờ đóng bảng: quay lại như phím Back.
+        decor.post(a::onBackPressed);
+        return true;
     }
 
     private boolean opensSheet(Activity a, View decor, float dx, float dy) {
@@ -327,7 +357,9 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         }
         if (upCandidate && e.getActionMasked() == MotionEvent.ACTION_MOVE && !swiping
                 && opensSheet(a, decor, dx, dy)) return true;
-        if (e.getActionMasked() == MotionEvent.ACTION_POINTER_DOWN) upCandidate = false;
+        if (downCandidate && e.getActionMasked() == MotionEvent.ACTION_MOVE && !swiping
+                && closesSheet(a, decor, dx, dy)) return true;
+        if (e.getActionMasked() == MotionEvent.ACTION_POINTER_DOWN) upCandidate = downCandidate = false;
         if (e.getActionMasked() == MotionEvent.ACTION_DOWN) {
             if (speed != null) speed.recycle();
             speed = VelocityTracker.obtain();
@@ -350,6 +382,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
                 candidate = gestures && (inside || miniCandidate
                         || !isPhoneLandscape(a) && onTitle(a, startX, startY));
                 upCandidate = gestures && !ReverbUi.isOpen(a) && CanvasSettings.swipeUp(a) && onNowPlaying(a);
+                downCandidate = gestures && !ReverbUi.isOpen(a) && CanvasSettings.swipeUp(a) && inLyricsOrQueue(a);
                 side = startX < decor.getWidth() * 0.25f ? -1 : startX > decor.getWidth() * 0.75f ? 1 : 0;
                 View cover = find(a, "artwork_container");
                 if (inside && isPhoneLandscape(a) && cover != null) {
@@ -870,6 +903,17 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
     }
 
     // Giữ thanh trắng dưới vùng camera.
+    private static int statusBarHeightId = -1;
+
+    // getIdentifier rất chậm nếu gọi mỗi khung hình; "android:dimen/status_bar_height"
+    // không đổi khi app đang chạy, nên chỉ cần tra đúng một lần.
+    private static int statusBarHeightId(Activity a) {
+        if (statusBarHeightId == -1) {
+            statusBarHeightId = a.getResources().getIdentifier("status_bar_height", "dimen", "android");
+        }
+        return statusBarHeightId;
+    }
+
     private void placeHandle(Activity a, boolean expanded) {
         if (handles.isEmpty() || !handles.get(0).isAttachedToWindow()) {
             if (!expanded || SystemClock.uptimeMillis() < nextSearch) return;
@@ -877,7 +921,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
             handles.clear();
             findHandles((ViewGroup) a.getWindow().getDecorView(), handles);
         }
-        int id = a.getResources().getIdentifier("status_bar_height", "dimen", "android");
+        int id = statusBarHeightId(a);
         boolean portrait = a.getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
         for (View handle : handles) {
             if (!expanded || !portrait || id == 0) continue;

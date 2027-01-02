@@ -28,6 +28,14 @@ final class MenuSettings {
         return text(activity, "navigation");
     }
 
+    /** The tab names this page lets you show or hide, so AW3090 Patches settings' own
+     *  search can find a match here (e.g. "Radio") even while this page isn't open. */
+    static String searchText(Activity activity) {
+        StringBuilder result = new StringBuilder();
+        for (String[] tab : NAVIGATION) result.append(tabLabel(activity, tab)).append(' ');
+        return result.toString();
+    }
+
     private static String text(Activity activity, String key) {
         return activity.getString(LibraryStrings.id(activity, "string", "voidhack_menu_" + key));
     }

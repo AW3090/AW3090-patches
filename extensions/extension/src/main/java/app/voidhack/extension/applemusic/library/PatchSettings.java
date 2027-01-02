@@ -43,6 +43,8 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
+import java.util.function.Supplier;
 
 public final class PatchSettings {
     public static final String MINIMIZE_BOTTOM_BAR = "minimize_bottom_bar";
@@ -233,6 +235,10 @@ public final class PatchSettings {
 
         private EditText search;
         private TextView empty;
+        // A row whose own title doesn't match can still match on what its own page holds,
+        // so a result like "Radio" (inside Visible tabs) or "Blur" (inside Liquid Glass)
+        // still surfaces the row that opens it.
+        private final Map<View, Supplier<String>> deepSearch = new java.util.WeakHashMap<>();
 
         private void addSearch() {
             search = SearchField.create(activity, label(activity, "search"),
@@ -263,7 +269,9 @@ public final class PatchSettings {
                 for (int j = 0; j < group.getChildCount(); j++) {
                     View row = group.getChildAt(j);
                     boolean separator = !(row instanceof ViewGroup) && !(row instanceof TextView);
-                    boolean match = separator ? query.isEmpty() : whole || fold(textOf(row)).contains(query);
+                    Supplier<String> deep = deepSearch.get(row);
+                    boolean match = separator ? query.isEmpty() : whole || fold(textOf(row)).contains(query)
+                            || deep != null && fold(deep.get()).contains(query);
                     row.setVisibility(match ? View.VISIBLE : View.GONE);
                     shown |= match && !separator;
                 }
@@ -315,6 +323,13 @@ public final class PatchSettings {
             addActionRow(group, title, null, open);
         }
 
+        /** Like entry(), but also lets the search box match text that lives on the page
+         *  this row opens, not just the row's own title. */
+        private void entry(LinearLayout group, String title, Runnable open, Supplier<String> deepText) {
+            addActionRow(group, title, null, open);
+            deepSearch.put(group.getChildAt(group.getChildCount() - 1), deepText);
+        }
+
         private void showAppearance(LinearLayout group) {
             group.removeAllViews();
             Runnable refresh = () -> {
@@ -322,12 +337,22 @@ public final class PatchSettings {
             };
             if (customFont()) entry(group, FontController.settingsTitle(activity),
                     () -> FontController.openSettings(activity));
-            if (hasGlass()) entry(group, label(activity, "glass"), () -> new GlassSettings(activity));
+            if (hasGlass()) entry(group, label(activity, "glass"), () -> new GlassSettings(activity),
+                    () -> label(activity, "glass_blur") + ' ' + label(activity, "glass_opacity") + ' '
+                            + label(activity, "glass_opacity_hint") + ' ' + label(activity, "glass_preview_hint")
+                            + ' ' + label(activity, "glass_reset"));
             if (materialYouAccent()) {
                 String customHex = AccentPreferences.customHex(activity);
                 String summary = customHex != null ? "#" + customHex.toUpperCase()
                         : AccentText.get(activity, "system_summary");
-                entry(group, AccentText.get(activity, "title"), this::showMaterialYouAccent);
+                entry(group, AccentText.get(activity, "title"), this::showMaterialYouAccent, () -> {
+                    StringBuilder keywords = new StringBuilder();
+                    for (String key : new String[] {"current", "custom", "follow_system", "footer", "hint",
+                            "invalid", "reset", "save", "saved", "system_summary", "unset", "use_system"}) {
+                        keywords.append(AccentText.get(activity, key)).append(' ');
+                    }
+                    return keywords.toString();
+                });
                 // Reuse the last row's summary slot without adding a brand-new row type.
                 View lastRow = group.getChildAt(group.getChildCount() - 1);
                 if (lastRow instanceof LinearLayout) {
@@ -347,7 +372,8 @@ public final class PatchSettings {
             Runnable refresh = () -> {
                 if (dialog.isShowing()) showNavigation(group);
             };
-            if (navigation()) entry(group, MenuSettings.title(activity), () -> MenuSettings.open(activity, refresh));
+            if (navigation()) entry(group, MenuSettings.title(activity), () -> MenuSettings.open(activity, refresh),
+                    () -> MenuSettings.searchText(activity));
             if (hasBottomBarMinimizer(activity)) {
                 SharedPreferences preferences = appearancePreferences(activity);
                 boolean enabled = preferences.getBoolean(MINIMIZE_BOTTOM_BAR, true);
@@ -372,6 +398,8 @@ public final class PatchSettings {
             if (immersive()) {
                 addActionRow(group, ImmersiveSettings.settingsTitle(activity), ImmersiveSettings.summary(activity),
                         () -> ImmersiveSettings.open(activity, refresh));
+                deepSearch.put(group.getChildAt(group.getChildCount() - 1),
+                        () -> ImmersiveSettings.searchText(activity));
             }
             if (tempoKey()) {
                 separateRows(group);

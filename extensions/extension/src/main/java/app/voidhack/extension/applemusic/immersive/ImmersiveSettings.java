@@ -26,6 +26,18 @@ public final class ImmersiveSettings {
         return text(context, "name");
     }
 
+    /** Every row's own label on this page, so AW3090 Patches settings' own search can
+     *  find a match here even while this page itself isn't open. Sticks to keys this
+     *  class already uses elsewhere, since a made-up key crashes getString(). */
+    public static String searchText(Context context) {
+        StringBuilder result = new StringBuilder();
+        for (String key : new String[] {"artwork_section", "artwork", "crop", "blend", "display_section",
+                "fullscreen", "timeout", "awake", "retain", "gesture_hint", "back", "off"}) {
+            result.append(text(context, key)).append(' ');
+        }
+        return result.toString();
+    }
+
     public static String summary(Activity activity) {
         ImmersivePrefs prefs = new ImmersivePrefs(activity);
         if (!prefs.enabled) return text(activity, "off");
