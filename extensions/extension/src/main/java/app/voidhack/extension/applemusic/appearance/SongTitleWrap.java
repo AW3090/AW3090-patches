@@ -15,7 +15,38 @@ public final class SongTitleWrap {
     private static final int LINES = 3;
     private static final int MAX_FIXES = 3;
 
+    // Chẩn đoán: trạng thái thật của các hàng có tiêu đề, xem trong Version information.
+    private static final java.util.Map<String, String> SEEN = new java.util.LinkedHashMap<>();
+
     private SongTitleWrap() {}
+
+    public static String report() {
+        if (SEEN.isEmpty()) return "\nTrack rows: none cut\n";
+        StringBuilder text = new StringBuilder("\nTrack rows\n");
+        for (String row : SEEN.values()) text.append(row).append('\n');
+        return text.toString();
+    }
+
+    private static void record(TextView text) {
+        if (!text.isAttachedToWindow() || !(text.getParent() instanceof ViewGroup)
+                || !"title".equals(name(text)) || text.getLayout() == null) return;
+        ViewGroup row = (ViewGroup) text.getParent();
+        StringBuilder siblings = new StringBuilder();
+        for (int i = 0; i < row.getChildCount(); i++) siblings.append(name(row.getChildAt(i))).append(',');
+        android.text.Layout layout = text.getLayout();
+        int cut = layout.getEllipsisCount(layout.getLineCount() - 1);
+        String value = text.getText().toString();
+        // Chỉ quan tâm tiêu đề đang bị cắt.
+        if (cut == 0 && !value.contains("…")) return;
+        String key = row.getId() + ":" + siblings;
+        SEEN.remove(key);
+        SEEN.put(key, "- " + name(row) + " [" + siblings + "] max=" + text.getMaxLines()
+                + " lines=" + text.getLineCount() + " cut=" + cut + " w=" + text.getWidth()
+                + " h=" + text.getHeight() + " row=" + row.getHeight()
+                + " single=" + (text.getTransformationMethod() instanceof SingleLineTransformationMethod)
+                + " song=" + isSongTitle(text) + " \"" + value + "\"");
+        if (SEEN.size() > 6) SEEN.remove(SEEN.keySet().iterator().next());
+    }
 
     /** Called from the CustomTextView constructors. */
     public static void watch(TextView text) {
@@ -23,6 +54,7 @@ public final class SongTitleWrap {
             private ViewTreeObserver.OnPreDrawListener check;
 
             @Override public void onViewAttachedToWindow(View view) {
+                view.postDelayed(() -> record(text), 800);
                 if (!isSongTitle(text)) return;
                 apply(text);
                 int[] fixes = {0};
