@@ -296,7 +296,13 @@ public final class SplitControls extends FrameLayout {
         int left = at[0] + edge.getPaddingLeft();
         int right = at[0] + edge.getWidth() - edge.getPaddingRight();
         alignTitleRow(page, left, right);
-        alignButtons(page, left, right);
+        // A side tab leaves the controls in a narrow left column: use the iPad arrangement there.
+        if (!spansBothColumns && page instanceof ViewGroup group && page.getWidth() > page.getHeight()
+                && right - left < page.getWidth() * 0.6f) {
+            TabletDock.arrange(group, this, left, right);
+        } else {
+            alignButtons(page, left, right);
+        }
     }
 
     private void alignTitleRow(View page, int left, int right) {

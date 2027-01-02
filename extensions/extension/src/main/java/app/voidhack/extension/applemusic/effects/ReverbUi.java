@@ -258,8 +258,16 @@ public final class ReverbUi implements Application.ActivityLifecycleCallbacks {
         if (ghost == null) return;
         fitPanel(activity, row, lyrics);
         boolean castVisible = cast.getVisibility() == View.VISIBLE && cast.getWidth() > 0;
-        // The phone landscape player spaces the whole row itself, FX included.
-        if (!arrangedByLandscape(row)) {
+        // The tablet dock and the phone landscape player space these buttons themselves.
+        boolean docked = row.getParent() instanceof View page
+                && page.findViewWithTag("voidhack_dock_player_lyrics") != null;
+        if (docked) {
+            // FX sits just right of the cast button in the bottom left corner.
+            button.setX(cast.getX() + cast.getWidth() + 12 * density);
+            button.setY(cast.getY() + (cast.getHeight() - button.getHeight()) / 2f);
+            ghost.setX(cast.getX());
+            ghost.setY(cast.getY());
+        } else if (!arrangedByLandscape(row)) {
             // Four equal steps: lyrics, FX, cast, queue. Lyrics and queue stay put.
             float first = lyrics.getLeft() + lyrics.getWidth() / 2f;
             float step = (queue.getLeft() + queue.getWidth() / 2f - first) / 3;
