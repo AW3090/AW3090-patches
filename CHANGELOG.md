@@ -1,3 +1,9 @@
+## [1.4.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* match tablet controls to the artwork width ([61147eb](https://github.com/AW3090/AW3090-patches/commit/61147eb6bef83c41462200c8be76883492281817))
+
 ## [1.4.0-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.2...v1.4.0-dev.3) (2027-01-02)
 
 ### 🐛 Bug Fixes
