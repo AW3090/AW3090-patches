@@ -1,3 +1,9 @@
+## [1.3.3-dev.7](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.6...v1.3.3-dev.7) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* wrap artist names and match playlist row spacing ([9f9dee7](https://github.com/AW3090/AW3090-patches/commit/9f9dee713328ece50f1e230cdbf5049493df433e))
+
 ## [1.3.3-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.5...v1.3.3-dev.6) (2027-01-02)
 
 ### 🐛 Bug Fixes

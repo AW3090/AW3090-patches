@@ -41,7 +41,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 **Package name:** `com.apple.android.music`
 
 <!-- PATCHES_START EXPANDED -->
-> **[v1.3.3-dev.6](https://github.com/AW3090/AW3090-patches/releases/tag/v1.3.3-dev.6)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total
+> **[v1.3.3-dev.7](https://github.com/AW3090/AW3090-patches/releases/tag/v1.3.3-dev.7)**&nbsp;&nbsp;•&nbsp;&nbsp;`dev`&nbsp;&nbsp;•&nbsp;&nbsp;50 patches total
 <details open>
 <summary>📦 Apple Music&nbsp;&nbsp;•&nbsp;&nbsp;50 patches</summary>
 <br>
@@ -104,7 +104,7 @@ Add the source to Morphe Manager with this button below or find on release page 
 | [Spotify Canvas](#spotify-canvas) | Shows Spotify Canvas loops over Now Playing artwork. |  |
 | [Tablet split-view Now Playing](#tablet-split-view-now-playing) | Switches navigation and Now Playing with the window shape. Wide windows use tablet navigation and two columns for Now Playing, lyrics and Up Next. Square and tall windows use the phone layout. |  |
 | [USB DAC bit-perfect output](#usb-dac-bit-perfect-output) | Adds bit-perfect USB DAC output to bypass Android resampling and mixing via Android 14+ USB exclusive/native-rate mixer modes or an experimental userspace USB Direct driver with DAC hardware volume. Configured from the Now Playing audio quality sheet. |  |
-| [Wrap long song titles](#wrap-long-song-titles) | Lets song titles in album and playlist track lists use up to three lines instead of being cut off. |  |
+| [Wrap long song titles](#wrap-long-song-titles) | Lets song titles and artist names in album and playlist track lists use up to three lines instead of being cut off. |  |
 
 </details>
 

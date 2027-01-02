@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T13:08:20",
-  "description": "## [1.3.3-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.5...v1.3.3-dev.6) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* wrap song titles on the Compose album page ([d0a7f0a](https://github.com/AW3090/AW3090-patches/commit/d0a7f0a785e904764a6a33349ac5d0982449db7e))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.3-dev.6/patches-1.3.3-dev.6.mpp",
+  "created_at": "2027-01-02T13:21:32",
+  "description": "## [1.3.3-dev.7](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.6...v1.3.3-dev.7) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* wrap artist names and match playlist row spacing ([9f9dee7](https://github.com/AW3090/AW3090-patches/commit/9f9dee713328ece50f1e230cdbf5049493df433e))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.3-dev.7/patches-1.3.3-dev.7.mpp",
   "signature_download_url": "",
-  "version": "1.3.3-dev.6"
+  "version": "1.3.3-dev.7"
 }
