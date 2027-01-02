@@ -143,7 +143,8 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         // Giữ alpha rất nhỏ lúc đang tải để TextureView vẫn tạo được bề mặt.
         layer.setAlpha(Math.max(0.01f, eased * position));
         layer.setVisibility(drawing ? View.VISIBLE : View.INVISIBLE);
-        video.setPlaying(drawing);
+        // While closing, the last frame fades out: stop decoding so the lyrics screen gets the time.
+        video.setPlaying(drawing && !closing);
 
         full = expanded && eligible;
         if (!full) {
@@ -152,10 +153,10 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
             if (hidden) show();
         }
         if (closing && fade == 0f && pendingAfter != null) {
-            // Canvas đã biến mất: chờ thêm một nhịp rồi mới mở tab lời.
+            // Canvas đã biến mất: mở tab lời ngay sau khung hình này.
             Runnable open = pendingAfter;
             pendingAfter = null;
-            handler.postDelayed(open, 90);
+            handler.post(open);
         }
         if (restorePending && !shrinking && (fade == 0f || (eligible && now > restoreAfter))) restoreFull();
         // Đang thu nhỏ thì Canvas là thứ duy nhất nhìn thấy; thu xong thì giữ ảnh bìa hiện cho tới khi app chuyển cảnh.
@@ -302,7 +303,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         scrim.animate().cancel();
 
         android.animation.ValueAnimator animator = android.animation.ValueAnimator.ofFloat(0f, 1f);
-        animator.setDuration(360);
+        animator.setDuration(260);
         animator.setInterpolator(new android.view.animation.PathInterpolator(0.2f, 0f, 0f, 1f));
         animator.addUpdateListener(a -> {
             float t = (float) a.getAnimatedValue();
@@ -379,6 +380,8 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
     // Ảnh bìa mờ đi đúng bằng mức Canvas hiện lên.
     /** The visible SplitArtwork of a tablet page, or null. */
     private static View tabletArtwork(View view) {
+        // Phones have no SplitArtwork: do not walk the whole player tree on every frame.
+        if (view.getResources().getConfiguration().smallestScreenWidthDp < 600) return null;
         if (view.getVisibility() != View.VISIBLE) return null;
         if (view instanceof app.voidhack.extension.applemusic.tablet.SplitArtwork split) {
             return split.getChildCount() > 0 && split.isShown() ? split : null;
