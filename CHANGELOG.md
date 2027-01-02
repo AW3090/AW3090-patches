@@ -1,3 +1,9 @@
+## [1.4.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* Added a swipe-down gesture in the 'Now Playing' screen; the search function within settings now reaches deeper, and performance has been optimized for smoother transitions, particularly the Canvas. ([48a08f4](https://github.com/AW3090/AW3090-patches/commit/48a08f48d18a16f165865e5a065b02610ad50eb7))
+
 ## [1.4.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2027-01-02)
 
 ### 🐛 Bug Fixes

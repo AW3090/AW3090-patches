@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T14:32:11",
-  "description": "## [1.4.0-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.3...v1.4.0-dev.4) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* match tablet controls to the artwork width ([61147eb](https://github.com/AW3090/AW3090-patches/commit/61147eb6bef83c41462200c8be76883492281817))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.4.0-dev.4/patches-1.4.0-dev.4.mpp",
+  "created_at": "2027-01-02T15:52:56",
+  "description": "## [1.4.0-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.4...v1.4.0-dev.5) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* Added a swipe-down gesture in the 'Now Playing' screen; the search function within settings now reaches deeper, and performance has been optimized for smoother transitions, particularly the Canvas. ([48a08f4](https://github.com/AW3090/AW3090-patches/commit/48a08f48d18a16f165865e5a065b02610ad50eb7))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.4.0-dev.5/patches-1.4.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "1.4.0-dev.4"
+  "version": "1.4.0-dev.5"
 }
