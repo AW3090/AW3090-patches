@@ -1,3 +1,9 @@
+## [1.3.3-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.3...v1.3.3-dev.4) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* wrap album song titles and tighten the artist spacing ([6a0fdc1](https://github.com/AW3090/AW3090-patches/commit/6a0fdc1799177a57563918e37dc6413c6e526f7b))
+
 ## [1.3.3-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.2...v1.3.3-dev.3) (2027-01-02)
 
 ### 🐛 Bug Fixes
