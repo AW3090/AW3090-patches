@@ -1,3 +1,9 @@
+## [1.4.0-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.4.0-dev.1...v1.4.0-dev.2) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* tablet dock button placement and artwork width ([2e1c64b](https://github.com/AW3090/AW3090-patches/commit/2e1c64be71a54bf9f025c8f458409b2c4153ca66))
+
 ## [1.4.0-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.7...v1.4.0-dev.1) (2027-01-02)
 
 ### ✨ New Features
