@@ -1,10 +1,15 @@
 package app.voidhack.patches.applemusic
 
+import app.morphe.patcher.Fingerprint
 import app.morphe.patcher.extensions.InstructionExtensions.addInstruction
+import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.instructions
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
+import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
 private val songRowLayouts = listOf("layout", "layout-w600dp").flatMap { folder ->
@@ -34,13 +39,53 @@ private val wrapSongTitlesAtRuntime = bytecodePatch {
     }
 }
 
+private const val TITLE_TAG = "com.apple.android.music:id/title"
+
+// The Compose track cell of the newer album page; it labels its title with the old view id.
+private object ComposeTrackTitle : Fingerprint(
+    name = "invoke",
+    returnType = "Ljava/lang/Object;",
+    strings = listOf(TITLE_TAG),
+)
+
+// That cell ignores the XML rows: its title line limit comes from the row style.
+private val wrapComposeSongTitles = bytecodePatch {
+    execute {
+        val cell = ComposeTrackTitle.method.instructions.toList()
+        val tag = cell.indexOfFirst {
+            ((it as? ReferenceInstruction)?.reference as? StringReference)?.string == TITLE_TAG
+        }
+        check(tag >= 0) { "No title tag in the track cell" }
+        // The first number the cell asks its row style for is the title's line limit.
+        val limit = cell.drop(tag)
+            .filter { it.opcode == Opcode.INVOKE_INTERFACE }
+            .map { (it as ReferenceInstruction).reference as MethodReference }
+            .first { it.returnType == "I" && it.parameterTypes.isEmpty() }
+        val style = limit.definingClass
+        // The regular and the compact row style are nested in the interface.
+        listOf("a", "c").forEach { suffix ->
+            val type = mutableClassDefBy("${style.removeSuffix(";")}\$$suffix;")
+            check(style in type.interfaces) { "${type.type} is not a row style" }
+            type.methods.single {
+                it.name == limit.name && it.returnType == "I" && it.parameterTypes.isEmpty()
+            }.addInstructions(
+                0,
+                """
+                    const/4 v0, 0x3
+                    return v0
+                """,
+            )
+        }
+    }
+}
+
 @Suppress("unused")
 val wrapSongTitlesPatch = resourcePatch(
     name = "Wrap long song titles",
     description = "Lets song titles in album and playlist track lists use up to three lines instead of being cut off.",
     default = true,
 ) {
-    dependsOn(recordApplied("Wrap long song titles"), wrapSongTitlesAtRuntime)
+    dependsOn(recordApplied("Wrap long song titles"), wrapSongTitlesAtRuntime, wrapComposeSongTitles)
     category("Appearance")
 
     compatibleWith(appleMusicCompatibility)

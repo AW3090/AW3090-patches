@@ -79,7 +79,6 @@ public final class BuildInfo {
                 .append(environment).append("\n\n").append(patchesLabel)
                 .append(" (").append(appliedPatches.size()).append(")\n");
         for (String name : appliedPatches) text.append("• ").append(name).append('\n');
-        text.append(app.voidhack.extension.applemusic.appearance.SongTitleWrap.report());
         return LogSanitizer.sanitizeText(text.toString());
     }
 }
