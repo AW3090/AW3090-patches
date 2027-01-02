@@ -1,3 +1,9 @@
+## [1.3.3-dev.3](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.2...v1.3.3-dev.3) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* wrap long song titles in album and playlist lists ([7de0355](https://github.com/AW3090/AW3090-patches/commit/7de03553f97a7f82241cbef817ee70f57de9de71))
+
 ## [1.3.3-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.1...v1.3.3-dev.2) (2027-01-02)
 
 ### 🐛 Bug Fixes
