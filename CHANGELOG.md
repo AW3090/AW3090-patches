@@ -1,3 +1,9 @@
+## [1.3.3-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.2...v1.3.3-dev.1) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* smoother Canvas to lyrics transition ([7b25a0f](https://github.com/AW3090/AW3090-patches/commit/7b25a0f6707025c4c4805852085402b7207f06c3))
+
 ## [1.3.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.1...v1.3.2) (2027-01-01)
 
 ### 🐛 Bug Fixes
@@ -520,4 +526,3 @@
 * add missing README patches end marker ([ac0ee0a](https://github.com/AW3090/AW3090-patches/commit/ac0ee0af2c7a881567421e8fe57cfec1e1bbbf7b))
 * publish release ([b0bd5cb](https://github.com/AW3090/AW3090-patches/commit/b0bd5cba491f01254f565f835e0df068e877db87))
 * reset version to 1.0.0 ([031aca4](https://github.com/AW3090/AW3090-patches/commit/031aca464ecc00e93c67a7f40b689d2b5e01887f))
-
