@@ -1,3 +1,9 @@
+## [1.3.3-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.4...v1.3.3-dev.5) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* report track row state for debugging ([ec5ef21](https://github.com/AW3090/AW3090-patches/commit/ec5ef212d76942657f103cb7c8a920e88e6e7da1))
+
 ## [1.3.3-dev.4](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.3...v1.3.3-dev.4) (2027-01-02)
 
 ### 🐛 Bug Fixes
