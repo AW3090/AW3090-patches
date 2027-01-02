@@ -299,6 +299,7 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
         View button = onScreen(decor, id(a, startX < decor.getWidth() / 2f ? "player_lyrics" : "player_queue"));
         // Nút lời bị tắt khi bài không có lời.
         if (button == null || !button.isEnabled()) return false;
+        if (stage != null && startX >= decor.getWidth() / 2f) stage.leaveForTab(!button.isSelected());
         openingSheet = true;
         candidate = lyricTap = lyricsButtonTap = false;
         decor.removeCallbacks(hold);
@@ -405,6 +406,11 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
             case MotionEvent.ACTION_UP:
             case MotionEvent.ACTION_CANCEL:
                 decor.removeCallbacks(hold);
+                if (e.getActionMasked() == MotionEvent.ACTION_UP && stage != null
+                        && e.getEventTime() - e.getDownTime() < 500
+                        && Math.hypot(dx, dy) <= ViewConfiguration.get(a).getScaledTouchSlop()) {
+                    noticeQueueTap(a, startX, startY);
+                }
                 if (lyricsButtonTap) {
                     lyricsButtonTap = false;
                     if (e.getActionMasked() == MotionEvent.ACTION_UP && e.getEventTime() - e.getDownTime() < 500
@@ -447,6 +453,18 @@ final class PlayerGestures implements ViewTreeObserver.OnPreDrawListener {
     }
 
     // Chạm đúng nút lời đang nhìn thấy khi Canvas đang tràn màn hình.
+    /** Tells the Canvas that a tap is about to open or close the queue. */
+    private void noticeQueueTap(Activity a, float x, float y) {
+        View button = onScreen(a.getWindow().getDecorView(), id(a, "player_queue"));
+        if (button == null) return;
+        int[] at = new int[2];
+        button.getLocationOnScreen(at);
+        if (x >= at[0] && x < at[0] + button.getWidth() && y >= at[1] && y < at[1] + button.getHeight()) {
+            // Not selected yet means this tap opens it.
+            stage.leaveForTab(!button.isSelected());
+        }
+    }
+
     private boolean overLyricsButton(Activity a, float x, float y) {
         if (stage == null || !stage.canShrink()) return false;
         View button = onScreen(a.getWindow().getDecorView(), id(a, "player_lyrics"));

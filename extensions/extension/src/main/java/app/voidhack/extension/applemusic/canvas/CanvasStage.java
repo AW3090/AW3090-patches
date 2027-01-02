@@ -91,6 +91,17 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         return id == 0 ? null : root.findViewById(id);
     }
 
+    private long leavingUntil;
+
+    /**
+     * The queue button was tapped. The queue page only takes the artwork away once its transition
+     * is done, so waiting for that leaves the Canvas behind the list for a moment.
+     */
+    void leaveForTab(boolean opening) {
+        leavingUntil = opening ? SystemClock.uptimeMillis() + 1200 : 0;
+        root.postInvalidateOnAnimation();
+    }
+
     @Override public boolean onPreDraw() {
         if (released) return true;
         // Không gỡ video khi thu nhỏ: chỉ mờ dần theo vị trí kéo, để mở lại là thấy ngay.
@@ -106,6 +117,9 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         // nếu không nó sẽ lóe lên rồi tắt ngay khi tab lộ ra.
         boolean eligible = shrinking
             || (!expanded ? !sideTabOpen() : artwork != null && artwork.isShown());
+        // Only portrait: in landscape and on tablets the artwork stays beside the queue.
+        boolean leaving = !boxed && expanded && !shrinking && SystemClock.uptimeMillis() < leavingUntil;
+        if (leaving) eligible = false;
         float position = Math.max(0f, Math.min(1f, 1f - down / 0.35f));
         if (boxed) fitArtwork(at);
 
@@ -126,7 +140,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         float target = eligible && video.playing && !closing ? 1f : 0f;
         if (fade != target) {
             // Đang đóng lại sau khi thu nhỏ thì tắt nhanh gấp ba lần.
-            float change = closing ? step * 3f : step;
+            float change = leaving ? step * 4f : closing ? step * 3f : step;
             fade = target > fade ? Math.min(target, fade + change) : Math.max(target, fade - change);
             root.postInvalidateOnAnimation();
         }
@@ -144,7 +158,7 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
         layer.setAlpha(Math.max(0.01f, eased * position));
         layer.setVisibility(drawing ? View.VISIBLE : View.INVISIBLE);
         // While closing, the last frame fades out: stop decoding so the lyrics screen gets the time.
-        video.setPlaying(drawing && !closing);
+        video.setPlaying(drawing && !closing && !leaving);
 
         full = expanded && eligible;
         if (!full) {
@@ -381,7 +395,8 @@ final class CanvasStage implements ViewTreeObserver.OnPreDrawListener, Runnable 
     /** The visible SplitArtwork of a tablet page, or null. */
     private static View tabletArtwork(View view) {
         // Phones have no SplitArtwork: do not walk the whole player tree on every frame.
-        if (view.getResources().getConfiguration().smallestScreenWidthDp < 600) return null;
+        if (view.getResources().getConfiguration().smallestScreenWidthDp < 600
+                && view.getResources().getConfiguration().orientation == 1) return null;
         if (view.getVisibility() != View.VISIBLE) return null;
         if (view instanceof app.voidhack.extension.applemusic.tablet.SplitArtwork split) {
             return split.getChildCount() > 0 && split.isShown() ? split : null;
