@@ -120,7 +120,7 @@ public final class TabletDock {
      * same answer and cannot keep shrinking it.
      */
     private static boolean narrowSeekBar(ViewGroup page, View controls, int left, int right) {
-        View artwork = artwork(page);
+        View artwork = artwork(page.getRootView(), left, right);
         View seek = named(controls, "seek_bar_controls");
         if (artwork == null || seek == null || seek.isLayoutRequested()
                 || !(seek.getLayoutParams() instanceof ViewGroup.MarginLayoutParams params)) return false;
@@ -128,9 +128,9 @@ public final class TabletDock {
         if (base == null) MARGINS.put(seek, base = new int[] {params.leftMargin, params.rightMargin});
         int[] at = new int[2];
         artwork.getLocationInWindow(at);
-        int width = Math.round(Math.min(artwork.getWidth() * artwork.getScaleX(),
-                artwork.getHeight() * artwork.getScaleY()));
-        int start = at[0] + Math.round((artwork.getWidth() * artwork.getScaleX() - width) / 2f);
+        // The card shrinks while paused; keep following its full size around the same centre.
+        int width = artwork.getWidth();
+        int start = at[0] + Math.round((artwork.getScaleX() - 1) * width / 2f);
         // Where the ends of the bar would be with the original margins.
         int naturalLeft = left - (params.leftMargin - base[0]);
         int naturalRight = right + (params.rightMargin - base[1]);
@@ -184,10 +184,24 @@ public final class TabletDock {
         }
     }
 
-    private static View artwork(View page) {
-        for (String name : new String[] {"fullplayerSongImage", "artwork_image", "artwork_container"}) {
-            View view = named(page.getRootView(), name);
-            if (view != null && view.isShown() && view.getWidth() > 0) return view;
+    /**
+     * The big artwork card above the seek bar. Looked up by class, because the artwork ids
+     * are shared with the small covers in the queue.
+     */
+    private static View artwork(View view, int left, int right) {
+        if (view.getVisibility() != View.VISIBLE) return null;
+        if (view instanceof SplitArtwork split && split.getChildCount() > 0) {
+            View card = split.getChildAt(0);
+            int[] at = new int[2];
+            card.getLocationInWindow(at);
+            float centre = at[0] + card.getWidth() * card.getScaleX() / 2f;
+            return card.getWidth() >= (right - left) / 3 && centre > left && centre < right ? card : null;
+        }
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                View found = artwork(group.getChildAt(i), left, right);
+                if (found != null) return found;
+            }
         }
         return null;
     }
