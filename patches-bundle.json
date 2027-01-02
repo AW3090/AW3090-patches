@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T05:12:51",
-  "description": "## [1.3.3-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.2...v1.3.3-dev.1) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* smoother Canvas to lyrics transition ([7b25a0f](https://github.com/AW3090/AW3090-patches/commit/7b25a0f6707025c4c4805852085402b7207f06c3))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.3-dev.1/patches-1.3.3-dev.1.mpp",
+  "created_at": "2027-01-02T05:23:25",
+  "description": "## [1.3.3-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.1...v1.3.3-dev.2) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* hide Canvas as soon as the queue opens ([fbbbdd9](https://github.com/AW3090/AW3090-patches/commit/fbbbdd999b6043ae4089d8469ffad5cc9d16484a))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.3-dev.2/patches-1.3.3-dev.2.mpp",
   "signature_download_url": "",
-  "version": "1.3.3-dev.1"
+  "version": "1.3.3-dev.2"
 }

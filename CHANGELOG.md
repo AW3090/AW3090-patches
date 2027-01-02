@@ -1,3 +1,9 @@
+## [1.3.3-dev.2](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.1...v1.3.3-dev.2) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* hide Canvas as soon as the queue opens ([fbbbdd9](https://github.com/AW3090/AW3090-patches/commit/fbbbdd999b6043ae4089d8469ffad5cc9d16484a))
+
 ## [1.3.3-dev.1](https://github.com/AW3090/AW3090-patches/compare/v1.3.2...v1.3.3-dev.1) (2027-01-02)
 
 ### 🐛 Bug Fixes
