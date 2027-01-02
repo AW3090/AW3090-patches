@@ -1,7 +1,7 @@
 {
-  "created_at": "2027-01-02T12:46:49",
-  "description": "## [1.3.3-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.4...v1.3.3-dev.5) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* report track row state for debugging ([ec5ef21](https://github.com/AW3090/AW3090-patches/commit/ec5ef212d76942657f103cb7c8a920e88e6e7da1))",
-  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.3-dev.5/patches-1.3.3-dev.5.mpp",
+  "created_at": "2027-01-02T13:08:20",
+  "description": "## [1.3.3-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.5...v1.3.3-dev.6) (2027-01-02)\n\n### 🐛 Bug Fixes\n\n* wrap song titles on the Compose album page ([d0a7f0a](https://github.com/AW3090/AW3090-patches/commit/d0a7f0a785e904764a6a33349ac5d0982449db7e))",
+  "download_url": "https://github.com/AW3090/AW3090-patches/releases/download/v1.3.3-dev.6/patches-1.3.3-dev.6.mpp",
   "signature_download_url": "",
-  "version": "1.3.3-dev.5"
+  "version": "1.3.3-dev.6"
 }

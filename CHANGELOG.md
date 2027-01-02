@@ -1,3 +1,9 @@
+## [1.3.3-dev.6](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.5...v1.3.3-dev.6) (2027-01-02)
+
+### 🐛 Bug Fixes
+
+* wrap song titles on the Compose album page ([d0a7f0a](https://github.com/AW3090/AW3090-patches/commit/d0a7f0a785e904764a6a33349ac5d0982449db7e))
+
 ## [1.3.3-dev.5](https://github.com/AW3090/AW3090-patches/compare/v1.3.3-dev.4...v1.3.3-dev.5) (2027-01-02)
 
 ### 🐛 Bug Fixes
